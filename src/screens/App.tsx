@@ -15,8 +15,8 @@ export function App() {
       <header><span className="brand-mark" aria-hidden="true">L</span><strong>Comunidad Lomas</strong><span className="build">DEV · {build}</span></header>
       <main>
         <span className="eyebrow">ENTORNO DE DESARROLLO</span>
-        <h1>Prototipo de referencia</h1>
-        <p>Base técnica para validar la navegación y los flujos de la futura aplicación móvil.</p>
+        <h1>Prueba de actualización PWA</h1>
+        <p>Si estás viendo este título nuevo, recibiste la segunda versión del prototipo sin reinstalar la aplicación.</p>
         <section className="panel" aria-label="Estado del entorno">
           <h2>Estado de la aplicación</h2>
           <dl>
