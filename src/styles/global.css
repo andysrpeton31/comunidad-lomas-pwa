@@ -1,5 +1,5 @@
-/* Initial tokens derived from Figma; Gotham font files not supplied yet. */
-:root{font-family:Gotham,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:24px}
+/* Figma design tokens. Montserrat Variable is the approved provisional substitute for Gotham. */
+:root{--font-family:'Montserrat Variable',Montserrat,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:24px}
 *{box-sizing:border-box}
 body{margin:0;min-width:280px}
 button,input{font:inherit}
@@ -19,7 +19,7 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .onboard-body{width:100%;max-width:342px;display:flex;flex-direction:column;align-items:center;gap:24px}
 .auth-logo{width:243px;align-self:center}
 .onboard-copy{background:transparent;border:0;color:#fff;display:flex;flex-direction:column;text-align:left;width:100%;padding:24px 10px 0;font-size:clamp(36px,13.5vw,58px);line-height:1.035;min-height:clamp(240px,42vh,324px);letter-spacing:-1.5px}
-.onboard-copy strong{font-weight:850}
+.onboard-copy strong{font-weight:900}
 .onboard-copy span{font-weight:300}
 .dots{display:flex;align-items:center;gap:5px;height:30px}
 .dots button{width:10px;height:10px;border:0;border-radius:100px;padding:0;background:#fff;position:relative}

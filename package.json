@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "@fontsource-variable/montserrat": "5.2.8"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
