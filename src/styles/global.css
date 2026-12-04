@@ -1,19 +1,78 @@
-/* Provisional tokens. The Figma design system will replace these values. */
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#253040;background:#e8ebef;font-synthesis:none;--surface:#fff;--ink:#253040;--muted:#657183;--line:#dfe4ea;--accent:#2c3a4a}
+/* Initial tokens derived from Figma; Gotham font files not supplied yet. */
+:root{font-family:Gotham,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:24px}
 *{box-sizing:border-box}
 body{margin:0;min-width:280px}
-.app-shell{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--surface)}
-header{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 20px 16px;border-bottom:1px solid var(--line);font-size:14px;position:sticky;top:0;background:var(--surface)}
-.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--accent);color:#fff;font-weight:700}
-.build{margin-left:auto;font-size:11px;color:var(--muted);background:#edf0f3;border-radius:20px;padding:5px 8px;white-space:nowrap}
-main{padding:32px 24px calc(24px + env(safe-area-inset-bottom))}
-.eyebrow{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:700}
-h1{font-size:26px;line-height:1.2;margin:12px 0}p{font-size:15px;line-height:1.6;color:var(--muted)}
-.panel{padding:20px;border:1px solid var(--line);border-radius:16px;margin-top:28px}
-h2{font-size:18px;margin:0 0 16px}
-dl{margin:0 0 20px}
-dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-dt{color:var(--muted)}dd{margin:0;font-weight:600}
-button{width:100%;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:600;color:#fff;background:var(--accent);cursor:pointer;min-height:48px}
-button:focus-visible{outline:3px solid #8298ad;outline-offset:3px}
-.notice,.fine-print{font-size:13px;margin-bottom:0}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #8cc8ee;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+h1{font-size:24px;line-height:1.25;margin:0;font-weight:700}
+p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
+.app-shell{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;position:relative}
+.brand-logo{display:block;max-width:100%;height:auto;object-fit:contain}
+.splash,.onboarding{min-height:100vh;min-height:100dvh;background:var(--primary);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 24px calc(55px + env(safe-area-inset-bottom))}
+.splash{gap:64px}
+.splash-logo{width:316px}
+.splash-municipio{width:199px}
+.loader{width:43px;height:43px;border-radius:50%;border:4px solid #ffffff45;border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.onboard-body{width:100%;max-width:342px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.auth-logo{width:243px;align-self:center}
+.onboard-copy{background:transparent;border:0;color:#fff;display:flex;flex-direction:column;text-align:left;width:100%;padding:24px 10px 0;font-size:clamp(36px,13.5vw,58px);line-height:1.035;min-height:clamp(240px,42vh,324px);letter-spacing:-1.5px}
+.onboard-copy strong{font-weight:850}
+.onboard-copy span{font-weight:300}
+.dots{display:flex;align-items:center;gap:5px;height:30px}
+.dots button{width:10px;height:10px;border:0;border-radius:100px;padding:0;background:#fff;position:relative}
+.dots button:after{content:"";position:absolute;inset:-9px -2px}
+.dots .active{width:50px;background:#91c9e7}
+.onboard-municipio{width:218px;margin-top:24px}
+.onboard-next{background:transparent;color:#fff;border:0;min-height:36px;font-size:14px}
+.auth-frame{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(44px + env(safe-area-inset-top)) var(--space) calc(72px + env(safe-area-inset-bottom));background:#fff}
+.auth-frame.entry{background:var(--primary-100)}
+.auth-body{display:flex;flex-direction:column;width:100%;gap:24px;max-width:400px}
+.auth-municipio{width:286px;align-self:center;margin-top:24px}
+.entry-actions,.auth-form{display:flex;flex-direction:column;gap:18px}
+.entry-actions{gap:24px;padding:24px 0}
+.primary,.secondary{min-height:56px;width:100%;border-radius:var(--radius);padding:12px 20px;font-size:16px;font-weight:600}
+.primary{color:white;background:var(--primary);border:1px solid var(--primary);box-shadow:0 12px 24px -12px #23699980}
+.primary:disabled{background:#d1d1d1;border-color:#b0b0b0;box-shadow:none;color:#fff}
+.secondary{color:var(--primary);background:transparent;border:1px solid var(--primary)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:16px;font-weight:500;color:var(--primary)}
+.field>span{line-height:26px}
+.field input{width:100%;height:48px;min-width:0;border:1px solid var(--primary);border-radius:var(--radius);padding:0 24px;background:white;color:var(--primary);font-size:14px}
+.field input::placeholder{color:var(--primary-400);opacity:1}
+.field input:disabled{opacity:.5}
+.field input:read-only{background:var(--primary-50)}
+.password-wrap{display:flex;position:relative;align-items:center}
+.password-wrap input{padding-right:68px}
+.password-wrap .visibility{position:absolute;right:12px;padding:8px;font-size:12px;min-height:40px}
+.password-wrap.disabled .visibility{opacity:.5}
+.text-button{border:0;background:transparent;color:var(--primary);font-size:14px;padding:8px 0;min-height:34px;text-align:center}
+.back{align-self:flex-start;margin-bottom:-8px}
+.form-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--primary);line-height:1.5}
+.check input{accent-color:var(--primary);width:17px;height:17px;flex:none;margin:0}
+.message{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--primary-50);border-radius:var(--radius);font-size:13px;line-height:1.45;color:var(--primary)}
+.message>span{font-size:20px;line-height:1;flex:none}
+.message.error{background:#fff1f0;color:#a92222}
+.demo-fill{font-size:12px;color:#65788a}
+.step{font-size:13px;font-weight:600;color:#65788a}
+.otp{text-align:center;letter-spacing:.45em;font-size:22px!important}
+.password-rules{list-style:none;margin:0;padding:0;color:#6c7a89;display:grid;gap:6px;font-size:13px}
+.password-rules .valid{color:#217a4b}
+.success{text-align:center;align-items:center}
+.success-mark{display:grid;place-items:center;background:#e3f4e8;color:#217a4b;border-radius:100%;width:64px;height:64px;font-size:36px}
+.home-placeholder{padding:calc(40px + env(safe-area-inset-top)) var(--space) 90px;display:flex;flex-direction:column;gap:24px}
+.home-logo{width:180px}
+.dev-chip{position:fixed;z-index:50;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #8794a2;border-radius:30px;background:#283847;color:#fff;font-size:11px;font-weight:600;padding:6px 12px;min-height:30px;white-space:nowrap;box-shadow:0 2px 10px #0003}
+.dev-overlay{position:fixed;inset:0;background:#172d4466;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.dev-sheet{width:min(100%,480px);max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:24px 24px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:14px;color:#263648}
+.dev-head{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.dev-head small,.dev-sheet>small{display:block;font-size:12px;color:#66778a;margin-top:4px}
+.dev-notice{font-size:12px;color:#657183}
+.dev-credentials{display:grid;gap:6px;padding:12px;border-radius:12px;background:#edf1f5;font-size:13px}
+.dev-credentials span{display:flex;justify-content:space-between;gap:12px}
+.dev-actions{display:grid}
+.dev-actions button{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;text-align:left;background:transparent;border:0;border-bottom:1px solid #e2e7ec;color:#263648;font-size:14px}
+@media(max-height:660px){.auth-frame{align-items:flex-start}.onboard-body{gap:12px}.onboard-copy{min-height:220px;font-size:clamp(34px,10vw,48px)}.onboard-municipio{margin-top:0}.splash{gap:40px}}
+@media(prefers-reduced-motion:reduce){.loader{animation:none}}
