@@ -1,2 +1,25 @@
-# comunidad-lomas-pwa
-Prototipo funcional PWA de la aplicación Comunidad Lomas. Referencia de diseño, interacción y flujos para el desarrollo de la aplicación móvil.
+# Comunidad Lomas PWA
+
+Prototipo funcional de referencia para el equipo de desarrollo móvil. No es la aplicación oficial ni un entorno de producción.
+
+## Desarrollo local
+Node.js 22 (22.12 o superior).
+```sh
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+## Flujo de trabajo
+- `dev`: iteraciones de diseño y testeo. La primera publicación de Pages corresponde a esta rama.
+- `main`: versiones revisadas; no recibe cambios automáticamente.
+- Revisar los cambios mediante pull requests.
+- Usar exclusivamente datos ficticios. No publicar datos de vecinos, claves, enlaces internos ni material sin autorización.
+
+La pantalla inicial, el icono y los colores son provisionales. Se sustituirán por los componentes y flujos acordados en Figma.
+
+El build muestra su identificador de commit. En la versión publicada, el botón de actualización consulta el identificador del servidor y recarga cuando detecta cambios. La instalación depende del navegador. La caché es de red primero; no se promete soporte offline completo.
+
+## Pendientes técnicos
+Confirmar compilación y despliegue en GitHub Actions, generar y versionar package-lock.json, validar instalación en Android e iOS y acordar publicación de la versión estable con el equipo.

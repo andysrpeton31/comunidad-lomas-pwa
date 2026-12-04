@@ -1,0 +1,19 @@
+/* Provisional tokens. The Figma design system will replace these values. */
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#253040;background:#e8ebef;font-synthesis:none;--surface:#fff;--ink:#253040;--muted:#657183;--line:#dfe4ea;--accent:#2c3a4a}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px}
+.app-shell{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--surface)}
+header{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 20px 16px;border-bottom:1px solid var(--line);font-size:14px;position:sticky;top:0;background:var(--surface)}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--accent);color:#fff;font-weight:700}
+.build{margin-left:auto;font-size:11px;color:var(--muted);background:#edf0f3;border-radius:20px;padding:5px 8px;white-space:nowrap}
+main{padding:32px 24px calc(24px + env(safe-area-inset-bottom))}
+.eyebrow{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:700}
+h1{font-size:26px;line-height:1.2;margin:12px 0}p{font-size:15px;line-height:1.6;color:var(--muted)}
+.panel{padding:20px;border:1px solid var(--line);border-radius:16px;margin-top:28px}
+h2{font-size:18px;margin:0 0 16px}
+dl{margin:0 0 20px}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600}
+button{width:100%;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:600;color:#fff;background:var(--accent);cursor:pointer;min-height:48px}
+button:focus-visible{outline:3px solid #8298ad;outline-offset:3px}
+.notice,.fine-print{font-size:13px;margin-bottom:0}

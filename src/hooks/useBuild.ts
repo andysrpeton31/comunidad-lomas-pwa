@@ -1,0 +1,33 @@
+import { useCallback, useEffect, useState } from 'react'
+
+type Status = 'idle' | 'checking' | 'current' | 'available' | 'error' | 'local'
+const build = import.meta.env.VITE_BUILD_ID || 'local'
+
+export function useBuild() {
+  const [status, setStatus] = useState<Status>(import.meta.env.DEV ? 'local' : 'idle')
+  const check = useCallback(async () => {
+    if (import.meta.env.DEV) return
+    setStatus('checking')
+    try {
+      const response = await fetch(import.meta.env.BASE_URL + 'version.json?t=' + Date.now(), { cache: 'no-store' })
+      if (!response.ok) throw new Error('Version unavailable')
+      const version: { build: string } = await response.json()
+      setStatus(version.build !== build ? 'available' : 'current')
+    } catch {
+      setStatus('error')
+    }
+  }, [])
+  useEffect(() => {
+    if (import.meta.env.DEV) return
+    void check()
+    const interval = window.setInterval(check, 30000)
+    const visible = () => { if (!document.hidden) void check() }
+    document.addEventListener('visibilitychange', visible)
+    return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', visible) }
+  }, [check])
+  const reload = useCallback(async () => {
+    try { const registration = await navigator.serviceWorker?.getRegistration(); await registration?.update() } catch { /* Reload even if service worker update fails. */ }
+    window.location.reload()
+  }, [])
+  return { build, status, check, reload }
+}
