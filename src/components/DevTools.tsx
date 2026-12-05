@@ -1,9 +1,19 @@
 import { useState } from 'react'
 import { DEMO } from '../services/demoAuth'
 import { useBuild } from '../hooks/useBuild'
+import { sendTestNotification } from '../services/testNotification'
 export function DevTools({onDemo,onFirst,onRegister,onLogin,onReset,onHome}: {onDemo:()=>void;onFirst:()=>void;onRegister:()=>void;onLogin:()=>void;onReset:()=>void;onHome:()=>void}) {
   const [open,setOpen] = useState(false)
   const {build,status,check,reload} = useBuild()
+  const [notificationBusy,setNotificationBusy]=useState(false)
+  const [notificationStatus,setNotificationStatus]=useState('')
+  async function testNotification(){
+    if(notificationBusy)return
+    setNotificationBusy(true);setNotificationStatus('Solicitando notificación…')
+    try{await sendTestNotification();setNotificationStatus('Notificación de prueba generada. Revisá las notificaciones del dispositivo.');setOpen(false)}
+    catch(error){setNotificationStatus(error instanceof Error?error.message:'No se pudo generar la notificación.')}
+    finally{setNotificationBusy(false)}
+  }
   const action = (fn:()=>void) => {setOpen(false);fn()}
   return <>
     <button className="dev-chip" type="button" aria-label="Abrir herramientas de desarrollo" onClick={()=>setOpen(v=>!v)}>DEV · {build}{status==='available'?' ●':''}</button>
@@ -19,7 +29,9 @@ export function DevTools({onDemo,onFirst,onRegister,onLogin,onReset,onHome}: {on
           <button onClick={()=>action(onLogin)}>Cerrar sesión / Login <span>›</span></button>
           <button onClick={()=>action(onHome)}>Ir al Home de prueba <span>›</span></button>
           <button onClick={()=>action(onReset)}>Restablecer aplicación <span>›</span></button>
+          <button type="button" disabled={notificationBusy} onClick={()=>void testNotification()}>{notificationBusy?'Generando notificación…':'Simular notificación push'} <span>›</span></button>
         </div>
+        {notificationStatus&&<p className="dev-notification-status" role="status">{notificationStatus}</p>}
         <button className="primary" onClick={status==='available'?reload:check}>{status==='available'?'Actualizar aplicación':'Buscar actualización'}</button>
         <small role="status">{{idle:'Comprobación automática activa.',checking:'Comprobando…',current:'Estás en la última versión.',available:'Nueva versión disponible.',error:'No se pudo comprobar la versión.',local:'Desarrollo local.'}[status]}</small>
       </section>

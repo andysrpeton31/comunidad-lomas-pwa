@@ -33,3 +33,22 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+
+// Clicking the local DEV notification returns to the installed app or opens its start URL.
+self.addEventListener('notificationclick', event => {
+  if(event.notification.data?.type !== 'lomas-dev-test') return;
+  event.notification.close();
+  event.waitUntil((async () => {
+    const target = self.registration.scope;
+    const windows = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+    const app = windows.find(client => {
+      const url = new URL(client.url);
+      const start = new URL(target);
+      return url.origin === start.origin && (url.pathname === start.pathname || url.pathname === start.pathname + 'index.html');
+    });
+    if(app && 'focus' in app) {
+      try { await app.focus(); return; } catch { /* Open the app if focusing fails. */ }
+    }
+    await self.clients.openWindow(target);
+  })());
+});
