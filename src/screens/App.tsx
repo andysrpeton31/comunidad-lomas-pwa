@@ -57,7 +57,7 @@ export function App() {
   function finishPassword(e:FormEvent){e.preventDefault();if(!passwordChecks(password).every(Boolean)||password!==confirm){setError('Revisá los requisitos y la confirmación de contraseña.');return}setPassword('');setConfirm('');go('success')}
   let content:ReactNode
   switch(screen){
-    case 'splash':content=<section className="splash" data-node-id="1227:15200"><Brand white className="splash-logo"/><Brand white municipio className="splash-municipio"/><div className="loader" role="status" aria-label="Cargando"/></section>;break
+    case 'splash':content=<section className="splash" data-node-id="1227:15200"><Brand white className="splash-logo"/><Brand white municipio className="splash-municipio"/><div className="loader" role="status" aria-label="Cargando"><img src={import.meta.env.BASE_URL + 'brand/splash-loading.png'} alt="" /></div></section>;break
     case 'onboarding':content=<section className="onboarding" data-node-id={['1227:15205','1227:15215','1227:15225','1227:15235'][slide]} onTouchStart={e=>{touchX.current=e.changedTouches[0].clientX}} onTouchEnd={e=>{if(touchX.current===null)return;const dx=e.changedTouches[0].clientX-touchX.current;touchX.current=null;if(dx < -40)nextSlide();else if(dx>40&&slide>0)setSlide(s=>s-1)}}>
       <div className="onboard-body"><Brand white className="auth-logo"/><button type="button" className="onboard-copy" onClick={nextSlide} aria-label={slide===3?'Finalizar onboarding':'Siguiente pantalla'}><strong>{slides[slide].bold}</strong><span>{slides[slide].light}</span></button>
       <div className="dots" aria-label="Paso del onboarding">{slides.map((_,i)=><button key={i} type="button" className={i===slide?'active':''} onClick={()=>setSlide(i)} aria-label={'Paso '+(i+1)} aria-current={i===slide?'step':undefined}/>)}</div>
@@ -82,5 +82,5 @@ export function App() {
     case 'success':content=<AuthFrame><div className="auth-form success"><div className="success-mark" aria-hidden="true">✓</div><h1>{purpose==='register'?'¡Cuenta creada!':'¡Contraseña actualizada!'}</h1><p>La operación de prueba finalizó correctamente.</p><Primary onClick={()=>{if(purpose==='register')demo();else{clean();go('login')}}}>{purpose==='register'?'Ingresar':'Volver al login'}</Primary></div></AuthFrame>;break
     case 'home':content=<section className="home-placeholder"><Brand className="home-logo"/><h1>¡Hola, {DEMO.firstName}!</h1><Message>Sesión de prueba iniciada.</Message><p>Home en preparación. Desde el menú DEV podés probar nuevamente los flujos de acceso.</p><Secondary onClick={logout}>Cerrar sesión</Secondary></section>;break
   }
-  return <div className="app-shell">{content}<DevTools onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/></div>
+  return <div className="app-shell">{content}{screen!=='splash'&&<DevTools onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
 }
