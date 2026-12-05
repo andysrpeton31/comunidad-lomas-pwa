@@ -6,5 +6,8 @@ export function markOnboarding() { localStorage.setItem(prefix + 'onboarding', '
 export function hasSession() { return localStorage.getItem(prefix + 'session') === '1' || sessionStorage.getItem(prefix + 'session') === '1' }
 export function signIn(remember = true) { signOut(); (remember ? localStorage : sessionStorage).setItem(prefix + 'session', '1'); markOnboarding() }
 export function signOut() { localStorage.removeItem(prefix + 'session'); sessionStorage.removeItem(prefix + 'session') }
-export function resetDemo() { signOut(); localStorage.removeItem(prefix + 'onboarding') }
+export function resetDemo() { signOut(); localStorage.removeItem(prefix + 'onboarding'); localStorage.removeItem(prefix + 'profile'); restoreDemoAccount() }
+export function isDemoDeleted(){return localStorage.getItem(prefix+'deleted')==='1'}
+export function restoreDemoAccount(){localStorage.removeItem(prefix+'deleted')}
+export function deleteDemoAccount(){signOut();localStorage.removeItem(prefix+'profile');localStorage.setItem(prefix+'deleted','1')}
 export function passwordChecks(value: string) { return [value.length >= 8, /[A-Z]/.test(value), /[a-z]/.test(value), /[0-9]/.test(value)] }

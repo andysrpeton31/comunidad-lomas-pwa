@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'rea
 import { Brand } from '../components/Brand'
 import { Home } from './Home'
 import { DevTools } from '../components/DevTools'
-import { DEMO, hasSession, markOnboarding, passwordChecks, readOnboarding, resetDemo, signIn, signOut } from '../services/demoAuth'
+import { DEMO, isDemoDeleted, restoreDemoAccount, deleteDemoAccount, hasSession, markOnboarding, passwordChecks, readOnboarding, resetDemo, signIn, signOut } from '../services/demoAuth'
 
 type Screen = 'splash'|'onboarding'|'entry'|'login'|'terms'|'register'|'registerEmail'|'code'|'password'|'success'|'recover'|'home'
 const slides = [
@@ -44,8 +44,10 @@ export function App() {
   function go(next:Screen){setError('');setScreen(next);window.scrollTo(0,0)}
   function clean(){setDni('');setPassword('');setConfirm('');setEmail('');setCode('');setAccepted(false);setRemember(false);setSent(0)}
   function first(){resetDemo();clean();setSlide(0);go('splash')}
-  function demo(){signIn(true);clean();go('home')}
+  function demo(){restoreDemoAccount();signIn(true);clean();go('home')}
   function logout(){signOut();clean();go('entry')}
+  function profileLogout(){signOut();clean();go('login')}
+  function profileDelete(){deleteDemoAccount();clean();go('login');setError('Cuenta eliminada correctamente (simulación).')}
   function register(){signOut();clean();setPurpose('register');go('terms')}
   useEffect(()=>{
     if(screen!=='splash')return
@@ -53,7 +55,7 @@ export function App() {
     return ()=>window.clearTimeout(timer)
   },[screen])
   function nextSlide(){if(slide<slides.length-1)setSlide(s=>s+1);else{markOnboarding();go('entry')}}
-  function login(e:FormEvent){e.preventDefault();if(dni!==DEMO.dni){setError('DNI no registrado. Usá el DNI de prueba.');return}if(password!==DEMO.password){setError('La contraseña ingresada no es correcta.');return}signIn(remember);clean();go('home')}
+  function login(e:FormEvent){e.preventDefault();if(dni!==DEMO.dni||isDemoDeleted()){setError('DNI no registrado. Usá el DNI de prueba.');return}if(password!==DEMO.password){setError('La contraseña ingresada no es correcta.');return}signIn(remember);clean();go('home')}
   function verify(e:FormEvent){e.preventDefault();if(code!==DEMO.code){setError('El código ingresado es incorrecto.');return}setPassword('');setConfirm('');go('password')}
   function finishPassword(e:FormEvent){e.preventDefault();if(!passwordChecks(password).every(Boolean)||password!==confirm){setError('Revisá los requisitos y la confirmación de contraseña.');return}setPassword('');setConfirm('');go('success')}
   let content:ReactNode
@@ -81,7 +83,7 @@ export function App() {
     case 'code':content=<AuthFrame back={()=>go(purpose==='register'?'registerEmail':'recover')}><form className="auth-form" onSubmit={verify}><h1>Verificá tu correo</h1><p>Ingresá el código de seis dígitos enviado a {email}.</p><Field label="Código de verificación"><input className="otp" inputMode="numeric" maxLength={6} autoComplete="off" placeholder="000000" value={code} onChange={e=>{setCode(e.target.value.replace(/\D/g,''));setError('')}}/></Field><Message>Correo simulado: el código es <strong>{DEMO.code}</strong>.</Message>{sent>0&&<p role="status">Código de prueba reenviado.</p>}{error&&<Message error>{error}</Message>}<Primary type="submit" disabled={code.length!==6}>Verificar</Primary><button type="button" className="text-button" onClick={()=>{setCode('');setSent(s=>s+1);setError('')}}>Reenviar código</button></form></AuthFrame>;break
     case 'password':content=<AuthFrame back={()=>go('code')}><form className="auth-form" onSubmit={finishPassword}>{purpose==='register'&&<span className="step">Paso 3 de 3</span>}<h1>{purpose==='register'?'Creá tu contraseña':'Nueva contraseña'}</h1><PasswordField value={password} setValue={setPassword}/><ul className="password-rules">{['Al menos 8 caracteres','Una letra mayúscula','Una letra minúscula','Un número'].map((t,i)=><li key={t} className={passwordChecks(password)[i]?'valid':''}>{passwordChecks(password)[i]?'✓':'○'} {t}</li>)}</ul><PasswordField label="Confirmar contraseña" value={confirm} setValue={setConfirm}/><Message>Contraseña simulada. No se guarda. Usá {DEMO.password} para volver a ingresar.</Message>{error&&<Message error>{error}</Message>}<Primary type="submit" disabled={!passwordChecks(password).every(Boolean)||!confirm||confirm!==password}>Confirmar</Primary></form></AuthFrame>;break
     case 'success':content=<AuthFrame><div className="auth-form success"><div className="success-mark" aria-hidden="true">✓</div><h1>{purpose==='register'?'¡Cuenta creada!':'¡Contraseña actualizada!'}</h1><p>La operación de prueba finalizó correctamente.</p><Primary onClick={()=>{if(purpose==='register')demo();else{clean();go('login')}}}>{purpose==='register'?'Ingresar':'Volver al login'}</Primary></div></AuthFrame>;break
-    case 'home':content=<Home firstName={DEMO.firstName} onLogout={logout}/>;break
+    case 'home':content=<Home firstName={DEMO.firstName} onLogout={profileLogout} onDelete={profileDelete}/>;break
   }
   return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}>{content}{screen!=='splash'&&<DevTools onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
 }
