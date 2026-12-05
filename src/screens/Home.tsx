@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Brand } from '../components/Brand'
 import '../styles/home.css'
 
@@ -27,13 +27,40 @@ export function Home({firstName,onLogout}:{firstName:string;onLogout:()=>void}){
   const [sheet,setSheet]=useState<string|null>(null)
   const [selected,setSelected]=useState<string|null>(null)
   const [navActive,setNavActive]=useState('Inicio')
-  useEffect(()=>{if(!sheet)return;const listener=(e:KeyboardEvent)=>{if(e.key==='Escape'){setSheet(null);setNavActive('Inicio')}};window.addEventListener('keydown',listener);return()=>window.removeEventListener('keydown',listener)},[sheet])
-  function open(title:string){setSheet(title)}
-  function close(){setSheet(null);setNavActive('Inicio')}
+  const sheetRef=useRef<HTMLElement>(null)
+  const triggerRef=useRef<HTMLElement|null>(null)
+  const keyboardRef=useRef(false)
+  useEffect(()=>{
+    if(!sheet)return
+    const dialog=sheetRef.current
+    dialog?.focus({preventScroll:true})
+    const listener=(e:KeyboardEvent)=>{
+      if(e.key==='Escape'){e.preventDefault();close();return}
+      if(e.key!=='Tab'||!dialog)return
+      const buttons=Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),a[href],[tabindex="0"]'))
+      const first=buttons[0],last=buttons[buttons.length-1]
+      if(!first||!last){e.preventDefault();return}
+      if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialog)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
+    window.addEventListener('keydown',listener)
+    return()=>window.removeEventListener('keydown',listener)
+  },[sheet])
+  function open(title:string){
+    const active=document.activeElement
+    triggerRef.current=active instanceof HTMLElement?active:null
+    keyboardRef.current=!!active?.matches(':focus-visible')
+    setSheet(title)
+  }
+  function close(){
+    setSheet(null);setNavActive('Inicio')
+    const trigger=triggerRef.current
+    if(keyboardRef.current)requestAnimationFrame(()=>trigger?.focus({preventScroll:true}))
+  }
   function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
   const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
   return <section className="home-screen" data-node-id="1305:33275">
-    <header className="home-header">
+    <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label="Abrir menú" onClick={()=>open('Menú')}><Pic name="menu"/></button>
         <Brand white className="home-header-logo"/>
@@ -41,7 +68,7 @@ export function Home({firstName,onLogout}:{firstName:string;onLogout:()=>void}){
       </div>
       <div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>
     </header>
-    <main className="home-content">
+    <main className="home-content" inert={!!sheet}>
       <form className="home-search" onSubmit={search}>
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><Pic name="search"/></button>
@@ -72,11 +99,11 @@ export function Home({firstName,onLogout}:{firstName:string;onLogout:()=>void}){
         </article>)}
       </div>
     </main>
-    <nav className="home-footer" aria-label="Navegación principal">
+    <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       {nav.map(([icon,label])=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{setNavActive(label);if(label==='Inicio'){setSheet(null);window.scrollTo({top:0,behavior:'smooth'})}else open(label)}}><Pic name={icon} size={36}/><span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
-      <section className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
+      <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
         <div className="home-sheet-heading"><h2>{sheet}</h2><button className="text-button" type="button" onClick={close} aria-label="Cerrar">✕</button></div>
         {sheet==='Menú'||sheet==='Perfil'?<><p>Perfil de prueba · {firstName}</p><button className="secondary" type="button" onClick={onLogout}>Cerrar sesión</button></>:<><p>{sheet.startsWith('Buscar:')?'El buscador completo se incorporará en una próxima etapa.': 'Este módulo se encuentra en preparación dentro del prototipo.'}</p><button className="secondary" type="button" onClick={close}>Volver al inicio</button></>}
       </section>
