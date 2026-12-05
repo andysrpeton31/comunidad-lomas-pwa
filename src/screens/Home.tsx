@@ -104,7 +104,7 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
       </div>
     </main>}
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
-      {nav.map(([icon,label])=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(label==='Inicio')showHome();else if(label==='Perfil')showProfile();else{setNavActive(label);open(label)}}}><Pic name={icon} size={36} className={profilePage&&icon==='inicio'?'home-nav-muted':profilePage&&icon==='perfil'?'home-nav-selected':''}/><span>{label}</span></button>)}
+      {nav.map(([icon,label])=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(label==='Inicio')showHome();else if(label==='Perfil')showProfile();else{setNavActive(label);open(label)}}}>{profilePage&&(icon==='inicio'||icon==='perfil')?<img className="home-icon" src={import.meta.env.BASE_URL+'profile/'+(icon==='inicio'?'inicio-off':'perfil-on')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>:<Pic name={icon} size={36}/>}<span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
