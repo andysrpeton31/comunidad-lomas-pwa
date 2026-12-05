@@ -15,12 +15,13 @@ export async function sendTestNotification():Promise<void>{
       new Promise<never>((_,reject)=>{timer=window.setTimeout(()=>reject(new Error('El service worker todavía no está listo. Actualizá la aplicación y volvé a probar.')),8000)})
     ])
     if(typeof registration.showNotification!=='function')throw new Error('Este navegador no admite notificaciones persistentes.')
-    await registration.showNotification('Comunidad Lomas',{
+    const options: NotificationOptions & {renotify:boolean} = {
       body:'¡Hola, vecino! Esta es una notificación de prueba de Comunidad Lomas.',
       icon:new URL(import.meta.env.BASE_URL+'icons/comunidad-v3-any-192.png',window.location.origin).href,
       tag:'lomas-dev-test',
       renotify:true,
       data:{type:'lomas-dev-test'},
-    })
+    }
+    await registration.showNotification('Comunidad Lomas',options)
   }finally{if(timer!==undefined)window.clearTimeout(timer)}
 }
