@@ -1,0 +1,56 @@
+/* Home: Figma DESARROLLO / Etapa 1 / 1305:33275. Native status bar is supplied by Android. */
+.app-shell-home{--home-footer:100px;overflow-x:clip}
+.home-screen{background:#fff;min-height:100dvh;color:var(--primary);padding-bottom:calc(var(--home-footer) + env(safe-area-inset-bottom) + 20px)}
+.home-screen button{font-family:var(--font-family)}
+.home-icon{display:block;flex:none;object-fit:contain}
+.home-header{display:flex;flex-direction:column;gap:16px;background:var(--primary);color:#f3f7fc;padding:calc(16px + env(safe-area-inset-top)) 24px 24px}
+.home-topbar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:end;height:52px;justify-items:center}
+.home-header-logo{width:140px;height:auto;align-self:end}
+.home-icon-button{background:none;border:0;padding:0;min-height:40px;min-width:40px;display:flex;align-items:flex-end;justify-content:center}
+.home-icon-button:first-child{justify-self:start;justify-content:flex-start}
+.home-icon-button:last-child{justify-self:end;justify-content:flex-end}
+.home-greeting{display:flex;align-items:center;gap:10px;min-height:29px}
+.home-greeting h1{color:inherit;font-size:16px;line-height:1.3;flex:0 1 48%;margin:0;font-weight:700}
+.home-cgm{display:flex;align-items:center;gap:5px;border:0;background:none;color:inherit;text-align:left;padding:0;font-size:16px;line-height:1.04;min-width:0;flex:1}
+.home-cgm strong{font-weight:700}
+.home-content{display:flex;flex-direction:column;gap:24px;padding:32px 24px}
+.home-search{display:flex;align-items:center;height:48px;border:1px solid #3d3d3d;border-radius:16px;padding:0 12px 0 24px;gap:8px}
+.home-search input{flex:1;min-width:0;border:0;background:transparent;color:#3d3d3d;font-size:14px;height:44px;padding:0}
+.home-search input::placeholder{color:#3d3d3d}
+.home-search input:focus{outline:none}
+.home-search:focus-within{outline:2px solid #91c9e7;outline-offset:2px}
+.home-search button{display:grid;place-items:center;background:none;border:0;padding:0;width:32px;height:40px}
+.home-scroll{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px;scroll-snap-type:x proximity}
+.home-scroll::-webkit-scrollbar{display:none}
+.home-categories{gap:5px;padding-block:10px;align-items:center}
+.home-category{display:flex;gap:5px;align-items:center;justify-content:center;border:1px solid var(--primary);border-radius:16px;background:#fff;color:var(--primary);font-size:14px;white-space:nowrap;font-weight:500;padding:0 10px;height:36px;flex:none;scroll-snap-align:start}
+.home-category.selected{background:var(--primary-100)}
+.home-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-service{min-width:0;min-height:124px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;border:0;color:#fff;border-radius:16px;padding:10px clamp(12px,5.5vw,24px);box-shadow:0 4px 8px #00000019;text-align:left;font-size:16px;line-height:1.2;overflow:hidden}
+.home-service>span{font-weight:400;min-height:40px}
+.home-service strong{font-weight:900}
+.home-service-agenda{background:linear-gradient(144.0524deg,#358dc2 47.659%,#005385 99.354%)}
+.home-service-turnos{background:linear-gradient(215.9476deg,#358dc2 47.659%,#005385 99.354%)}
+.home-service-cursos{background:linear-gradient(35.9476deg,#358dc2 47.659%,#005385 99.354%)}
+.home-service-consultas{background:linear-gradient(-35.9476deg,#358dc2 47.659%,#005385 99.354%)}
+.home-empty{grid-column:1/-1}
+.home-banners,.home-news{gap:10px}
+.home-banner{width:min(330px,calc(100% - 22px));flex:none;border:0;background:transparent;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:330/139;scroll-snap-align:start}
+.home-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.home-news-title{font-size:20px;line-height:26px;font-weight:700;color:#358dc2;margin:0}
+.home-news-card{width:min(330px,calc(100% - 22px));flex:none;border:1px solid #e7e7e7;border-radius:8px;overflow:hidden;background:#fff;scroll-snap-align:start}
+.home-news-photo{width:100%;height:154px;display:block;object-fit:cover}
+.home-news-info{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:12px 24px 17.7px}
+.home-news-category{font-size:14px;line-height:26px;text-transform:uppercase;color:#888}
+.home-news-info h3{color:var(--primary);font-size:16px;font-weight:500;line-height:1.22;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.home-news-date{display:flex;align-items:center;gap:4px;font-size:14px;line-height:26px;color:#3d3d3d}
+.home-news-link{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--primary);font-weight:500;font-size:16px;line-height:26px;min-height:36px}
+.home-footer{position:fixed;z-index:40;bottom:0;left:50%;transform:translateX(-50%);display:flex;justify-content:space-evenly;gap:4px;align-items:flex-start;width:min(100%,480px);min-height:calc(var(--home-footer) + env(safe-area-inset-bottom));padding:14px 10px calc(25px + env(safe-area-inset-bottom));background:white;border-top:1px solid #a9a9a9}
+.home-footer button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;gap:3px;font-size:12px;font-weight:500;color:#888;padding:0;min-height:60px}
+.home-footer button.active{color:#236999}
+.app-shell-home .dev-chip{bottom:calc(var(--home-footer) + env(safe-area-inset-bottom) + 6px);left:auto;right:max(10px,calc((100vw - 480px)/2 + 10px));transform:none}
+.home-overlay{position:fixed;inset:0;background:#172d4466;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.home-sheet{width:min(480px,100%);background:#fff;padding:24px 24px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:18px}
+.home-sheet-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.home-sheet-heading h2{font-size:20px;margin:0}
+@media(max-width:350px){.home-greeting h1,.home-cgm{font-size:14px}.home-service{font-size:14px;padding-inline:12px}.home-footer button{font-size:11px}.home-news-info{padding-inline:16px}}

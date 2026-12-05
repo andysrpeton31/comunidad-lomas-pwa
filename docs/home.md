@@ -1,0 +1,2 @@
+# Home
+Referencia: DESARROLLO / Etapa 1 / Home (1305:33275), idéntica a 1499:29709. Usa Montserrat, datos de ejemplo y los recursos originales de Figma. Barra de estado nativa omitida, footer fijo, chip DEV fuera de navegación inferior. Banners 3 y 4 pendientes de exportación completa. Noticias repetidas como Figma, datos no actuales. Destinos de navegación no implementados muestran aviso de módulo en preparación. Búsqueda local de accesos principales. Cerrar sesión accesible desde menú o perfil. No hay conexiones reales.

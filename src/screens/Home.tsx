@@ -1,0 +1,85 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Brand } from '../components/Brand'
+import '../styles/home.css'
+
+const assets = import.meta.env.BASE_URL + 'home/'
+const categories = [
+  ['salud','Salud'],['deportes','Deportes'],['cultura','Cultura'],['educacion','Educación'],['ambiente','Ambiente'],['comunidad','Comunidad'],
+] as const
+const services = [
+  {icon:'agenda',bold:'Agenda',light:'de la Comunidad',title:'Agenda de la Comunidad'},
+  {icon:'turnos',bold:'Turnos',light:'y reservas',title:'Turnos y reservas'},
+  {icon:'cursos',bold:'Cursos',light:'e inscripciones',title:'Cursos e inscripciones'},
+  {icon:'consultas',bold:'Consultas',light:'y propuestas',title:'Consultas y propuestas'},
+] as const
+const nav = [['inicio','Inicio'],['gestiones','Gestiones'],['perfil','Perfil'],['asistencia','Asistencia']] as const
+const banners = [
+  {file:'banner-1',title:'Lomas corre en comunidad'},
+  {file:'banner-2',title:'Espectáculos gratuitos'},
+]
+const news = {category:'Deportes',title:'Jornada Deportiva y Ambiental en Llavallol: Bicicleteada y Senderismo en el municipio de Lomas de Zamora',date:'Sábado 20 diciembre 2026'}
+function Pic({name,size=24,className=''}:{name:string;size?:number;className?:string}) {
+  return <img className={'home-icon '+className} src={assets+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
+}
+function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+export function Home({firstName,onLogout}:{firstName:string;onLogout:()=>void}){
+  const [query,setQuery]=useState('')
+  const [sheet,setSheet]=useState<string|null>(null)
+  const [selected,setSelected]=useState<string|null>(null)
+  const [navActive,setNavActive]=useState('Inicio')
+  useEffect(()=>{if(!sheet)return;const listener=(e:KeyboardEvent)=>{if(e.key==='Escape'){setSheet(null);setNavActive('Inicio')}};window.addEventListener('keydown',listener);return()=>window.removeEventListener('keydown',listener)},[sheet])
+  function open(title:string){setSheet(title)}
+  function close(){setSheet(null);setNavActive('Inicio')}
+  function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
+  const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
+  return <section className="home-screen" data-node-id="1305:33275">
+    <header className="home-header">
+      <div className="home-topbar">
+        <button className="home-icon-button" type="button" aria-label="Abrir menú" onClick={()=>open('Menú')}><Pic name="menu"/></button>
+        <Brand white className="home-header-logo"/>
+        <button className="home-icon-button" type="button" aria-label="Notificaciones" onClick={()=>open('Notificaciones')}><Pic name="notificaciones"/></button>
+      </div>
+      <div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>
+    </header>
+    <main className="home-content">
+      <form className="home-search" onSubmit={search}>
+        <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <button type="submit" aria-label="Buscar"><Pic name="search"/></button>
+      </form>
+      <div className="home-categories home-scroll" aria-label="Categorías">
+        {categories.map(([icon,label])=><button type="button" key={icon} className={'home-category'+(selected===label?' selected':'')} onClick={()=>{setSelected(label);open(label)}}><Pic name={icon} size={18}/>{label}</button>)}
+      </div>
+      <div className="home-services" aria-label="Servicios principales">
+        {visibleServices.map(item=><button key={item.icon} className={'home-service home-service-'+item.icon} type="button" onClick={()=>open(item.title)}>
+          <Pic name={item.icon} size={40}/>
+          <span><strong>{item.bold}</strong>{item.icon==='turnos'||item.icon==='consultas'?<br/>:' '}{item.icon==='agenda'?<>de<br/>la Comunidad</>:item.light}</span>
+        </button>)}
+        {!visibleServices.length&&<p className="home-empty">No se encontraron accesos para esta búsqueda.</p>}
+      </div>
+      <div className="home-banners home-scroll" aria-label="Destacados">
+        {banners.map(item=><button key={item.file} type="button" className="home-banner" onClick={()=>open(item.title)}><img src={assets+item.file+'.png'} alt={item.title}/></button>)}
+      </div>
+      <h2 className="home-news-title">Noticias</h2>
+      <div className="home-news home-scroll" aria-label="Noticias">
+        {Array.from({length:4},(_,i)=><article className="home-news-card" key={i}>
+          <img className="home-news-photo" src={assets+'news-1.png'} alt="Participantes de una bicicleteada"/>
+          <div className="home-news-info">
+            <span className="home-news-category">{news.category}</span>
+            <h3>{news.title}</h3>
+            <div className="home-news-date"><Pic name="calendar" size={20}/><span>{news.date}</span></div>
+            <button type="button" className="home-news-link" onClick={()=>open(news.title)}>Leer más <Pic name="arrow"/></button>
+          </div>
+        </article>)}
+      </div>
+    </main>
+    <nav className="home-footer" aria-label="Navegación principal">
+      {nav.map(([icon,label])=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{setNavActive(label);if(label==='Inicio'){setSheet(null);window.scrollTo({top:0,behavior:'smooth'})}else open(label)}}><Pic name={icon} size={36}/><span>{label}</span></button>)}
+    </nav>
+    {sheet&&<div className="home-overlay" onClick={close}>
+      <section className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
+        <div className="home-sheet-heading"><h2>{sheet}</h2><button className="text-button" type="button" onClick={close} aria-label="Cerrar">✕</button></div>
+        {sheet==='Menú'||sheet==='Perfil'?<><p>Perfil de prueba · {firstName}</p><button className="secondary" type="button" onClick={onLogout}>Cerrar sesión</button></>:<><p>{sheet.startsWith('Buscar:')?'El buscador completo se incorporará en una próxima etapa.': 'Este módulo se encuentra en preparación dentro del prototipo.'}</p><button className="secondary" type="button" onClick={close}>Volver al inicio</button></>}
+      </section>
+    </div>}
+  </section>
+}
