@@ -35,8 +35,10 @@ function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
 }
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()=>void;onDelete:()=>void}){
-  const [profilePage,setProfilePage]=useState<ProfilePage|null>(null)
-  const [bookingPage,setBookingPage]=useState<BookingPage|null>(null)
+  const [profilePage,setProfilePage]=useState<ProfilePage>('main')
+  const [bookingPage,setBookingPage]=useState<BookingPage>('gestiones')
+  const [tab,setTab]=useState(0)
+  const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
   const [sheet,setSheet]=useState<string|null>(null)
   const [side,setSide]=useState<SidePanel|null>(null)
@@ -45,24 +47,16 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
   const stageRef=useRef<HTMLDivElement>(null)
   const menuRef=useRef<HTMLElement>(null)
   const notificationsRef=useRef<HTMLElement>(null)
-  const footerRef=useRef<HTMLElement>(null)
   const sideTriggerRef=useRef<HTMLButtonElement|null>(null)
   const sideKeyboardRef=useRef(false)
   const unread=demoNotifications.length-read.length
   useEffect(()=>{
     if(!side)return
-    const stage=stageRef.current
     const panel=side==='menu'?menuRef.current:notificationsRef.current
     const oldOverflow=document.body.style.overflow
     const oldRootOverflow=document.documentElement.style.overflow
     document.body.style.overflow='hidden'
     document.documentElement.style.overflow='hidden'
-    function fit(){
-      if(stage)stage.style.setProperty('--push-panel-height',Math.max(100,(footerRef.current?.getBoundingClientRect().top??window.innerHeight)-stage.getBoundingClientRect().top)+'px')
-    }
-    fit()
-    window.addEventListener('resize',fit)
-    window.visualViewport?.addEventListener('resize',fit)
     if(sideKeyboardRef.current)panel?.focus({preventScroll:true})
     const handle=(e:KeyboardEvent)=>{
       if(e.key==='Escape'){e.preventDefault();closeSide()}
@@ -71,8 +65,6 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     return()=>{
       document.body.style.overflow=oldOverflow
       document.documentElement.style.overflow=oldRootOverflow
-      window.removeEventListener('resize',fit)
-      window.visualViewport?.removeEventListener('resize',fit)
       window.removeEventListener('keydown',handle)
     }
   },[side])
@@ -92,7 +84,6 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     setExpandedNotification(prev=>prev===id?null:id)
   }
   const [selected,setSelected]=useState<string|null>(null)
-  const [navActive,setNavActive]=useState('Inicio')
   const sheetRef=useRef<HTMLElement>(null)
   const triggerRef=useRef<HTMLElement|null>(null)
   const keyboardRef=useRef(false)
@@ -120,23 +111,32 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     setSheet(title)
   }
   function close(){
-    setSheet(null);setNavActive(profilePage?'Perfil':bookingPage==='gestiones'||bookingPage==='detail'||bookingPage==='cancel'?'Gestiones':bookingPage?'':'Inicio')
+    setSheet(null)
     const trigger=triggerRef.current
     if(keyboardRef.current)requestAnimationFrame(()=>trigger?.focus({preventScroll:true}))
   }
-  function showProfile(page:ProfilePage='main'){setSide(null);setBookingPage(null);setSheet(null);setProfilePage(page);setNavActive('Perfil');window.scrollTo({top:0,behavior:'instant'})}
-  function showHome(){setSide(null);setBookingPage(null);setProfilePage(null);setSheet(null);setNavActive('Inicio');window.scrollTo({top:0,behavior:'instant'})}
-  function showBooking(page:BookingPage='categories'){setSide(null);setProfilePage(null);setSheet(null);setBookingPage(page);setNavActive(['gestiones','detail','cancel'].includes(page)?'Gestiones':'');window.scrollTo({top:0,behavior:'instant'})}
+  function selectTab(index:number){
+    setSide(null);setSheet(null);setTab(index)
+  }
+  function showProfile(page:ProfilePage='main'){setProfilePage(page);selectTab(2)}
+  function showHome(){selectTab(0)}
+  function showBooking(page:BookingPage='categories'){setBookingPage(page);selectTab(1)}
+  function showAssistance(){selectTab(3)}
+  useEffect(()=>{
+    stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,behavior:'instant'})
+  },[tab,profilePage,bookingPage])
+  const rootProfile=profilePage==='main'||profilePage==='logout'
+  const rootTab=tab===0||tab===3||(tab===1&&bookingPage==='gestiones')||(tab===2&&rootProfile)
   function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
   const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
-  return <section className={'home-screen'+(profilePage==='main'||profilePage==='logout'?' profile-screen-main':'')} data-node-id={profilePage||bookingPage?undefined:"1305:33275"}>
+  return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1305:33275":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label={side?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>side?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
         <Brand white className="home-header-logo"/>
         <button className="home-icon-button" type="button" aria-label={'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><span className={'home-bell'+(!unread?' home-bell-read':'')}><Pic name="notificaciones"/></span></button>
       </div>
-      {(!bookingPage&&(!profilePage||profilePage==='main'||profilePage==='logout'))&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
+      {rootTab&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
     <div ref={stageRef} className={'home-push-stage'+(side?' push-'+side:'')}>
       <aside ref={menuRef} id="home-push-menu" className="home-push-panel home-push-left" aria-label="Menú principal" aria-hidden={side!=='menu'} inert={side!=='menu'} tabIndex={-1}>
@@ -167,8 +167,9 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
         </div>
       </aside>
       <div className="home-push-content">
-        <div inert={!!side}>
-    {bookingPage?<div inert={!!sheet}><Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome}/></div>:profilePage?<div inert={!!sheet}><Profile page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/></div>:<main className="home-content" inert={!!sheet}>
+        <div className="home-tab-track" style={{transform:'translateX(-'+(tab*100)+'%)'}} inert={!!side||!!sheet}>
+          <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" aria-hidden={tab!==0} inert={tab!==0}>
+            <main className="home-content">
       <form className="home-search" onSubmit={search}>
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><Pic name="search"/></button>
@@ -198,12 +199,26 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
           </div>
         </article>)}
       </div>
-    </main>}
+            </main>
+          </section>
+          <section className="home-tab-pane" data-tab-index="1" aria-label="Gestiones" aria-hidden={tab!==1} inert={tab!==1}>
+            <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome}/>
+          </section>
+          <section className={'home-tab-pane'+(rootProfile?' home-tab-profile':'')} data-tab-index="2" aria-label="Perfil" aria-hidden={tab!==2} inert={tab!==2}>
+            <Profile page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
+          </section>
+          <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" aria-hidden={tab!==3} inert={tab!==3}>
+            <main className="home-assistance">
+              <h1>Asistencia</h1>
+              <div className="message"><img className="home-icon" src={import.meta.env.BASE_URL+'profile/info.png'} width={24} height={24} alt=""/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
+              <button className="secondary" type="button" onClick={showHome}>Volver al inicio</button>
+            </main>
+          </section>
         </div>
       </div>
     </div>
-    <nav ref={footerRef} className="home-footer" aria-label="Navegación principal" inert={!!sheet||!!side}>
-      {nav.map(([icon,label])=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(label==='Inicio')showHome();else if(label==='Perfil')showProfile();else if(label==='Gestiones')showBooking('gestiones');else{setNavActive(label);open(label)}}}>{(profilePage&&(icon==='inicio'||icon==='perfil')||bookingPage&&icon==='inicio')?<img className="home-icon" src={import.meta.env.BASE_URL+'profile/'+(icon==='inicio'?'inicio-off':'perfil-on')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>:<Pic name={icon} size={36}/>}<span>{label}</span></button>)}
+    <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet||!!side}>
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}>{(icon==='inicio'&&tab!==0||icon==='perfil'&&tab===2)?<img className="home-icon" src={import.meta.env.BASE_URL+'profile/'+(icon==='inicio'?'inicio-off':'perfil-on')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>:<Pic name={icon} size={36} className={tab===index&&index!==0?'home-nav-current':''}/>}<span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
