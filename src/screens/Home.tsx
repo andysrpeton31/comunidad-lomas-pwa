@@ -63,14 +63,14 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
   function showHome(){setProfilePage(null);setSheet(null);setNavActive('Inicio');window.scrollTo({top:0,behavior:'instant'})}
   function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
   const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
-  return <section className={'home-screen'+(profilePage==='main'?' profile-screen-main':'')} data-node-id={profilePage?undefined:"1305:33275"}>
+  return <section className={'home-screen'+(profilePage==='main'||profilePage==='logout'?' profile-screen-main':'')} data-node-id={profilePage?undefined:"1305:33275"}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label="Abrir menú" onClick={()=>open('Menú')}><Pic name="menu"/></button>
         <Brand white className="home-header-logo"/>
         <button className="home-icon-button" type="button" aria-label="Notificaciones" onClick={()=>open('Notificaciones')}><Pic name="notificaciones"/></button>
       </div>
-      {(!profilePage||profilePage==='main')&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
+      {(!profilePage||profilePage==='main'||profilePage==='logout')&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
     {profilePage?<div inert={!!sheet}><Profile page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/></div>:<main className="home-content" inert={!!sheet}>
       <form className="home-search" onSubmit={search}>
