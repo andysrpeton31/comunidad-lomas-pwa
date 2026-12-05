@@ -76,8 +76,8 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     setSide(null)
     if(sideKeyboardRef.current)requestAnimationFrame(()=>sideTriggerRef.current?.focus({preventScroll:true}))
   }
-  function toggleSide(panel:SidePanel,trigger:HTMLButtonElement){
-    if(side===panel){closeSide();return}
+  function openSide(panel:SidePanel,trigger:HTMLButtonElement){
+    if(side===panel)return
     sideTriggerRef.current=trigger
     sideKeyboardRef.current=trigger.matches(':focus-visible')
     setSheet(null)
@@ -128,9 +128,9 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
   return <section className={'home-screen'+(profilePage==='main'||profilePage==='logout'?' profile-screen-main':'')} data-node-id={profilePage||bookingPage?undefined:"1305:33275"}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
-        <button className="home-icon-button" type="button" aria-label={side==='menu'?'Cerrar menú':'Abrir menú'} aria-expanded={side==='menu'} aria-controls="home-push-menu" onClick={e=>toggleSide('menu',e.currentTarget)}>{side==='menu'?<span className="home-header-close" aria-hidden="true">×</span>:<Pic name="menu"/>}</button>
+        <button className="home-icon-button" type="button" aria-label={side?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>side?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
         <Brand white className="home-header-logo"/>
-        <button className="home-icon-button" type="button" aria-label={side==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>toggleSide('notifications',e.currentTarget)}>{side==='notifications'?<span className="home-header-close" aria-hidden="true">×</span>:<span className={'home-bell'+(!unread?' home-bell-read':'')}><Pic name="notificaciones"/></span>}</button>
+        <button className="home-icon-button" type="button" aria-label={'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><span className={'home-bell'+(!unread?' home-bell-read':'')}><Pic name="notificaciones"/></span></button>
       </div>
       {(!bookingPage&&(!profilePage||profilePage==='main'||profilePage==='logout'))&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
@@ -196,7 +196,6 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
       </div>
     </main>}
         </div>
-        {side&&<button className="home-push-dismiss" type="button" tabIndex={-1} aria-label="Cerrar panel lateral" onClick={closeSide}/>}
       </div>
     </div>
     <nav ref={footerRef} className="home-footer" aria-label="Navegación principal" inert={!!sheet||!!side}>
