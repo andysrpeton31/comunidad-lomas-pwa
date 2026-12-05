@@ -29,6 +29,10 @@ const news = {category:'Deportes',title:'Jornada Deportiva y Ambiental en Llaval
 function Pic({name,size=24,className=''}:{name:string;size?:number;className?:string}) {
   return <img className={'home-icon '+className} src={assets+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
 }
+function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
+  const mask='url("'+import.meta.env.BASE_URL+'menu/'+name+'.png")'
+  return <span className="home-menu-icon" style={{maskImage:mask,WebkitMaskImage:mask}} aria-hidden="true"/>
+}
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()=>void;onDelete:()=>void}){
   const [profilePage,setProfilePage]=useState<ProfilePage|null>(null)
@@ -137,12 +141,12 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     <div ref={stageRef} className={'home-push-stage'+(side?' push-'+side:'')}>
       <aside ref={menuRef} id="home-push-menu" className="home-push-panel home-push-left" aria-label="Menú principal" aria-hidden={side!=='menu'} inert={side!=='menu'} tabIndex={-1}>
         <div className="home-push-panel-inner">
-          <h2>Menú</h2>
-          <div className="home-push-account"><img className="home-push-icon" src={import.meta.env.BASE_URL+'profile/edit.png'} width={32} height={32} alt=""/><div><strong>Hola, {firstName}</strong><span>Mi cuenta</span></div></div>
           <nav className="home-push-links" aria-label="Accesos del menú">
-            <button type="button" onClick={()=>showProfile()}><Pic name="perfil" size={24}/><span>Mi perfil</span><img className="home-push-icon" src={import.meta.env.BASE_URL+'profile/chevron.png'} width={20} height={20} alt=""/></button>
-            <button type="button" onClick={()=>showBooking()}><Pic name="calendar" size={24}/><span>Turnos y reservas</span><img className="home-push-icon" src={import.meta.env.BASE_URL+'profile/chevron.png'} width={20} height={20} alt=""/></button>
-            <button type="button" className="home-push-logout" onClick={()=>showProfile('logout')}><img className="home-push-icon" src={import.meta.env.BASE_URL+'profile/logout.png'} width={24} height={24} alt=""/><span>Cerrar sesión</span><img className="home-push-icon" src={import.meta.env.BASE_URL+'profile/chevron-red.png'} width={20} height={20} alt=""/></button>
+            <div className="home-push-links-main">
+              <button type="button" onClick={()=>showProfile()}><MenuIcon name="profile"/><span className="home-menu-label">Mi perfil</span><MenuIcon name="chevron"/></button>
+              <button type="button" onClick={()=>showBooking()}><MenuIcon name="calendar"/><span className="home-menu-label">Turnos y reservas</span><MenuIcon name="chevron"/></button>
+            </div>
+            <button type="button" className="home-push-logout" onClick={()=>showProfile('logout')}><MenuIcon name="logout"/><span className="home-menu-label">Cerrar sesión</span><MenuIcon name="chevron"/></button>
           </nav>
         </div>
       </aside>
