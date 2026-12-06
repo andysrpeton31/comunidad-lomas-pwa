@@ -73,7 +73,7 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     if(sideKeyboardRef.current)requestAnimationFrame(()=>sideTriggerRef.current?.focus({preventScroll:true}))
   }
   function openSide(panel:SidePanel,trigger:HTMLButtonElement){
-    if(side===panel)return
+    if(side===panel){closeSide();return}
     sideTriggerRef.current=trigger
     sideKeyboardRef.current=trigger.matches(':focus-visible')
     setSheet(null)
@@ -134,7 +134,7 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label={side?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>side?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
         <Brand white className="home-header-logo"/>
-        <button className="home-icon-button" type="button" aria-label={'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><span className={'home-bell'+(!unread?' home-bell-read':'')}><Pic name="notificaciones"/></span></button>
+        <button className="home-icon-button" type="button" aria-label={side==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><span className={'home-bell'+(!unread?' home-bell-read':'')}><Pic name="notificaciones"/></span></button>
       </div>
       {rootTab&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
@@ -217,7 +217,7 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
         </div>
       </div>
     </div>
-    <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet||!!side}>
+    <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}>{(icon==='inicio'&&tab!==0||icon==='perfil'&&tab===2)?<img className="home-icon" src={import.meta.env.BASE_URL+'profile/'+(icon==='inicio'?'inicio-off':'perfil-on')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>:<Pic name={icon} size={36} className={tab===index&&index!==0?'home-nav-current':''}/>}<span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
