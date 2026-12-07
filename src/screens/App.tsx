@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'rea
 import { Brand } from '../components/Brand'
 import { Home } from './Home'
 import { DevTools } from '../components/DevTools'
+import { useBuild } from '../hooks/useBuild'
 import { DEMO, isDemoDeleted, restoreDemoAccount, deleteDemoAccount, hasSession, markOnboarding, passwordChecks, readOnboarding, resetDemo, signIn, signOut } from '../services/demoAuth'
 
 type Screen = 'splash'|'onboarding'|'entry'|'login'|'terms'|'register'|'registerEmail'|'code'|'password'|'success'|'recover'|'home'
@@ -29,6 +30,12 @@ function PasswordField({value,setValue,disabled=false,label='Contraseña'}:{valu
 }
 export function App() {
   const [screen,setScreen]=useState<Screen>('splash')
+  const buildInfo=useBuild()
+  const [devOpen,setDevOpen]=useState(false)
+  const devTrigger=useRef<HTMLElement|null>(null)
+  function openDev(){devTrigger.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setDevOpen(true)}
+  function closeDev(){setDevOpen(false);requestAnimationFrame(()=>{if(devTrigger.current?.isConnected)devTrigger.current.focus({preventScroll:true})})}
+  const devEntry=<button className="text-button dev-auth-link" type="button" onClick={openDev}>Menú DEV · {buildInfo.build}{buildInfo.status==='available'?' ●':''}</button>
   const [homeRevision,setHomeRevision]=useState(0)
   const [slide,setSlide]=useState(0)
   const [dni,setDni]=useState('')
@@ -42,7 +49,7 @@ export function App() {
   const [purpose,setPurpose]=useState<'register'|'recover'>('register')
   const [sent,setSent]=useState(0)
   const touchX=useRef<number|null>(null)
-  function go(next:Screen){setError('');setScreen(next);window.scrollTo(0,0)}
+  function go(next:Screen){setDevOpen(false);setError('');setScreen(next);window.scrollTo(0,0)}
   function clean(){setDni('');setPassword('');setConfirm('');setEmail('');setCode('');setAccepted(false);setRemember(false);setSent(0)}
   function first(){resetDemo();clean();setSlide(0);go('splash')}
   function demo(){restoreDemoAccount();setHomeRevision(v=>v+1);signIn(true);clean();go('home')}
@@ -68,7 +75,7 @@ export function App() {
       <Brand white municipio className="onboard-municipio"/>
       <button className="onboard-next" onClick={nextSlide}>{slide===3?'Comenzar':'Continuar'} ›</button></div>
     </section>;break
-    case 'entry':content=<AuthFrame entry><div className="entry-actions" data-node-id="1227:15750"><Message><strong>¿Ya tenés cuenta en Comunidad Lomas?</strong><br/>Ingresá con tu mismo DNI y contraseña.</Message><Primary onClick={()=>{clean();go('login')}}>Ingresar</Primary><Secondary onClick={register}>Crear cuenta</Secondary></div></AuthFrame>;break
+    case 'entry':content=<AuthFrame entry><div className="entry-actions" data-node-id="1227:15750"><Message><strong>¿Ya tenés cuenta en Comunidad Lomas?</strong><br/>Ingresá con tu mismo DNI y contraseña.</Message><Primary onClick={()=>{clean();go('login')}}>Ingresar</Primary><Secondary onClick={register}>Crear cuenta</Secondary>{devEntry}</div></AuthFrame>;break
     case 'login':content=<AuthFrame back={()=>go('entry')}><form className="auth-form" onSubmit={login} data-node-id="1227:15666">
       <Field label="DNI"><input inputMode="numeric" autoComplete="off" placeholder="Ingresar DNI" value={dni} maxLength={8} onChange={e=>{setDni(e.target.value.replace(/\D/g,''));setError('')}}/></Field>
       <PasswordField value={password} setValue={setPassword} disabled={dni.length<8}/>
@@ -76,6 +83,7 @@ export function App() {
       {error&&<Message error={!error.startsWith('Cuenta eliminada correctamente')}>{error}</Message>}
       <Primary type="submit" disabled={dni.length!==8||!password}>Ingresar</Primary>
       <button className="text-button demo-fill" type="button" onClick={()=>{setDni(DEMO.dni);setPassword(DEMO.password);setRemember(true);setError('')}}>Completar datos de prueba</button>
+      {devEntry}
     </form></AuthFrame>;break
     case 'terms':content=<AuthFrame back={()=>go('entry')}><div className="auth-form"><h1>Términos y condiciones</h1><Message>Texto de prueba. No representa las condiciones legales oficiales del Municipio.</Message><p>Esta es una simulación para validar el flujo de registro. No ingreses datos personales ni contraseñas reales.</p><label className="check"><input type="checkbox" checked={accepted} onChange={e=>setAccepted(e.target.checked)}/>Acepto los términos de esta simulación.</label><Primary disabled={!accepted} onClick={()=>go('register')}>Continuar</Primary></div></AuthFrame>;break
     case 'register':content=<AuthFrame back={()=>go('terms')}><form className="auth-form" onSubmit={e=>{e.preventDefault();if(dni!==DEMO.dni){setError('Usá el DNI de prueba 00000000.');return}setEmail(DEMO.email);go('registerEmail')}}><span className="step">Paso 1 de 3</span><h1>Datos personales</h1><Field label="DNI"><input inputMode="numeric" maxLength={8} placeholder="Ingresar DNI" value={dni} onChange={e=>setDni(e.target.value.replace(/\D/g,''))}/></Field><button type="button" className="text-button" onClick={()=>setDni(DEMO.dni)}>Usar DNI de prueba</button>{dni===DEMO.dni&&<><Message>Identidad verificada (simulación).</Message><Field label="Nombre"><input readOnly value={DEMO.firstName}/></Field><Field label="Apellido"><input readOnly value={DEMO.lastName}/></Field></>}{error&&<Message error>{error}</Message>}<Primary type="submit" disabled={dni.length!==8}>Continuar</Primary></form></AuthFrame>;break
@@ -84,7 +92,7 @@ export function App() {
     case 'code':content=<AuthFrame back={()=>go(purpose==='register'?'registerEmail':'recover')}><form className="auth-form" onSubmit={verify}><h1>Verificá tu correo</h1><p>Ingresá el código de seis dígitos enviado a {email}.</p><Field label="Código de verificación"><input className="otp" inputMode="numeric" maxLength={6} autoComplete="off" placeholder="000000" value={code} onChange={e=>{setCode(e.target.value.replace(/\D/g,''));setError('')}}/></Field><Message>Correo simulado: el código es <strong>{DEMO.code}</strong>.</Message>{sent>0&&<p role="status">Código de prueba reenviado.</p>}{error&&<Message error>{error}</Message>}<Primary type="submit" disabled={code.length!==6}>Verificar</Primary><button type="button" className="text-button" onClick={()=>{setCode('');setSent(s=>s+1);setError('')}}>Reenviar código</button></form></AuthFrame>;break
     case 'password':content=<AuthFrame back={()=>go('code')}><form className="auth-form" onSubmit={finishPassword}>{purpose==='register'&&<span className="step">Paso 3 de 3</span>}<h1>{purpose==='register'?'Creá tu contraseña':'Nueva contraseña'}</h1><PasswordField value={password} setValue={setPassword}/><ul className="password-rules">{['Al menos 8 caracteres','Una letra mayúscula','Una letra minúscula','Un número'].map((t,i)=><li key={t} className={passwordChecks(password)[i]?'valid':''}>{passwordChecks(password)[i]?'✓':'○'} {t}</li>)}</ul><PasswordField label="Confirmar contraseña" value={confirm} setValue={setConfirm}/><Message>Contraseña simulada. No se guarda. Usá {DEMO.password} para volver a ingresar.</Message>{error&&<Message error>{error}</Message>}<Primary type="submit" disabled={!passwordChecks(password).every(Boolean)||!confirm||confirm!==password}>Confirmar</Primary></form></AuthFrame>;break
     case 'success':content=<AuthFrame><div className="auth-form success"><div className="success-mark" aria-hidden="true">✓</div><h1>{purpose==='register'?'¡Cuenta creada!':'¡Contraseña actualizada!'}</h1><p>La operación de prueba finalizó correctamente.</p><Primary onClick={()=>{if(purpose==='register')demo();else{clean();go('login')}}}>{purpose==='register'?'Ingresar':'Volver al login'}</Primary></div></AuthFrame>;break
-    case 'home':content=<Home key={homeRevision} firstName={DEMO.firstName} onLogout={profileLogout} onDelete={profileDelete}/>;break
+    case 'home':content=<Home key={homeRevision} firstName={DEMO.firstName} onLogout={profileLogout} onDelete={profileDelete} onOpenDev={openDev} devBuild={buildInfo.build} devUpdateAvailable={buildInfo.status==='available'} devOpen={devOpen}/>;break
   }
-  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}>{content}{screen!=='splash'&&<DevTools onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
+  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div className="app-screen-content" inert={devOpen}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen} onClose={closeDev} buildInfo={buildInfo} onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
 }

@@ -68,7 +68,6 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .success-mark{display:grid;place-items:center;background:#e3f4e8;color:#217a4b;border-radius:100%;width:64px;height:64px;font-size:36px}
 .home-placeholder{padding:calc(40px + env(safe-area-inset-top)) var(--space) 90px;display:flex;flex-direction:column;gap:24px}
 .home-logo{width:180px}
-.dev-chip{position:fixed;z-index:50;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #8794a2;border-radius:30px;background:#283847;color:#fff;font-size:11px;font-weight:600;padding:6px 12px;min-height:30px;white-space:nowrap;box-shadow:0 2px 10px #0003}
 .dev-overlay{position:fixed;inset:0;background:#172d4466;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .dev-sheet{width:min(100%,480px);max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:24px 24px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:14px;color:#263648}
 .dev-head{display:flex;justify-content:space-between;align-items:center;font-size:18px}
@@ -85,3 +84,5 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .dev-actions button:disabled{opacity:.55;cursor:wait}
 
 .dev-icon-report{background:#edf1f5;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px;color:#263648;font-size:12px;line-height:1.45}.dev-icon-report p{font-size:12px;line-height:1.45;margin:4px 0 0;color:#46586b}.dev-icon-report-list{display:grid;gap:10px}.dev-icon-report-row{display:flex;align-items:center;gap:10px;min-width:0}.dev-icon-report-row img{border-radius:10px;object-fit:contain;flex:none}.dev-icon-report-row>div{min-width:0;overflow-wrap:anywhere}.dev-icon-report-row small{display:block;font-size:11px;color:#526579}.dev-icon-error{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid #a92222;color:#a92222;flex:none}.dev-icon-report .secondary{font-size:13px;min-height:44px}
+
+.app-screen-content{display:contents}.dev-auth-link{align-self:center;font-size:12px;color:#65788a;min-height:34px}.dev-sheet:focus{outline:none}

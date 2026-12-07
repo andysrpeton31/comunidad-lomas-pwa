@@ -34,7 +34,7 @@ function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
   return <span className="home-menu-icon" style={{maskImage:mask,WebkitMaskImage:mask}} aria-hidden="true"/>
 }
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()=>void;onDelete:()=>void}){
+export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [profilePage,setProfilePage]=useState<ProfilePage>('main')
   const [bookingPage,setBookingPage]=useState<BookingPage>('gestiones')
   const [tab,setTab]=useState(0)
@@ -59,7 +59,7 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
     document.documentElement.style.overflow='hidden'
     if(sideKeyboardRef.current)panel?.focus({preventScroll:true})
     const handle=(e:KeyboardEvent)=>{
-      if(e.key==='Escape'){e.preventDefault();closeSide()}
+      if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();closeSide()}
     }
     window.addEventListener('keydown',handle)
     return()=>{
@@ -145,6 +145,7 @@ export function Home({firstName,onLogout,onDelete}:{firstName:string;onLogout:()
             <div className="home-push-links-main">
               <button type="button" onClick={()=>showProfile()}><MenuIcon name="profile"/><span className="home-menu-label">Mi perfil</span><MenuIcon name="chevron"/></button>
               <button type="button" onClick={()=>showBooking()}><MenuIcon name="calendar"/><span className="home-menu-label">Turnos y reservas</span><MenuIcon name="chevron"/></button>
+              <button type="button" className="home-menu-dev" aria-haspopup="dialog" aria-expanded={devOpen} onClick={onOpenDev}><svg className="home-menu-dev-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span className="home-menu-label">Menú DEV</span><span className="home-menu-build">{devBuild}{devUpdateAvailable&&<i aria-label="Nueva versión disponible"/>}</span><MenuIcon name="chevron"/></button>
             </div>
             <button type="button" className="home-push-logout" onClick={()=>showProfile('logout')}><MenuIcon name="logout"/><span className="home-menu-label">Cerrar sesión</span><MenuIcon name="chevron"/></button>
           </nav>
