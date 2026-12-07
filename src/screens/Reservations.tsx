@@ -1,6 +1,7 @@
 // Local UX prototype only. No municipal services or personal data are transmitted.
 import { useEffect, useState, type ReactNode } from 'react'
 import '../styles/reservations.css'
+import { Dropdown } from '../components/UIControls'
 
 export type BookingPage='categories'|'sports'|'health'|'rules'|'court'|'schedule'|'game'|'guests'|'review'|'confirmed'|'gestiones'|'detail'|'cancel'|'unavailable'
 type Guest={dni:string;firstName:string;lastName:string}
@@ -20,11 +21,7 @@ function slotTime(date:string,hour:number){const d=dateObj(date);d.setHours(hour
 function Pic({name,profile=false,size=24}:{name:string;profile?:boolean;size?:number}){return <img className="booking-icon" src={import.meta.env.BASE_URL+(profile?'profile/':'reservations/')+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>}
 function Notice({children}:{children:ReactNode}){return <div className="message booking-notice"><Pic name="info" profile/><div>{children}</div></div>}
 function Actions({primary,onPrimary,secondary,onSecondary,disabled=false}:{primary:string;onPrimary:()=>void;secondary?:string;onSecondary?:()=>void;disabled?:boolean}){return <div className="booking-actions"><button className="primary" type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className="secondary" type="button" onClick={onSecondary}>{secondary}</button>}</div>}
-function Choice({label,placeholder,value,options,onChange,disabled=false}:{label:string;placeholder:string;value:string;options:{value:string;label:string;disabled?:boolean}[];onChange:(value:string)=>void;disabled?:boolean}){
-  const [open,setOpen]=useState(false)
-  useEffect(()=>{setOpen(false)},[value,disabled])
-  return <div className="booking-choice"><div className="field"><span>{label}</span><button className={'booking-select'+(value?' chosen':'')} type="button" disabled={disabled} aria-label={label+': '+(value||placeholder)} aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span>{options.find(o=>o.value===value)?.label||placeholder}</span><Pic name="expand" profile/></button></div>{open&&<div className="booking-options">{options.map(o=><button type="button" key={o.value} disabled={o.disabled} onClick={()=>{onChange(o.value);setOpen(false)}}>{o.label}</button>)}</div>}</div>
-}
+const Choice=Dropdown
 function Summary({booking}:{booking:Booking}){
   const items=[['calendar','Fecha',dateText(booking.date)],['time','Horario',hourText(booking.hour)+' a '+hourText(booking.hour+1)+' h'],['location','Lugar','Parque de Lomas'],['court','Cancha',booking.court],['players','Tipo de juego',booking.players+' jugadores']]
   return <div className="booking-summary">{items.map(([icon,label,value])=><div key={icon}><Pic name={icon}/><span>{label}</span><strong>{value}</strong></div>)}</div>

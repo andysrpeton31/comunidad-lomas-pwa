@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from './screens/App'
 import '@fontsource-variable/montserrat'
 import './styles/global.css'
+import './styles/ui-kit.css'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
 

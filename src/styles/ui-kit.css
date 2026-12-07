@@ -1,0 +1,87 @@
+/* UI kit COMPONENTES — source IDs and decisions in docs/ui-kit-audit.md. */
+:root{--kit-field-height:48px;--kit-button-height:56px;--kit-radius:16px;--kit-neutral:#888;--kit-error:#ff344f;--kit-error-bg:#fff0f0;--kit-success:#2abb5b;--kit-success-bg:#f1fcf4;--kit-disabled:#d1d1d1;--kit-snack:#454545}
+.kit-icon{display:block;flex:none;object-fit:contain}
+.primary,.secondary{min-height:var(--kit-button-height);border-radius:var(--kit-radius);font-size:16px;font-weight:500;line-height:1.5;padding:12px 24px;box-shadow:none}
+.primary:disabled,.secondary:disabled{background:var(--kit-disabled);border:1px solid var(--kit-neutral);color:var(--kit-neutral);box-shadow:none;opacity:1}
+.field,.kit-dropdown{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--primary)}
+.field>span,.kit-label{font-size:16px;font-weight:500;line-height:26px}
+.field input:not([type=checkbox]):not([type=radio]),.kit-control{height:var(--kit-field-height);min-height:var(--kit-field-height);width:100%;min-width:0;border:1px solid var(--primary);border-radius:var(--kit-radius);padding:0 24px;background:#fff;color:var(--primary);font-size:14px;font-weight:400;line-height:26px;font-family:var(--font-family);box-shadow:none}
+.field input::placeholder{color:var(--primary-400);opacity:1}
+.field input:not([type=checkbox]):not([type=radio]):focus,.kit-control:focus-visible,.kit-control.is-open{border-width:2px;outline:none}
+.field input:not([type=checkbox]):not([type=radio]):not(:placeholder-shown),.field input:read-only,.kit-control.is-filled{border-width:2px;background:var(--primary-50);font-weight:700;color:var(--primary)}
+.field input:placeholder-shown:focus{background:#fff;font-weight:400}
+.field input:disabled,.kit-control:disabled{opacity:1;border-color:var(--kit-neutral);background:#f3f3f3;color:var(--kit-neutral);font-weight:400}
+.field input:disabled::placeholder{color:var(--kit-neutral)}
+.field-error>span,.field-feedback{color:var(--kit-error)}
+.field-feedback{font-size:14px;font-weight:500;line-height:26px}
+.field input[aria-invalid=true],.field-error input:not([type=checkbox]):not([type=radio]){border:1px solid var(--kit-error);background:var(--kit-error-bg);color:var(--kit-error);font-weight:700}
+.password-wrap input:not([type=checkbox]){padding-right:64px}
+.password-wrap .visibility{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:0;background:none;display:grid;place-items:center;padding:8px;min-width:40px;min-height:40px;color:var(--primary)}
+.password-wrap .visibility:disabled{opacity:.45}
+.kit-select{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;color:var(--primary-400)}
+.kit-select>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kit-select.is-open .kit-icon{transform:rotate(180deg)}
+.kit-select.is-open:not(.is-filled){color:var(--primary)}
+.kit-options{display:flex;flex-direction:column;gap:8px;border:1px solid var(--primary);border-radius:16px;background:var(--primary-50);padding:15px 24px;max-height:262px;overflow-y:auto;overscroll-behavior:contain}
+.kit-options button{border:0;background:none;color:var(--primary);text-align:left;font-size:14px;font-weight:400;min-height:32px;line-height:26px;padding:3px 0;white-space:normal}
+.kit-options button[aria-selected=true]{font-weight:700}
+.kit-options button.highlight,.kit-options button:focus-visible{background:var(--primary-100);outline:2px solid var(--primary);outline-offset:1px;border-radius:4px}
+.kit-options button:disabled{color:var(--kit-neutral);opacity:.7}
+.kit-dropdown.compact{position:relative}
+.kit-dropdown.compact .kit-select{padding:0 8px;gap:3px;font-weight:400}
+.kit-dropdown.compact .kit-select .kit-icon{width:20px;height:20px}
+.kit-dropdown.compact .kit-options{position:absolute;top:calc(100% + 5px);z-index:4;min-width:88px;width:100%;padding:8px 16px}
+.profile-cuil{grid-template-columns:minmax(0,88fr) 12px minmax(0,140fr) 12px minmax(0,72fr);gap:4px}
+.profile-cuil input:not([type=checkbox]){padding:0 6px;text-align:center}
+.check input[type=checkbox]{appearance:none;-webkit-appearance:none;border:0;border-radius:0;width:15px;height:15px;min-width:15px;min-height:15px;margin:0;background:transparent;position:relative;display:grid;place-items:center;flex:none;cursor:pointer}
+.check input[type=checkbox]::before{content:"";position:absolute;inset:0;border:1px solid var(--primary)}
+.check input[type=checkbox]:checked::after{content:"";position:absolute;inset:2px;background:var(--primary)}
+.check{min-height:32px;gap:10px}
+.kit-otp{position:relative;display:grid;gap:10px;min-width:0;align-items:center}
+.kit-otp input{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;z-index:1;cursor:text}
+.kit-otp>span{min-width:0;min-height:81px;border:2px solid var(--primary);border-radius:16px;display:grid;place-items:center;font-size:clamp(26px,8vw,42px);font-weight:500;color:var(--primary);background:white}
+.kit-otp>span.filled{background:var(--primary-50);border-width:4px}
+.kit-otp:focus-within>span.next{border:4px solid var(--primary-400)}
+.kit-otp.is-error>span{border-color:var(--kit-error);background:var(--kit-error-bg);color:var(--kit-error)}
+.kit-otp:has(>span:nth-child(7)){gap:5px}
+.kit-otp:has(>span:nth-child(7))>span{min-height:68px;font-size:30px;border-radius:12px}
+.kit-strength{display:flex;flex-direction:column;gap:4px;color:#3d3d3d;font-size:14px}
+.kit-strength-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kit-strength-bars span{height:4px;border-radius:1px;background:#b0b0b0}
+.kit-strength-bars span.valid{background:var(--kit-success)}
+.kit-strength>strong{line-height:30px;font-size:14px}
+.kit-strength.complete>strong,.kit-strength li.valid{color:var(--kit-success)}
+.kit-strength ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kit-strength li{display:flex;align-items:center;gap:8px;min-height:24px}
+.kit-strength img{display:block;flex:none;object-fit:contain}
+.message{border-radius:16px;background:var(--primary-50);padding:16px;gap:12px;color:var(--primary);font-size:13px;line-height:1.35}
+.message.error,.profile-message.error{background:var(--kit-error-bg);color:var(--kit-error)}
+.home-search{padding:0 24px;gap:8px}
+.home-search:focus-within{border:2px solid var(--primary);outline:none}
+.home-search.is-filled{background:var(--primary-50);border:2px solid var(--primary)}
+.home-search.is-filled input{font-weight:700;color:var(--primary)}
+.home-search button{width:24px;flex:none}
+.home-footer{border-top:0;gap:0;padding:14px 10px calc(25px + env(safe-area-inset-bottom));height:calc(100px + env(safe-area-inset-bottom))}
+.home-footer button{height:61px;min-height:61px;gap:0;font-size:12px;font-weight:500;justify-content:flex-start;color:#888}
+.home-footer button>span{height:25px;display:grid;place-items:center;line-height:1.15}
+.home-footer .home-icon{width:36px;height:36px;filter:none}
+.home-nav-indicator{position:absolute;top:0;width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--primary);transform:translateX(-50%);transition:left 280ms cubic-bezier(.22,.72,.2,1);pointer-events:none}
+.home-service{box-shadow:none}
+.booking-categories button{font-weight:500}
+.booking-calendar{padding:17px;box-shadow:none}
+.booking-days,.booking-slot-row{gap:0}
+.booking-days{padding-bottom:16px}
+.booking-days>div{gap:5px}
+.booking-days strong,.booking-days span{font-weight:500}
+.booking-slots{gap:0;max-height:288px;padding-right:0}
+.booking-slot-row{min-height:48px;flex:none}
+.booking-slot-row button{min-height:33px;border-radius:999px;font-weight:400}
+.booking-slot-row button:disabled{color:#888}
+.booking-legend{color:#24313e}
+.legend-0{background:#e5f2fa}.legend-1{background:#d0d5da}
+.booking-status{display:inline-flex;align-items:center;min-height:30px;border-radius:20px;background:var(--kit-success-bg);color:var(--kit-success);font-size:14px;font-weight:500;padding:6px 10px}
+.booking-status.cancelled{background:var(--kit-error-bg);color:var(--kit-error)}
+.profile-snack{background:var(--kit-snack);border-radius:16px;min-height:48px;font-weight:400;padding:10px 16px;box-shadow:none}
+.profile-confirm button{font-size:14px;color:#338bff}
+@media(max-width:350px){.home-footer button{font-size:11px}.kit-otp>span{min-height:72px}.kit-dropdown.compact .kit-select{padding-inline:6px}.kit-dropdown.compact .kit-select .kit-icon{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.home-nav-indicator{transition:none}}

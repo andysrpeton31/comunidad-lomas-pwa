@@ -134,7 +134,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label={side?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>side?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
         <Brand white className="home-header-logo"/>
-        <button className="home-icon-button" type="button" aria-label={side==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><span className={'home-bell'+(!unread?' home-bell-read':'')}><Pic name="notificaciones"/></span></button>
+        <button className="home-icon-button" type="button" aria-label={side==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
       {rootTab&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
@@ -171,9 +171,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <div className="home-tab-track" style={{transform:'translateX(-'+(tab*100)+'%)'}} inert={!!side||!!sheet}>
           <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" aria-hidden={tab!==0} inert={tab!==0}>
             <main className="home-content">
-      <form className="home-search" onSubmit={search}>
+      <form className={'home-search'+(query.trim()?' is-filled':'')} onSubmit={search}>
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
-        <button type="submit" aria-label="Buscar"><Pic name="search"/></button>
+        <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
       <div className="home-categories home-scroll" aria-label="Categorías">
         {categories.map(([icon,label])=><button type="button" key={icon} className={'home-category'+(selected===label?' selected':'')} onClick={()=>{setSelected(label);if(label==='Deportes')showBooking('sports');else if(label==='Salud')showBooking('health');else open(label)}}><Pic name={icon} size={18}/>{label}</button>)}
@@ -219,7 +219,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       </div>
     </div>
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}>{(icon==='inicio'&&tab!==0||icon==='perfil'&&tab===2)?<img className="home-icon" src={import.meta.env.BASE_URL+'profile/'+(icon==='inicio'?'inicio-off':'perfil-on')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>:<Pic name={icon} size={36} className={tab===index&&index!==0?'home-nav-current':''}/>}<span>{label}</span></button>)}
+      <span className="home-nav-indicator" aria-hidden="true" style={{left:'calc(10px + (100% - 20px) * '+((tab+.5)/4)+')'}}/>
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/><span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
