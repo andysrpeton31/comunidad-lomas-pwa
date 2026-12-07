@@ -142,7 +142,6 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
   },[tab,profilePage,bookingPage])
   const rootProfile=profilePage==='main'||profilePage==='logout'
-  const rootTab=tab===0||tab===3||(tab===1&&bookingPage==='gestiones')||(tab===2&&rootProfile)
   function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
   const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
   return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1305:33275":undefined}>
@@ -152,7 +151,6 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <Brand white className="home-header-logo"/>
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
-      {rootTab&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
     <div ref={stageRef} className="home-push-stage" data-motion-direction={motion?.direction??'left'}>
       <aside ref={menuRef} id="home-push-menu" className="home-push-panel home-push-left" aria-label="Menú principal" {...viewProps('menu')} tabIndex={-1}>
@@ -186,6 +184,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
 
           <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" {...viewProps(0)}>
             <main className="home-content">
+      <h1 className="home-welcome">¡Hola, {firstName}!</h1>
       <form className={'home-search'+(query.trim()?' is-filled':'')} onSubmit={search}>
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
