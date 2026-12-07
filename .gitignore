@@ -155,3 +155,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Generated app icon raster assets (source SVG is tracked)
+/public/icons/comunidad-v4-*.png

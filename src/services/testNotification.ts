@@ -17,7 +17,7 @@ export async function sendTestNotification():Promise<void>{
     if(typeof registration.showNotification!=='function')throw new Error('Este navegador no admite notificaciones persistentes.')
     const options: NotificationOptions & {renotify:boolean} = {
       body:'¡Hola, vecino! Esta es una notificación de prueba de Comunidad Lomas.',
-      icon:new URL(import.meta.env.BASE_URL+'icons/comunidad-v3-any-192.png',window.location.origin).href,
+      icon:new URL(import.meta.env.BASE_URL+'icons/comunidad-v4-any-192.png',window.location.origin).href,
       tag:'lomas-dev-test',
       renotify:true,
       data:{type:'lomas-dev-test'},

@@ -10,25 +10,25 @@
   "theme_color": "#236999",
   "icons": [
     {
-      "src": "icons/comunidad-v3-any-192.png",
+      "src": "icons/comunidad-v4-any-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/comunidad-v3-any-512.png",
+      "src": "icons/comunidad-v4-any-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/comunidad-v3-maskable-192.png",
+      "src": "icons/comunidad-v4-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/comunidad-v3-maskable-512.png",
+      "src": "icons/comunidad-v4-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

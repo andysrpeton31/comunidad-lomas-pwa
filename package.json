@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build && node scripts/finalize-build.mjs",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "predev": "npm run icons:generate",
+    "prebuild": "npm run icons:generate"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -18,6 +21,7 @@
     "@types/react-dom": "^19.2.0",
     "typescript": "^5.9.3",
     "vite": "^7.2.2",
-    "@vitejs/plugin-react": "^5.1.1"
+    "@vitejs/plugin-react": "^5.1.1",
+    "@resvg/resvg-js": "2.6.2"
   }
 }
