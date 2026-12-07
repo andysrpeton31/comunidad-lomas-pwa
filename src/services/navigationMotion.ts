@@ -2,27 +2,40 @@ import type { ProfilePage } from '../screens/Profile'
 import type { BookingPage } from '../screens/Reservations'
 
 export type SidePanel='menu'|'notifications'
+export type View=number|SidePanel
 export type NavIntent={kind:'tab';tab:number;profilePage?:ProfilePage;bookingPage?:BookingPage}|{kind:'side';side:SidePanel|null}
-export type NavigationState={tab:number;side:SidePanel|null;profilePage:ProfilePage;bookingPage:BookingPage;phase:'idle'|'tabs'|'panel';pending:NavIntent|null;revision:number}
-export const initialNavigation:NavigationState={tab:0,side:null,profilePage:'main',bookingPage:'gestiones',phase:'idle',pending:null,revision:0}
+export type Motion={from:View;to:View;direction:'left'|'right'}
+export type NavigationState={tab:number;side:SidePanel|null;profilePage:ProfilePage;bookingPage:BookingPage;motion:Motion|null;pending:NavIntent|null;revision:number}
+export const initialNavigation:NavigationState={tab:0,side:null,profilePage:'main',bookingPage:'gestiones',motion:null,pending:null,revision:0}
 type Action={type:'request';intent:NavIntent}|{type:'finish';revision:number}
+export function visibleView(state:NavigationState):View{return state.side??state.tab}
 function apply(state:NavigationState,intent:NavIntent):NavigationState{
+  const from=visibleView(state)
   if(intent.kind==='side'){
-    if(state.side===intent.side)return {...state,pending:null,phase:'idle'}
-    return {...state,side:intent.side,pending:null,phase:'panel',revision:state.revision+1}
+    if(state.side===intent.side)return {...state,pending:null,motion:null}
+    const to=intent.side??state.tab
+    // Opening a panel respects its physical side; closing reverses that direction.
+    const direction=intent.side?(intent.side==='menu'?'right':'left'):(state.side==='menu'?'left':'right')
+    return {...state,side:intent.side,pending:null,motion:{from,to,direction},revision:state.revision+1}
   }
-  // Close the side panel before moving the inner track. Simultaneous nested transforms
-  // otherwise cancel, double the distance, or expose an intermediate blank strip.
-  if(state.side)return {...state,side:null,pending:intent,phase:'panel',revision:state.revision+1}
-  const moved=state.tab!==intent.tab
-  return {...state,tab:intent.tab,profilePage:intent.profilePage??state.profilePage,bookingPage:intent.bookingPage??state.bookingPage,pending:null,phase:moved?'tabs':'idle',revision:state.revision+(moved?1:0)}
+  const to=intent.tab
+  const next={...state,side:null,tab:to,profilePage:intent.profilePage??state.profilePage,bookingPage:intent.bookingPage??state.bookingPage,pending:null}
+  if(from===to)return {...next,motion:null}
+  // The underlying tab stays selected when a side panel is open. Its index,
+  // not the panel's physical location, determines the direction of tab changes.
+  const direction=to>state.tab?'left':to<state.tab?'right':state.side==='menu'?'left':'right'
+  return {...next,motion:{from,to,direction},revision:state.revision+1}
 }
 export function navigationReducer(state:NavigationState,action:Action):NavigationState{
   if(action.type==='request'){
-    if(state.phase!=='idle')return {...state,pending:action.intent}
+    if(state.motion)return {...state,pending:action.intent}
     return apply(state,action.intent)
   }
-  if(state.phase==='idle'||action.revision!==state.revision)return state
-  const settled:NavigationState={...state,phase:'idle',pending:null}
+  if(!state.motion||action.revision!==state.revision)return state
+  const settled:NavigationState={...state,motion:null,pending:null}
   return state.pending?apply(settled,state.pending):settled
+}
+export function viewRole(state:NavigationState,view:View):'enter'|'exit'|'current'|'hidden'{
+  if(state.motion)return view===state.motion.to?'enter':view===state.motion.from?'exit':'hidden'
+  return visibleView(state)===view?'current':'hidden'
 }

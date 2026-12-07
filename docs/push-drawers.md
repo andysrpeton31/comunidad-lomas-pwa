@@ -5,4 +5,4 @@ Menú revisado: cuatro accesos incluyendo Menú DEV, sin título ni saludo. Text
 
 Menú DEV: tercer acceso después de Turnos y reservas, con versión actual y punto si hay actualización. Abre el mismo bottom sheet de herramientas sobre el menú lateral; al cerrar vuelve al menú. El acceso flotante se elimina. Se conserva un enlace no flotante en Entrada y Login para las pruebas previas a la autenticación.
 
-El cierre de panel y el cambio de pestaña se coordinan en navigationMotion.ts: no se animan simultáneamente. La barra inferior no se deshabilita; se conserva la última intención durante la transición. El tamaño del stage no cambia por abrir paneles.
+Si se selecciona otra pestaña con un panel abierto, la dirección del cambio de pestaña prima sobre el cierre físico del panel. El panel sale y el destino entra en una única transición de 280ms. Se mantiene el índice activo subyacente mientras el panel está abierto. Pulsar la pestaña actual cierra el panel de manera natural sin reiniciar el subflujo.

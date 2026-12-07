@@ -2,27 +2,42 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import ts from 'typescript'
 const code=ts.transpileModule(readFileSync(new URL('../src/services/navigationMotion.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText
-const {initialNavigation,navigationReducer:r}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))
+const {initialNavigation,navigationReducer:r,visibleView,viewRole}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))
 const request=(s,intent)=>r(s,{type:'request',intent})
 const finish=s=>r(s,{type:'finish',revision:s.revision})
 const tab=(s,n,route={})=>request(s,{kind:'tab',tab:n,...route})
 const side=(s,name)=>request(s,{kind:'side',side:name})
+const views=[0,1,2,3,'menu','notifications']
 let count=0
-for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(const panel of ['menu','notifications']){
+for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(const panel of [null,'menu','notifications']){
   let s=finish(tab(initialNavigation,a))
-  s=finish(side(s,panel))
+  if(panel)s=finish(side(s,panel))
   s=tab(s,b)
-  assert.equal(s.side,null);assert.equal(s.tab,a);assert.equal(s.phase,'panel')
-  s=finish(s);assert.equal(s.tab,b);assert.equal(s.phase,a===b?'idle':'tabs')
-  s=finish(s);assert.equal(s.phase,'idle');assert.equal(s.pending,null);count++
+  assert.equal(s.side,null);assert.equal(s.tab,b)
+  if(a===b&&!panel){assert.equal(s.motion,null)}
+  else{
+    assert.deepEqual(s.motion,{from:panel??a,to:b,direction:b>a?'left':b<a?'right':panel==='menu'?'left':'right'})
+    assert.equal(views.filter(v=>viewRole(s,v)!=='hidden').length,2)
+    assert.equal(viewRole(s,b),'enter')
+    assert.equal(viewRole(s,panel??a),'exit')
+  }
+  s=finish(s);assert.equal(s.motion,null);assert.equal(s.pending,null);assert.equal(visibleView(s),b);count++
+}
+for(let a=0;a<4;a++)for(const p of ['menu','notifications']){
+ let s=finish(tab(initialNavigation,a));s=side(s,p)
+ assert.deepEqual(s.motion,{from:a,to:p,direction:p==='menu'?'right':'left'})
+ s=finish(s);s=side(s,null)
+ assert.deepEqual(s.motion,{from:p,to:a,direction:p==='menu'?'left':'right'});count++
 }
 let s=side(initialNavigation,'menu')
 s=tab(s,1);s=tab(s,3);s=finish(s)
-assert.equal(s.phase,'panel');assert.equal(s.tab,0);assert.equal(s.side,null)
-s=finish(s);assert.equal(s.tab,3);assert.equal(s.phase,'tabs')
-s=side(s,'notifications');s=finish(s);assert.equal(s.side,'notifications');assert.equal(s.phase,'panel')
-s=side(s,null);s=finish(s);assert.equal(s.side,null);s=finish(s);assert.equal(s.phase,'idle')
+assert.deepEqual(s.motion,{from:'menu',to:3,direction:'left'})
+s=side(s,'notifications');s=finish(s)
+assert.deepEqual(s.motion,{from:3,to:'notifications',direction:'left'})
+s=finish(s);s=side(s,'menu')
+assert.deepEqual(s.motion,{from:'notifications',to:'menu',direction:'right'})
+s=finish(s);s=side(s,null);s=finish(s);assert.equal(s.motion,null);assert.equal(s.tab,3)
 s=tab(s,1,{bookingPage:'rules'});s=finish(s);assert.equal(s.bookingPage,'rules')
-s=tab(s,1,{bookingPage:'schedule'});assert.equal(s.phase,'idle');assert.equal(s.bookingPage,'schedule')
+s=tab(s,1,{bookingPage:'schedule'});assert.equal(s.motion,null);assert.equal(s.bookingPage,'schedule')
 const stale=r(s,{type:'finish',revision:s.revision-1});assert.equal(stale,s)
-console.log('Navigation transitions: '+count+' panel/tab combinations and rapid input scenarios passed.')
+console.log('Navigation: '+count+' direct motion combinations plus rapid-input scenarios passed.')

@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent, type TransitionEvent } from 'react'
-import { initialNavigation, navigationReducer, type NavIntent, type SidePanel } from '../services/navigationMotion'
+import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent, type AnimationEvent } from 'react'
+import { initialNavigation, navigationReducer, viewRole, type View, type NavIntent, type SidePanel } from '../services/navigationMotion'
 import { Brand } from '../components/Brand'
 import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
@@ -36,18 +36,26 @@ function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
-  const {tab,side,profilePage,bookingPage,phase,revision,pending}=navigation
+  const {tab,side,profilePage,bookingPage,motion,revision,pending}=navigation
   const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'?null:side
   function requestNavigation(intent:NavIntent){dispatchNavigation({type:'request',intent})}
-  function finishMotion(e:TransitionEvent<HTMLDivElement>,expected:'tabs'|'panel'){
-    if(e.target===e.currentTarget&&e.propertyName==='transform'&&phase===expected)dispatchNavigation({type:'finish',revision})
+  function viewProps(view:View){
+    const role=viewRole(navigation,view)
+    return {
+      'data-motion-role':role,
+      'aria-hidden':role!=='current',
+      inert:role!=='current'||!!sheet,
+      onAnimationEnd:(e:AnimationEvent<HTMLElement>)=>{
+        if(e.target===e.currentTarget&&role==='enter'&&(e.animationName==='home-view-enter-left'||e.animationName==='home-view-enter-right'))dispatchNavigation({type:'finish',revision})
+      }
+    }
   }
   useEffect(()=>{
-    if(phase==='idle')return
+    if(!motion)return
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const timer=window.setTimeout(()=>dispatchNavigation({type:'finish',revision}),reduced?0:340)
     return()=>window.clearTimeout(timer)
-  },[phase,revision])
+  },[motion,revision])
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
   const [sheet,setSheet]=useState<string|null>(null)
@@ -62,7 +70,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   useEffect(()=>{
     if(!side)return
     const panel=side==='menu'?menuRef.current:notificationsRef.current
-    if(phase==='idle'&&sideKeyboardRef.current)panel?.focus({preventScroll:true})
+    if(!motion&&sideKeyboardRef.current)panel?.focus({preventScroll:true})
     const handle=(e:KeyboardEvent)=>{
       if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();closeSide()}
     }
@@ -70,7 +78,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     return()=>{
       window.removeEventListener('keydown',handle)
     }
-  },[side,phase])
+  },[side,motion])
   function closeSide(){
     requestNavigation({kind:'side',side:null})
     if(sideKeyboardRef.current)requestAnimationFrame(()=>sideTriggerRef.current?.focus({preventScroll:true}))
@@ -80,6 +88,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     sideTriggerRef.current=trigger
     sideKeyboardRef.current=trigger.matches(':focus-visible')
     setSheet(null)
+    const active=document.activeElement
+    if(active instanceof HTMLElement&&stageRef.current?.contains(active))active.blur()
     requestNavigation({kind:'side',side:panel})
   }
   function selectNotification(id:string){
@@ -144,8 +154,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       </div>
       {rootTab&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
-    <div ref={stageRef} className={'home-push-stage'+(side?' push-'+side:'')}>
-      <aside ref={menuRef} id="home-push-menu" className="home-push-panel home-push-left" aria-label="Menú principal" aria-hidden={side!=='menu'} inert={side!=='menu'} tabIndex={-1}>
+    <div ref={stageRef} className="home-push-stage" data-motion-direction={motion?.direction??'left'}>
+      <aside ref={menuRef} id="home-push-menu" className="home-push-panel home-push-left" aria-label="Menú principal" {...viewProps('menu')} tabIndex={-1}>
         <div className="home-push-panel-inner">
           <nav className="home-push-links" aria-label="Accesos del menú">
             <div className="home-push-links-main">
@@ -157,7 +167,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           </nav>
         </div>
       </aside>
-      <aside ref={notificationsRef} id="home-push-notifications" className="home-push-panel home-push-right" aria-label="Notificaciones" aria-hidden={side!=='notifications'} inert={side!=='notifications'} tabIndex={-1}>
+      <aside ref={notificationsRef} id="home-push-notifications" className="home-push-panel home-push-right" aria-label="Notificaciones" {...viewProps('notifications')} tabIndex={-1}>
         <div className="home-push-panel-inner">
           <div className="home-push-notification-heading"><h2>Notificaciones</h2><span>{unread?unread+' sin leer':'Al día'}</span></div>
           <div className="home-push-notification-list">
@@ -173,9 +183,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           <small className="home-push-demo-label">Notificaciones de demostración</small>
         </div>
       </aside>
-      <div className="home-push-content" onTransitionEnd={e=>finishMotion(e,'panel')}>
-        <div className="home-tab-track" style={{transform:'translateX(-'+(tab*100)+'%)'}} onTransitionEnd={e=>finishMotion(e,'tabs')} inert={!!side||!!sheet||phase!=='idle'}>
-          <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" aria-hidden={tab!==0} inert={tab!==0}>
+
+          <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" {...viewProps(0)}>
             <main className="home-content">
       <form className={'home-search'+(query.trim()?' is-filled':'')} onSubmit={search}>
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
@@ -208,25 +217,23 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       </div>
             </main>
           </section>
-          <section className="home-tab-pane" data-tab-index="1" aria-label="Gestiones" aria-hidden={tab!==1} inert={tab!==1}>
+          <section className="home-tab-pane" data-tab-index="1" aria-label="Gestiones" {...viewProps(1)}>
             <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome}/>
           </section>
-          <section className={'home-tab-pane'+(rootProfile?' home-tab-profile':'')} data-tab-index="2" aria-label="Perfil" aria-hidden={tab!==2} inert={tab!==2}>
+          <section className={'home-tab-pane'+(rootProfile?' home-tab-profile':'')} data-tab-index="2" aria-label="Perfil" {...viewProps(2)}>
             <Profile page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
           </section>
-          <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" aria-hidden={tab!==3} inert={tab!==3}>
+          <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
             <main className="home-assistance">
               <h1>Asistencia</h1>
               <div className="message"><img className="home-icon" src={import.meta.env.BASE_URL+'profile/info.png'} width={24} height={24} alt=""/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
               <button className="secondary" type="button" onClick={showHome}>Volver al inicio</button>
             </main>
           </section>
-        </div>
-      </div>
     </div>
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       <span className="home-nav-indicator" aria-hidden="true" style={{left:'calc(10px + (100% - 20px) * '+((tab+.5)/4)+')'}}/>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/><span>{label}</span></button>)}
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/><span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
