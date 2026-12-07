@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent, type TransitionEvent } from 'react'
+import { initialNavigation, navigationReducer, type NavIntent, type SidePanel } from '../services/navigationMotion'
 import { Brand } from '../components/Brand'
 import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
@@ -24,7 +25,6 @@ const demoNotifications=[
   {id:'newsletter',icon:'newsletter',title:'Novedades de la Comunidad',body:'Conocé las actividades y propuestas que tenemos para vos en el Newsletter de la Comunidad.',time:'Hace 2 h'},
   {id:'profile',icon:'edit',title:'Mantené tu perfil actualizado',body:'Revisá tus datos de contacto para recibir las novedades de tus trámites y servicios.',time:'Ayer'},
 ] as const
-type SidePanel='menu'|'notifications'
 const news = {category:'Deportes',title:'Jornada Deportiva y Ambiental en Llavallol: Bicicleteada y Senderismo en el municipio de Lomas de Zamora',date:'Sábado 20 diciembre 2026'}
 function Pic({name,size=24,className=''}:{name:string;size?:number;className?:string}) {
   return <img className={'home-icon '+className} src={assets+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
@@ -35,13 +35,22 @@ function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
 }
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
-  const [profilePage,setProfilePage]=useState<ProfilePage>('main')
-  const [bookingPage,setBookingPage]=useState<BookingPage>('gestiones')
-  const [tab,setTab]=useState(0)
+  const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
+  const {tab,side,profilePage,bookingPage,phase,revision,pending}=navigation
+  const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'?null:side
+  function requestNavigation(intent:NavIntent){dispatchNavigation({type:'request',intent})}
+  function finishMotion(e:TransitionEvent<HTMLDivElement>,expected:'tabs'|'panel'){
+    if(e.target===e.currentTarget&&e.propertyName==='transform'&&phase===expected)dispatchNavigation({type:'finish',revision})
+  }
+  useEffect(()=>{
+    if(phase==='idle')return
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const timer=window.setTimeout(()=>dispatchNavigation({type:'finish',revision}),reduced?0:340)
+    return()=>window.clearTimeout(timer)
+  },[phase,revision])
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
   const [sheet,setSheet]=useState<string|null>(null)
-  const [side,setSide]=useState<SidePanel|null>(null)
   const [read,setRead]=useState<string[]>([])
   const [expandedNotification,setExpandedNotification]=useState<string|null>(null)
   const stageRef=useRef<HTMLDivElement>(null)
@@ -53,31 +62,25 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   useEffect(()=>{
     if(!side)return
     const panel=side==='menu'?menuRef.current:notificationsRef.current
-    const oldOverflow=document.body.style.overflow
-    const oldRootOverflow=document.documentElement.style.overflow
-    document.body.style.overflow='hidden'
-    document.documentElement.style.overflow='hidden'
-    if(sideKeyboardRef.current)panel?.focus({preventScroll:true})
+    if(phase==='idle'&&sideKeyboardRef.current)panel?.focus({preventScroll:true})
     const handle=(e:KeyboardEvent)=>{
       if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();closeSide()}
     }
     window.addEventListener('keydown',handle)
     return()=>{
-      document.body.style.overflow=oldOverflow
-      document.documentElement.style.overflow=oldRootOverflow
       window.removeEventListener('keydown',handle)
     }
-  },[side])
+  },[side,phase])
   function closeSide(){
-    setSide(null)
+    requestNavigation({kind:'side',side:null})
     if(sideKeyboardRef.current)requestAnimationFrame(()=>sideTriggerRef.current?.focus({preventScroll:true}))
   }
   function openSide(panel:SidePanel,trigger:HTMLButtonElement){
-    if(side===panel){closeSide();return}
+    if(desiredSide===panel){closeSide();return}
     sideTriggerRef.current=trigger
     sideKeyboardRef.current=trigger.matches(':focus-visible')
     setSheet(null)
-    setSide(panel)
+    requestNavigation({kind:'side',side:panel})
   }
   function selectNotification(id:string){
     setRead(prev=>prev.includes(id)?prev:[...prev,id])
@@ -104,7 +107,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     return()=>window.removeEventListener('keydown',listener)
   },[sheet])
   function open(title:string){
-    setSide(null)
+    requestNavigation({kind:'side',side:null})
     const active=document.activeElement
     triggerRef.current=active instanceof HTMLElement?active:null
     keyboardRef.current=!!active?.matches(':focus-visible')
@@ -115,15 +118,18 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     const trigger=triggerRef.current
     if(keyboardRef.current)requestAnimationFrame(()=>trigger?.focus({preventScroll:true}))
   }
-  function selectTab(index:number){
-    setSide(null);setSheet(null);setTab(index)
+  function selectTab(index:number,route:{profilePage?:ProfilePage;bookingPage?:BookingPage}={}){
+    const active=document.activeElement
+    if(active instanceof HTMLElement&&stageRef.current?.contains(active))active.blur()
+    setSheet(null)
+    requestNavigation({kind:'tab',tab:index,...route})
   }
-  function showProfile(page:ProfilePage='main'){setProfilePage(page);selectTab(2)}
+  function showProfile(page:ProfilePage='main'){selectTab(2,{profilePage:page})}
   function showHome(){selectTab(0)}
-  function showBooking(page:BookingPage='categories'){setBookingPage(page);selectTab(1)}
+  function showBooking(page:BookingPage='categories'){selectTab(1,{bookingPage:page})}
   function showAssistance(){selectTab(3)}
-  useEffect(()=>{
-    stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,behavior:'instant'})
+  useLayoutEffect(()=>{
+    stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
   },[tab,profilePage,bookingPage])
   const rootProfile=profilePage==='main'||profilePage==='logout'
   const rootTab=tab===0||tab===3||(tab===1&&bookingPage==='gestiones')||(tab===2&&rootProfile)
@@ -132,9 +138,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1305:33275":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
-        <button className="home-icon-button" type="button" aria-label={side?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>side?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
+        <button className="home-icon-button" type="button" aria-label={desiredSide?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
         <Brand white className="home-header-logo"/>
-        <button className="home-icon-button" type="button" aria-label={side==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
+        <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
       {rootTab&&<div className="home-greeting"><h1>Hola {firstName}!</h1><button type="button" inert={!!side} className="home-cgm" onClick={()=>open('Mi CGM')}><Pic name="location" size={20}/><span>tu CGM es:<br/><strong>Lomas</strong></span></button></div>}
     </header>
@@ -167,8 +173,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           <small className="home-push-demo-label">Notificaciones de demostración</small>
         </div>
       </aside>
-      <div className="home-push-content">
-        <div className="home-tab-track" style={{transform:'translateX(-'+(tab*100)+'%)'}} inert={!!side||!!sheet}>
+      <div className="home-push-content" onTransitionEnd={e=>finishMotion(e,'panel')}>
+        <div className="home-tab-track" style={{transform:'translateX(-'+(tab*100)+'%)'}} onTransitionEnd={e=>finishMotion(e,'tabs')} inert={!!side||!!sheet||phase!=='idle'}>
           <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" aria-hidden={tab!==0} inert={tab!==0}>
             <main className="home-content">
       <form className={'home-search'+(query.trim()?' is-filled':'')} onSubmit={search}>
