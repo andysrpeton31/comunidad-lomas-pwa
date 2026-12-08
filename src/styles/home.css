@@ -118,3 +118,5 @@
 @media(prefers-reduced-motion:reduce){.home-push-stage>[data-motion-role="enter"]{animation:none;transform:none}.home-push-stage>[data-motion-role="exit"]{animation:none;visibility:hidden}}
 
 .home-welcome{font-size:24px;line-height:1.25;font-weight:700;color:var(--primary);margin:0}
+
+.home-internal-title{font-size:20px;line-height:1.25;font-weight:700;color:#fff;text-align:center}.home-topbar:has(.home-internal-title){height:48px}

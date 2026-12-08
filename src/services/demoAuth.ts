@@ -1,5 +1,5 @@
 // This is a client-side demo, not authentication or access control.
-export const DEMO = { dni: '00000000', password: 'Demo1234', code: '123456', email: 'vecino@example.invalid', firstName: 'Vecino', lastName: 'De prueba' } as const
+export const DEMO = { dni: '00000000', password: 'Demo1234', code: '1234', email: 'vecino@example.invalid', firstName: 'Vecino', lastName: 'De prueba' } as const
 const prefix = 'lomas.demo.'
 export function readOnboarding() { return localStorage.getItem(prefix + 'onboarding') === '1' }
 export function markOnboarding() { localStorage.setItem(prefix + 'onboarding', '1') }

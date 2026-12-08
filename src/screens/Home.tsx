@@ -142,13 +142,20 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
   },[tab,profilePage,bookingPage])
   const rootProfile=profilePage==='main'||profilePage==='logout'
+  const internalTitle=tab===2?'Cuenta':tab===1&&bookingPage!=='gestiones'?'Turnos y reservas':''
+  function goBack(){
+    if(desiredSide){closeSide();return}
+    if(tab===2){const previous:Partial<Record<ProfilePage,ProfilePage>>={verify:'email','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main'};if(profilePage==='main')showHome();else showProfile(previous[profilePage]??'main');return}
+    if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'sports',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'rules',detail:'gestiones',cancel:'detail'};if(bookingPage==='categories')showHome();else showBooking(previous[bookingPage]??'gestiones');return}
+    showHome()
+  }
   function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
   const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
-  return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1305:33275":undefined}>
+  return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1694:30381":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
-        <button className="home-icon-button" type="button" aria-label={desiredSide?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide?closeSide():openSide('menu',e.currentTarget)}>{side?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
-        <Brand white className="home-header-logo"/>
+        <button className="home-icon-button" type="button" aria-label={desiredSide||internalTitle?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide||internalTitle?goBack():openSide('menu',e.currentTarget)}>{side||internalTitle?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
+        {internalTitle&&!side?<strong className="home-internal-title">{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
     </header>
@@ -220,7 +227,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
             <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome}/>
           </section>
           <section className={'home-tab-pane'+(rootProfile?' home-tab-profile':'')} data-tab-index="2" aria-label="Perfil" {...viewProps(2)}>
-            <Profile page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
+            <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
           </section>
           <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
             <main className="home-assistance">
