@@ -108,3 +108,5 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .auth-resend{font-weight:700;font-size:16px}.auth-resend:disabled{opacity:.5}
 .auth-frame .profile-cuil{display:grid;align-items:center}
 .auth-frame .check:has(input:disabled){opacity:.55}
+
+.exploration-icon{display:block;object-fit:contain;flex:none}.demo-inline{font-size:11px;color:#888;line-height:1.3}.auth-form .kit-strength{margin-top:-10px}.auth-code-form .kit-otp{margin-inline:12px}

@@ -109,3 +109,6 @@
 
 /* Latest Exploraciones disabled button variant */
 .primary:disabled,.secondary:disabled{background:#e5e5e5;border:1px solid #e5e5e5;color:#aaa}
+
+/* latest profile form and navbar references */
+.auth-login-form .field:has(input:disabled)>span{opacity:.5}.auth-login-form .field input:disabled{border-color:#93b9d0;background:#fff;color:#93b9d0}.auth-login-form .field input:disabled::placeholder{color:#a9cce2}.profile-content .primary,.booking-content .primary,.profile-content .secondary,.booking-content .secondary{font-weight:600}.home-footer{background:#f7f7f7}.home-nav-indicator{width:min(70px,17.5%);height:4px}

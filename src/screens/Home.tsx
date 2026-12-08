@@ -4,6 +4,7 @@ import { Brand } from '../components/Brand'
 import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
 import '../styles/home.css'
+import { ExplorationIcon } from '../components/ExplorationIcon'
 
 const assets = import.meta.env.BASE_URL + 'home/'
 const categories = [
@@ -142,11 +143,12 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
   },[tab,profilePage,bookingPage])
   const rootProfile=profilePage==='main'||profilePage==='logout'
-  const internalTitle=tab===2?'Cuenta':tab===1&&bookingPage!=='gestiones'?'Turnos y reservas':''
+  const internalTitle=tab===2?'Cuenta':tab===1&&bookingPage!=='gestiones'?(['detail','cancel'].includes(bookingPage)?'Mis gestiones':'Turnos y reservas'):''
+  const navNeutral=tab===1&&!['gestiones','detail'].includes(bookingPage)
   function goBack(){
     if(desiredSide){closeSide();return}
     if(tab===2){const previous:Partial<Record<ProfilePage,ProfilePage>>={verify:'email','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main'};if(profilePage==='main')showHome();else showProfile(previous[profilePage]??'main');return}
-    if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'sports',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'rules',detail:'gestiones',cancel:'detail'};if(bookingPage==='categories')showHome();else showBooking(previous[bookingPage]??'gestiones');return}
+    if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'sports',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',cancel:'detail'};if(bookingPage==='categories')showHome();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
   function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
@@ -154,7 +156,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1694:30381":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
-        <button className="home-icon-button" type="button" aria-label={desiredSide||internalTitle?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide||internalTitle?goBack():openSide('menu',e.currentTarget)}>{side||internalTitle?<svg className="home-header-back" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M4 12l7-7M4 12l7 7"/></svg>:<Pic name="menu"/>}</button>
+        <button className="home-icon-button" type="button" aria-label={desiredSide||internalTitle?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide||internalTitle?goBack():openSide('menu',e.currentTarget)}>{side||internalTitle?<ExplorationIcon name="back"/>:<ExplorationIcon name="menu"/>}</button>
         {internalTitle&&!side?<strong className="home-internal-title">{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
@@ -238,8 +240,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           </section>
     </div>
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
-      <span className="home-nav-indicator" aria-hidden="true" style={{left:'calc(10px + (100% - 20px) * '+((tab+.5)/4)+')'}}/>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/><span>{label}</span></button>)}
+      <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(10px + (100% - 20px) * '+((tab+.5)/4)+')'}}/>
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/><span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
