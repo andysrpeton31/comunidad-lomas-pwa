@@ -1,5 +1,5 @@
 // Local UX prototype only. No municipal services or personal data are transmitted.
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import '../styles/reservations.css'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 
@@ -21,10 +21,31 @@ function slotTime(date:string,hour:number){const d=dateObj(date);d.setHours(hour
 function Pic({name,profile=false,size=24}:{name:string;profile?:boolean;size?:number}){return <img className="booking-icon" src={import.meta.env.BASE_URL+(profile?'profile/':'reservations/')+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>}
 function Notice({children}:{children:ReactNode}){return <div className="message booking-notice"><ExplorationIcon name="info"/><div>{children}</div></div>}
 function Actions({primary,onPrimary,secondary,onSecondary,disabled=false}:{primary:string;onPrimary:()=>void;secondary?:string;onSecondary?:()=>void;disabled?:boolean}){return <div className="booking-actions"><button className="primary" type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className="secondary" type="button" onClick={onSecondary}>{secondary}</button>}</div>}
-function Summary({booking}:{booking:Booking}){
+// Figma 1813:23044 / 1813:23077: one continuous outline, 11 complete teeth.
+function ticketOutline(width:number,height:number){
+  const left=.5,right=width-.5,top=.5,bottom=height-.5,peak=height-16,radius=15.5,k=radius*2/3
+  let path=`M ${left+radius} ${top} H ${right-radius} C ${right-radius+k} ${top} ${right} ${top+radius-k} ${right} ${top+radius} V ${bottom}`
+  for(let i=21;i>=1;i--)path+=` L ${width*i/22} ${i%2?peak:bottom}`
+  return path+` L ${left} ${bottom} V ${top+radius} C ${left} ${top+radius-k} ${left+radius-k} ${top} ${left+radius} ${top} Z`
+}
+function Summary({booking,confirmed=false}:{booking:Booking;confirmed?:boolean}){
+  const ticketRef=useRef<HTMLDivElement>(null)
+  const [size,setSize]=useState({width:352,height:347})
+  useLayoutEffect(()=>{
+    const el=ticketRef.current
+    if(!el)return
+    const measure=()=>{const {width,height}=el.getBoundingClientRect();if(width>32&&height>32)setSize(old=>old.width===width&&old.height===height?old:{width,height})}
+    measure()
+    const observer=new ResizeObserver(measure)
+    observer.observe(el)
+    return ()=>observer.disconnect()
+  },[])
   const time=hourText(booking.hour)+' a '+hourText(booking.hour+1)+' h'
   const items=[['ticket-date','FECHA',dateText(booking.date)],['ticket-time','HORARIO',time],['ticket-location','LUGAR','Parque de Lomas'],['ticket-court','CANCHA',booking.court],['ticket-players','TIPO DE JUEGO',booking.players+' jugadores']]
-  return <div className="booking-ticket"><div className="booking-ticket-body"><header className="booking-ticket-title"><span>RESERVA DE PÁDEL</span><strong>{time}</strong></header><div className="booking-ticket-data">{items.map(([icon,label,value])=><div key={icon}><ExplorationIcon name={icon}/><span>{label}</span><strong>{value}</strong></div>)}</div></div><div className="booking-ticket-teeth" aria-hidden="true"/></div>
+  return <div ref={ticketRef} className={'booking-ticket'+(confirmed?' booking-ticket-confirmed':'')}>
+    <svg className="booking-ticket-outline" viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={ticketOutline(size.width,size.height)} fill="#fff" stroke="currentColor" strokeWidth="1" strokeLinejoin="miter" vectorEffect="non-scaling-stroke"/></svg>
+    <div className="booking-ticket-body"><header className="booking-ticket-title"><span>RESERVA DE PÁDEL</span><strong>{time}</strong></header><div className="booking-ticket-perforation" aria-hidden="true"/><div className="booking-ticket-data">{items.map(([icon,label,value])=><div key={icon}><ExplorationIcon name={icon}/><span>{icon==='ticket-players'?<>TIPO DE<br/>JUEGO</>:label}</span><strong>{value}</strong></div>)}</div></div>
+  </div>
 }
 function GameCards({players,onChoose}:{players:2|4|null;onChoose:(v:2|4)=>void}){
  return <section className="booking-date-section"><h2>Tipo de juego</h2><p>Seleccioná la cantidad de jugadores.</p><div className="booking-game-grid">{([2,4] as const).map(n=><button type="button" key={n} aria-pressed={players===n} onClick={()=>onChoose(n)} className={players===n?'selected':''}><strong>{n}</strong><span>Jugadores</span></button>)}</div></section>
@@ -85,9 +106,9 @@ export function Reservations({page,onNavigate,onHome}:{page:BookingPage;onNaviga
     {page==='game'&&<><GameCards players={players} onChoose={chooseGame}/><Actions primary="Continuar" disabled={!players} onPrimary={()=>onNavigate('guests')} secondary="Volver" onSecondary={()=>onNavigate('schedule')}/></>}
     {page==='guests'&&<><GameCards players={players} onChoose={chooseGame}/><section className="booking-date-section"><h2>Datos de tus invitados</h2><p>{players===4?'Completá los datos de las tres personas que van a jugar con vos.':'Completá los datos de la persona que va a jugar con vos.'}</p></section><button className="booking-demo-link" type="button" onClick={fillGuests}>DEV · Completar invitados de prueba</button>{invited.map((g,i)=><section key={i} className="booking-guest">{players===4&&<h3>Invitado {i+1}</h3>}{([['dni','DNI','Ingresá el DNI'],['firstName','Nombre','Ingresá nombre'],['lastName','Apellido','Ingresá apellido']] as const).map(([key,label,placeholder])=><label className="field" key={key}><span>{label}</span><input autoComplete="off" placeholder={placeholder} inputMode={key==='dni'?'numeric':'text'} maxLength={key==='dni'?8:60} value={g[key]} onChange={e=>guestChange(i,key,e.target.value)}/></label>)}</section>)}{invited.every(g=>g.dni.length>=7)&&!validGuests&&new Set(invited.map(g=>g.dni)).size<invited.length&&<Notice>Ingresá un DNI diferente para cada invitado.</Notice>}<Actions primary="Continuar" disabled={!validGuests} onPrimary={()=>onNavigate('review')} secondary="Volver" onSecondary={()=>onNavigate('game')}/></>}
     {page==='review'&&draft&&<><section className="booking-date-section"><h2>Datos de la reserva</h2><p>Revisá los datos antes de confirmar tu reserva.</p></section><Summary booking={draft}/>{error&&<Notice>{error}<button className="text-button" type="button" onClick={()=>{setSelected(null);onNavigate('schedule')}}>Elegir otro horario</button></Notice>}<Actions primary="Confirmar" onPrimary={confirm} secondary="Cancelar" onSecondary={()=>{reset();onNavigate('sports')}}/></>}
-    {page==='confirmed'&&active&&<><div className="newsletter-success booking-success"><ExplorationIcon name="success"/><h2>Reserva confirmada</h2><p>Tu reserva de cancha de pádel fue registrada correctamente. Te enviamos los detalles por correo electrónico.</p><small>Reserva de prueba: no se envía un correo real.</small></div><Summary booking={active}/><Actions primary="ir a la pantalla principal" onPrimary={onHome} secondary="Ver detalle de la gestión" onSecondary={()=>onNavigate('detail')}/></>}
+    {page==='confirmed'&&active&&<><div className="newsletter-success booking-success"><ExplorationIcon name="success"/><h2>Reserva confirmada</h2><p>Tu reserva de cancha de pádel fue registrada correctamente. Te enviamos los detalles por correo electrónico.</p><small>Reserva de prueba: no se envía un correo real.</small></div><Summary booking={active} confirmed/><Actions primary="ir a la pantalla principal" onPrimary={onHome} secondary="Ver detalle de la gestión" onSecondary={()=>onNavigate('detail')}/></>}
     {page==='gestiones'&&<><p>Consultá tus reservas de prueba.</p>{bookings.length===0?<Notice>No tenés gestiones todavía.</Notice>:<div className="booking-management-list">{[...bookings].reverse().map(b=><button key={b.id} type="button" className="booking-management" onClick={()=>showDetail(b)}><div><strong>Reserva de cancha de pádel</strong><small>{dateText(b.date)} · {hourText(b.hour)} h · {b.court}</small><span className={'booking-status '+b.status}>{b.status==='active'?'Confirmada':'Cancelada'}</span></div><Pic name="chevron" profile/></button>)}</div>}<Actions primary="Turnos y reservas" onPrimary={()=>onNavigate('categories')}/></>}
-    {page==='detail'&&active&&<><div className="booking-detail-head"><h2>Reserva de cancha de pádel</h2><span className={'booking-status '+active.status}>{active.status==='active'?'Confirmada':'Cancelada'}</span></div><Summary booking={active}/><Actions primary="Volver a Mis gestiones" onPrimary={()=>onNavigate('gestiones')} secondary={active.status==='active'?'Cancelar reserva':undefined} onSecondary={()=>onNavigate('cancel')}/></>}
+    {page==='detail'&&active&&<><div className="booking-detail-head"><h2>Reserva de cancha de pádel</h2><span className={'booking-status '+active.status}>{active.status==='active'?'Confirmada':'Cancelada'}</span></div><Summary booking={active} confirmed/><Actions primary="Volver a Mis gestiones" onPrimary={()=>onNavigate('gestiones')} secondary={active.status==='active'?'Cancelar reserva':undefined} onSecondary={()=>onNavigate('cancel')}/></>}
     {page==='cancel'&&active&&<><p>Estás por cancelar tu reserva de cancha de pádel.</p><Notice><strong>Recordatorio:</strong> No podés volver a realizar una reserva dentro de las próximas 72 h.</Notice><Actions primary="Confirmar" onPrimary={cancelBooking} secondary="Cancelar" onSecondary={()=>onNavigate('detail')}/></>}
     {toast&&<div className="profile-snack" role="status">{toast}</div>}
   </main>
