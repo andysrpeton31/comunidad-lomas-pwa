@@ -8,7 +8,7 @@ export function Field({label,children,error}:{label:string;children:ReactNode;er
 }
 export function PasswordField({label='Contraseña',value,onChange,placeholder='Ingresar contraseña',disabled=false,error,invalid=false}:{label?:string;value:string;onChange:(v:string)=>void;placeholder?:string;disabled?:boolean;error?:string;invalid?:boolean}){
   const [show,setShow]=useState(false)
-  return <Field label={label} error={error}><div className={'password-wrap'+(invalid?' password-invalid':'')}><input type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error||invalid}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={show?'eye':'eye-off'}/></button></div></Field>
+  return <Field label={label} error={error}><div className={'password-wrap'+(invalid?' password-invalid':'')}><input type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error||invalid}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={!value||show?'eye':'eye-off'}/></button></div></Field>
 }
 export function Dropdown({label,placeholder='Seleccionar',value,options,onChange,disabled=false,compact=false}:{label:string;placeholder?:string;value:string;options:DropdownOption[];onChange:(v:string)=>void;disabled?:boolean;compact?:boolean}){
   const [open,setOpen]=useState(false)

@@ -199,11 +199,11 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
       <div className="home-categories home-scroll" aria-label="Categorías">
-        {categories.map(([icon,label])=><button type="button" key={icon} className={'home-category'+(selected===label?' selected':'')} onClick={()=>{setSelected(label);if(label==='Deportes')showBooking('sports');else if(label==='Salud')showBooking('health');else open(label)}}><Pic name={icon} size={18}/>{label}</button>)}
+        {categories.map(([icon,label])=><button type="button" key={icon} className={'home-category'+(selected===label?' selected':'')} onClick={()=>{setSelected(label);if(label==='Deportes')showBooking('sports');else if(label==='Salud')showBooking('health');else open(label)}}><ExplorationIcon name={"home-"+icon}/>{label}</button>)}
       </div>
       <div className="home-services" aria-label="Servicios principales">
         {visibleServices.map(item=><button key={item.icon} className={'home-service home-service-'+item.icon} type="button" onClick={()=>item.icon==='turnos'?showBooking('categories'):open(item.title)}>
-          <Pic name={item.icon} size={40}/>
+          <ExplorationIcon name={"home-"+item.icon}/>
           <span><strong>{item.bold}</strong>{item.icon==='turnos'||item.icon==='consultas'?<br/>:' '}{item.icon==='agenda'?<>de<br/>la Comunidad</>:item.light}</span>
         </button>)}
         {!visibleServices.length&&<p className="home-empty">No se encontraron accesos para esta búsqueda.</p>}
@@ -234,7 +234,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
             <main className="home-assistance">
               <h1>Asistencia</h1>
-              <div className="message"><img className="home-icon" src={import.meta.env.BASE_URL+'profile/info.png'} width={24} height={24} alt=""/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
+              <div className="message"><ExplorationIcon name="info"/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
               <button className="secondary" type="button" onClick={showHome}>Volver al inicio</button>
             </main>
           </section>

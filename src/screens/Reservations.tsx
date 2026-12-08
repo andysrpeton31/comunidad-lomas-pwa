@@ -19,7 +19,7 @@ function dateText(value:string){return dateObj(value).toLocaleDateString('es-AR'
 function hourText(h:number){return String(h).padStart(2,'0')+':00'}
 function slotTime(date:string,hour:number){const d=dateObj(date);d.setHours(hour,0,0,0);return d.getTime()}
 function Pic({name,profile=false,size=24}:{name:string;profile?:boolean;size?:number}){return <img className="booking-icon" src={import.meta.env.BASE_URL+(profile?'profile/':'reservations/')+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>}
-function Notice({children}:{children:ReactNode}){return <div className="message booking-notice"><Pic name="info" profile/><div>{children}</div></div>}
+function Notice({children}:{children:ReactNode}){return <div className="message booking-notice"><ExplorationIcon name="info"/><div>{children}</div></div>}
 function Actions({primary,onPrimary,secondary,onSecondary,disabled=false}:{primary:string;onPrimary:()=>void;secondary?:string;onSecondary?:()=>void;disabled?:boolean}){return <div className="booking-actions"><button className="primary" type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className="secondary" type="button" onClick={onSecondary}>{secondary}</button>}</div>}
 function Summary({booking}:{booking:Booking}){
   const time=hourText(booking.hour)+' a '+hourText(booking.hour+1)+' h'

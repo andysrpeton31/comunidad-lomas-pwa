@@ -162,3 +162,5 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .auth-code-form .kit-otp{margin-top:24px}
 .auth-intro h1{font-size:24px}
 @media(max-height:700px){.new-onboarding{gap:12px}.onboard-visual{height:clamp(170px,38dvh,300px)}.onboard-title h1{font-size:22px}.onboard-description p{font-size:14px}}
+
+.auth-snackbar{position:fixed;z-index:65;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 48px),432px);background:#454545;color:#fff;border-radius:16px;padding:16px;font-size:14px;line-height:1.35;box-shadow:0 3px 4px #0002}
