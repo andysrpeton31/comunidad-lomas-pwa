@@ -111,3 +111,5 @@
 .booking-content:has(.booking-success){padding-block:24px}
 .booking-success{min-height:196px}
 @media(max-width:350px){.booking-categories button{min-height:152px;padding:10px}.booking-ticket-data>div>strong{font-size:14px}.booking-ticket-title strong{font-size:24px}}
+
+.booking-rules-intro{display:flex;flex-direction:column;gap:4px}.booking-rules-intro h2{font-size:18px}.booking-rules-intro p{font-size:14px;line-height:1.15}.booking-copy{gap:8px}.booking-copy p{line-height:1.1}

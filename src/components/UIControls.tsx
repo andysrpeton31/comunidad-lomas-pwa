@@ -6,9 +6,9 @@ export function KitIcon({name,size=24}:{name:string;size?:number}){
 export function Field({label,children,error}:{label:string;children:ReactNode;error?:string}){
   return <label className={'field'+(error?' field-error':'')}><span>{label}</span>{children}{error&&<small className="field-feedback" role="alert">{error}</small>}</label>
 }
-export function PasswordField({label='Contraseña',value,onChange,placeholder='Ingresar contraseña',disabled=false,error}:{label?:string;value:string;onChange:(v:string)=>void;placeholder?:string;disabled?:boolean;error?:string}){
+export function PasswordField({label='Contraseña',value,onChange,placeholder='Ingresar contraseña',disabled=false,error,invalid=false}:{label?:string;value:string;onChange:(v:string)=>void;placeholder?:string;disabled?:boolean;error?:string;invalid?:boolean}){
   const [show,setShow]=useState(false)
-  return <Field label={label} error={error}><div className="password-wrap"><input type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={show?'eye-off':'eye'}/></button></div></Field>
+  return <Field label={label} error={error}><div className={'password-wrap'+(invalid?' password-invalid':'')}><input type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error||invalid}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={show?'eye':'eye-off'}/></button></div></Field>
 }
 export function Dropdown({label,placeholder='Seleccionar',value,options,onChange,disabled=false,compact=false}:{label:string;placeholder?:string;value:string;options:DropdownOption[];onChange:(v:string)=>void;disabled?:boolean;compact?:boolean}){
   const [open,setOpen]=useState(false)

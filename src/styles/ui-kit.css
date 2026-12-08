@@ -112,3 +112,5 @@
 
 /* latest profile form and navbar references */
 .auth-login-form .field:has(input:disabled)>span{opacity:.5}.auth-login-form .field input:disabled{border-color:#93b9d0;background:#fff;color:#93b9d0}.auth-login-form .field input:disabled::placeholder{color:#a9cce2}.profile-content .primary,.booking-content .primary,.profile-content .secondary,.booking-content .secondary{font-weight:600}.home-footer{background:#f7f7f7}.home-nav-indicator{width:min(70px,17.5%);height:4px}
+
+.field:has(.password-invalid)>span{color:var(--kit-error)}.field:has(input[aria-invalid=true]) .visibility .kit-icon{filter:brightness(0) saturate(100%) invert(28%) sepia(99%) saturate(2446%) hue-rotate(331deg)}.kit-otp:focus-within>span:not(.filled){border:4px solid var(--primary-400)}.kit-otp:focus-within>span.next::after{content:"";width:1px;height:32px;background:var(--primary);position:absolute}.kit-otp>span{position:relative}.kit-otp.is-error>span{border-color:var(--kit-error)!important}

@@ -127,3 +127,5 @@
 .newsletter-success{padding:24px 16px;min-height:196px;justify-content:center}
 .newsletter-success p{font-size:14px;line-height:1.2}
 .demo-inline{font-size:11px;line-height:1.3;color:#888;font-weight:400}
+
+.profile-form .profile-copy p{line-height:1.15}.profile-form .profile-copy{gap:20px}.profile-form .profile-fields .field{gap:5px}

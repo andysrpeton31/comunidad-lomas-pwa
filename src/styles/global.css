@@ -110,3 +110,55 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .auth-frame .check:has(input:disabled){opacity:.55}
 
 .exploration-icon{display:block;object-fit:contain;flex:none}.demo-inline{font-size:11px;color:#888;line-height:1.3}.auth-form .kit-strength{margin-top:-10px}.auth-code-form .kit-otp{margin-inline:12px}
+
+/* Exploraciones UI Andy: onboarding (native layout with static preview artwork). */
+.splash{background:radial-gradient(ellipse at 15% 20%,#236999 0%,#228ecf 100%)}
+.onboarding{background:#fff;color:var(--primary);padding:calc(32px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));justify-content:center}
+.new-onboarding{max-width:353px;gap:clamp(12px,3dvh,40px);width:100%}
+.new-onboarding .auth-logo{width:194px}
+.onboard-visual{width:100%;height:clamp(190px,42dvh,420px);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.onboard-visual>img{width:100%;height:100%;object-fit:contain}
+.onboard-title{min-height:58px;width:100%;display:grid;place-items:center;text-align:center}
+.onboard-title h1{font-size:24px;line-height:1.2;font-weight:700;color:var(--primary);margin:0}
+.onboard-description{min-height:40px;display:grid;place-items:center;text-align:center}
+.onboard-description p{font-size:16px;line-height:1.2;color:#3d3d3d;margin:0}
+.onboard-actions{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:56px}
+.onboard-actions>.text-button:first-child{justify-self:start}
+.onboard-actions .dots{gap:6px}
+.onboard-actions .dots button{width:8px;height:8px;background:#d1d1d1}
+.onboard-actions .dots button.active{width:24px;background:var(--primary)}
+.onboard-arrow{justify-self:end;width:44px;height:44px;display:grid;place-items:center}
+.onboard-arrow .exploration-icon{transform:rotate(180deg);filter:brightness(0) saturate(100%) invert(34%) sepia(25%) saturate(1829%) hue-rotate(165deg)}
+.onboard-start{max-width:200px;min-height:56px}
+.onboard-profile-preview{width:86%;max-width:304px;height:calc(100% - 18px);overflow:hidden;border-radius:18px 18px 0 0;background:#fff;flex:none}
+.preview-header{background:var(--primary);color:#fff;padding:12px;display:flex;flex-direction:column;gap:12px}
+.preview-header>div{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.preview-header .exploration-icon{width:18px;height:18px}
+.preview-header .preview-status{font-size:10px}
+.preview-profile-content{padding:16px;display:flex;flex-direction:column;gap:8px;font-size:11px;text-align:left}
+.preview-profile-content h3{font-size:16px;margin:0 0 8px}
+.preview-account,.preview-shortcuts{border:1px solid #e5f0f9;border-radius:12px;padding:10px;display:flex;justify-content:space-between;gap:8px}
+.preview-account>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.preview-account small,.preview-shortcuts small{font-size:10px;line-height:1.2;display:flex;align-items:center;gap:4px;color:#666;overflow-wrap:anywhere}
+.preview-account .exploration-icon,.preview-shortcuts .exploration-icon{width:18px;height:18px}
+.preview-account small .exploration-icon{width:12px;height:12px}
+.preview-shortcuts>div{display:flex;flex-direction:column;gap:8px;width:50%}
+.preview-newsletter{flex-direction:column}
+.preview-newsletter strong{display:flex;align-items:center;gap:4px}
+.account-created{background:#fff;min-height:100dvh}
+.account-created-hero{position:relative;background:#1e4965;color:#fff;min-height:clamp(490px,70dvh,643px);padding:calc(56px + env(safe-area-inset-top)) 24px 24px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.created-logo{width:141px}
+.account-created-hero h1{align-self:flex-start;font-size:28px;line-height:2.45;margin:48px 0 0;z-index:1;color:white}
+.account-created-hero h1 strong,.account-created-hero h1 span{display:block}
+.account-created-hero h1 span{font-weight:300}
+.created-mascot{position:absolute;width:min(54%,215px);right:24px;bottom:96px;height:auto;object-fit:contain}
+.account-created-hero .loader{margin-top:auto}
+.created-actions{padding:24px}
+.auth-forgot{text-align:right}
+.auth-login-form:has(input[placeholder="Ingresar DNI"]:placeholder-shown) .auth-forgot{text-align:left}
+.auth-demo-code{text-align:center}
+.auth-validated-mark{position:absolute;right:16px;top:15px;color:#21bf5b;font-size:14px;font-weight:700}
+.auth-form .profile-validated{position:relative}
+.auth-code-form .kit-otp{margin-top:24px}
+.auth-intro h1{font-size:24px}
+@media(max-height:700px){.new-onboarding{gap:12px}.onboard-visual{height:clamp(170px,38dvh,300px)}.onboard-title h1{font-size:22px}.onboard-description p{font-size:14px}}
