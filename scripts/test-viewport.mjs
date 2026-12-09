@@ -31,12 +31,13 @@ try{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
     const bad=els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>({name:el.className||el.tagName,scroll:el.scrollWidth,client:el.clientWidth}))
     const gutters=Array.from(document.querySelectorAll('.auth-frame,.home-header,.home-footer,.home-content>.home-scroll,.home-procedures,.home-assistance,.profile-content,.booking-content,.home-push-panel-inner,.kit-sheet[open],.dev-sheet')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,left:parseFloat(getComputedStyle(el).paddingLeft),right:parseFloat(getComputedStyle(el).paddingRight)}))
-    return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters}
+    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=innerHeight&&s.visibility==='visible'&&s.display!=='none'}}):[];return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,labels}
    })
    assert.equal(result.viewport,width,label+': viewport')
    assert.equal(result.window,width,label+': window')
    assert.deepEqual(result.bad,[],label+': overflow '+JSON.stringify(result.bad))
    assert.equal(result.scroll,0,label+': page scroll')
+   if(result.labels.length){assert.equal(result.labels.length,4,label+': all navbar labels');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
    assert.deepEqual(result.gutters.filter(g=>g.left!==16||g.right!==16),[],label+': 16px screen gutters')
    // Simulate a horizontal touch outside intentional carousels.
    const y=await page.evaluate(()=>{
@@ -76,6 +77,10 @@ try{
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click()
   await page.locator('#home-push-menu[data-motion-role="current"]').waitFor()
   await check(width+' Menú')
+  await page.getByRole('button',{name:/Menú DEV/}).click()
+  await page.getByRole('dialog',{name:'Herramientas DEV'}).waitFor()
+  await check(width+' DEV')
+  await page.getByRole('dialog',{name:'Herramientas DEV'}).getByRole('button',{name:'Cerrar',exact:true}).click()
   await page.getByRole('button',{name:'Mi perfil',exact:true}).click()
   await page.locator('[data-profile-view][data-motion-role="current"]').waitFor()
   await check(width+' Perfil')
@@ -86,6 +91,12 @@ try{
   await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click()
   await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
   await check(width+' Trámites')
+  await page.getByRole('button',{name:'Más filtros',exact:true}).click()
+  await page.getByRole('dialog',{name:'Más filtros'}).waitFor()
+  await page.getByRole('button',{name:'Cursos',exact:true}).click()
+  await page.locator('dialog[open]').waitFor({state:'detached'})
+  await page.getByText('Resultados (4)',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Limpiar',exact:true}).click()
   await page.getByRole('button',{name:/Categorías:/}).click()
   await page.locator('dialog[open]').waitFor()
   await check(width+' Drawer')

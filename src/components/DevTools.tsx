@@ -58,6 +58,7 @@ export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLog
           <button onClick={()=>action(onHome)}>Ir al Home de prueba <span>›</span></button>
           <button onClick={()=>action(onReset)}>Restablecer aplicación <span>›</span></button>
           <button type="button" disabled={iconBusy} onClick={()=>void checkIcons()}>{iconBusy?'Comprobando iconos…':'Buscar actualización del icono'} <span>›</span></button>
+          <button type="button" onClick={()=>{try{const key='lomas.demo.reports';const old=JSON.parse(localStorage.getItem(key)||'[]');const next=[...(Array.isArray(old)?old:[]),{id:String(Date.now()),status:'registered'}];localStorage.setItem(key,JSON.stringify(next));onClose();window.dispatchEvent(new Event('lomas:demo-report'))}catch{setNotificationStatus('No se pudo crear el reporte de prueba.')}}}>Simular reporte vecinal <span>›</span></button>
           <button type="button" disabled={notificationBusy} onClick={()=>void testNotification()}>{notificationBusy?'Generando notificación…':'Simular notificación push'} <span>›</span></button>
         </div>
         {iconBusy&&<p className="dev-notification-status" role="status">Consultando el manifest y los PNG sin usar la caché habitual…</p>}

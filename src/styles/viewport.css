@@ -36,3 +36,21 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .auth-snackbar{width:calc(min(100%,480px) - 2 * var(--app-gutter))}
 .kit-sheet-close{margin-right:0}
 .home-content>.home-scroll{padding-inline:var(--app-gutter);scroll-padding-inline:var(--app-gutter)}
+
+/* Final physical mobile gutters and stable footer: never inherit older layout rules. */
+:root{--app-gutter:16px}
+.app-shell,.app-shell-home{width:100%;max-width:480px;min-width:0;box-sizing:border-box}
+.home-screen.home-tab-shell{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;max-height:100%;padding:0;overflow:hidden}
+.home-screen .home-push-stage{flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:hidden}
+.home-screen .home-push-panel-inner{padding-left:16px;padding-right:16px;width:100%;min-width:0;box-sizing:border-box}
+.home-push-links,.home-push-links-main{width:100%;min-width:0;max-width:100%;margin:0;box-sizing:border-box}
+.home-push-links button{padding-left:0;padding-right:0;min-width:0;max-width:100%;box-sizing:border-box}
+.home-push-links .home-menu-label{min-width:0;overflow-wrap:anywhere}
+.app-shell .dev-overlay .dev-sheet{width:min(100%,480px);max-width:100%;min-width:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.dev-head,.dev-actions,.dev-credentials,.dev-icon-report{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.dev-actions button{width:100%;min-width:0}
+.home-screen .home-footer{position:relative;inset:auto;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;justify-content:stretch;gap:0;flex:0 0 auto;width:100%;height:auto;min-height:calc(92px + env(safe-area-inset-bottom));max-height:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible}
+.home-screen .home-footer>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:auto;min-height:64px;width:100%;min-width:0;padding:0;overflow:visible}
+.home-screen .home-footer>button>img{flex:none;width:36px;height:36px}
+.home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:12px;line-height:16px;text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
+@media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:11px}}

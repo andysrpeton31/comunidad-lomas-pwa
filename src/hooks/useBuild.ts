@@ -27,7 +27,7 @@ export function useBuild() {
   }, [check])
   const reload = useCallback(async () => {
     try { const registration = await navigator.serviceWorker?.getRegistration(); await registration?.update() } catch { /* Reload even if service worker update fails. */ }
-    window.location.reload()
+    const url=new URL(window.location.href);url.searchParams.set('update',String(Date.now()));window.location.replace(url.href)
   }, [])
   return { build, status, check, reload }
 }

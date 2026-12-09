@@ -17,6 +17,7 @@ self.addEventListener('fetch', event => {
   // Diagnostic requests must reach the network, never the offline icon cache.
   if (url.searchParams.has('dev-icon-check')) return;
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js')) return;
+  if (request.mode === 'navigate' && url.searchParams.has('update')) { event.respondWith(fetch(request,{cache:'no-store'})); return; }
   const asset = url.pathname.startsWith(scope.pathname + 'assets/') || url.pathname.startsWith(scope.pathname + 'icons/');
   if (!asset && request.mode !== 'navigate') return;
   event.respondWith((async () => {

@@ -115,3 +115,38 @@
 @media(max-width:350px){.booking-categories button{min-height:152px;padding:10px}.booking-ticket-data>div>strong{font-size:14px}.booking-ticket-title strong{font-size:24px}}
 
 .booking-rules-intro{display:flex;flex-direction:column;gap:4px}.booking-rules-intro h2{font-size:18px}.booking-rules-intro p{font-size:14px;line-height:1.15}.booking-copy{gap:8px}.booking-copy p{line-height:1.1}
+
+/* Mis Gestiones · cards and detail components shared across procedure types. */
+.management-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:4px;background:#f0f0f0;border-radius:24px}
+.management-tabs button{border:0;background:transparent;color:#777;min-height:42px;border-radius:24px;font-size:14px;font-weight:500}
+.management-tabs button[aria-pressed=true]{background:#454545;color:white}
+.management-list{display:flex;flex-direction:column;gap:12px;min-width:0}
+.management-card{border:1px solid #dedede;background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0;width:100%;text-align:left;color:#3d3d3d}
+.management-card h2{font-size:18px;line-height:1.25;font-weight:700;color:#3d3d3d}
+.management-number{display:flex;gap:12px;align-items:center;color:var(--primary);min-width:0}
+.management-number>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.management-number small{font-size:14px;line-height:1.2}
+.management-number strong{font-size:16px;font-weight:600;letter-spacing:.2px;overflow-wrap:anywhere}
+.management-icon{display:block;flex:none;object-fit:contain;width:20px;height:20px}
+.management-rows{border-top:1px solid #dedede;padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.management-rows>div{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;line-height:1.3}
+.management-rows>div>span:not(.management-status){color:#777;flex:0 1 auto}
+.management-rows>div>strong{margin-left:auto;text-align:right;font-size:16px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.management-status{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;padding:6px 10px;min-height:28px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap}
+.status-active,.status-resolved,.status-completed{background:#f0faf3;color:#21b85a}
+.status-registered{background:#e4efff;color:#006eff}
+.status-pending{background:#fff8e3;color:#b47b09}
+.status-cancelled{background:#fff0f0;color:#ff344f}
+.management-location{gap:12px}
+.management-map{display:block;width:100%;aspect-ratio:318/144;object-fit:cover;border-radius:10px}
+.management-location h2{display:flex;align-items:center;gap:8px;font-size:16px}
+.management-location p,.management-report p{font-size:16px;line-height:1.35}
+.management-location a{font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:6px}
+.management-location a .management-icon{width:16px;height:16px}
+.management-list-card{gap:12px}
+.management-list-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.management-list-title strong{font-size:18px;font-weight:600;min-width:0}
+.management-list-card p{font-size:14px}
+.management-list-status{display:flex;align-items:center;border-top:1px solid #e5e5e5;padding-top:12px;font-size:14px;color:#777}
+.management-empty{padding:24px 16px;border:1px solid #e5e5e5;border-radius:16px;text-align:center}
+@media(max-width:350px){.management-card{padding:12px}.management-rows>div>strong{font-size:14px}.management-rows>div{font-size:12px}}
