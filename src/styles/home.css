@@ -205,3 +205,9 @@
 .home-banner.agenda-feature img{object-fit:contain}
 .home-procedures .procedure-categories{gap:16px}
 .home-procedures .procedure-category-card .procedure-items>button{height:auto;min-height:56px;padding:16px;line-height:24px;font-size:18px;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+
+/* Two-level procedure cards: title 18px bold, supporting copy 16px regular. */
+.home-procedures .procedure-category-card .procedure-items>button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:16px;min-height:56px;height:auto;white-space:normal;text-align:left}
+.home-procedures .procedure-item-title{font-size:18px;line-height:24px;font-weight:700;max-width:100%;overflow-wrap:anywhere;color:inherit}
+.home-procedures .procedure-item-description{font-size:16px;line-height:22px;font-weight:400;max-width:100%;overflow-wrap:anywhere;color:inherit}
+.home-procedures .procedure-items>button:disabled .procedure-item-title,.home-procedures .procedure-items>button:disabled .procedure-item-description{color:#757575}

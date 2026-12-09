@@ -67,7 +67,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
   const [sheet,setSheet]=useState<string|null>(null)
-  const [read,setRead]=useState<string[]>([])
+  const [read,setRead]=useState<string[]>(()=>Object.keys(procedureItems))
   const [expandedNotification,setExpandedNotification]=useState<string|null>(null)
   const stageRef=useRef<HTMLDivElement>(null)
   const menuRef=useRef<HTMLElement>(null)
@@ -150,14 +150,20 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   function navigateAgenda(page:AgendaPage){if(page==='detail')setAgendaReturn(agendaPage);setAgendaPage(page)}
   function backAgenda(){if(agendaPage==='detail')setAgendaPage(agendaReturn);else if(agendaPage==='list')setAgendaPage('landing');else selectTab(tab)}
   useLayoutEffect(()=>{if(agendaOpen)stageRef.current?.querySelector<HTMLElement>('[data-agenda-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[agendaOpen,agendaPage])
-  function showProcedures(category=''){setProcedureQuery('');setTypeFilter('');setExpandedCategories(category?[category]:[]);selectTab(2)}
+  function showProcedures(category=''){procedureTarget.current=category;setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(2)}
   function showCategory(category:string){showProcedures(category)}
   function showBooking(page:BookingPage='gestiones'){selectTab(1,{bookingPage:page})}
   function returnToProcedures(){selectTab(2)}
   useEffect(()=>{const handler=()=>showBooking('gestiones');window.addEventListener('lomas:demo-report',handler);return()=>window.removeEventListener('lomas:demo-report',handler)},[])
   function showAssistance(){selectTab(3)}
   useLayoutEffect(()=>{
-    stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
+    const pane=stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')
+    pane?.scrollTo({top:0,left:0,behavior:'instant'})
+    if(tab===2&&procedureTarget.current&&pane){
+      const card=pane.querySelector<HTMLElement>('[data-procedure-category="'+procedureTarget.current+'"]')
+      if(card)pane.scrollTop=card.getBoundingClientRect().top-pane.getBoundingClientRect().top
+      procedureTarget.current=''
+    }
       if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})
   },[tab,profileOpen,profilePage,bookingPage])
   const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Reserva de pádel':''
@@ -169,13 +175,13 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',cancel:'detail'};if(['rules','categories','sports','health'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
-  function search(e:FormEvent){e.preventDefault();showProcedures();setProcedureQuery(query.trim());setExpandedCategories(query.trim()?Object.keys(procedureItems):[])}
+  function search(e:FormEvent){e.preventDefault();showProcedures();setProcedureQuery(query.trim());setExpandedCategories(Object.keys(procedureItems))}
   const filtered=!!(typeFilter||procedureQuery.trim())
   const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||norm(label+' '+item.title).includes(norm(procedureQuery.trim()))))})).filter(group=>group.items.length>0)
   const resultCount=results.reduce((n,g)=>n+g.items.length,0)
-  const changeProcedureQuery=(value:string)=>{setProcedureQuery(value);setExpandedCategories(value.trim()||typeFilter?Object.keys(procedureItems):[])}
-  const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(value||procedureQuery.trim()?Object.keys(procedureItems):[])}
-  const clearFilters=()=>{setTypeFilter('');setProcedureQuery('');setExpandedCategories([])}
+  const changeProcedureQuery=(value:string)=>{setProcedureQuery(value);setExpandedCategories(Object.keys(procedureItems))}
+  const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(Object.keys(procedureItems))}
+  const clearFilters=()=>{setTypeFilter('');setProcedureQuery('');setExpandedCategories(Object.keys(procedureItems))}
 
   function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
@@ -253,7 +259,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
                 <div className="procedure-filters"><Dropdown compact label="Tipo de trámite" placeholder="Tipo de trámite" value={typeFilter} options={['Agenda','Turnos','Cursos'].map(value=>({value,label:value}))} onChange={changeProcedureType}/></div>
               </div>
               {filtered&&<><div className="procedure-active-filters">{typeFilter&&<button type="button" onClick={()=>changeProcedureType('')} aria-label={'Quitar '+typeFilter}>× {typeFilter}</button>}{procedureQuery.trim()&&<button type="button" onClick={()=>changeProcedureQuery('')} aria-label="Quitar búsqueda">× {procedureQuery}</button>}<button type="button" className="procedure-clear" onClick={clearFilters}>Limpiar</button></div><p className="procedure-result-count">Resultados ({resultCount})</p></>}
-              <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key);return <section className="procedure-category-card" key={key}><button type="button" className="procedure-category" aria-expanded={expanded} aria-controls={'procedure-items-'+key} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key==='unclassified'?'info':key} className="procedure-category-icon"/><strong>{label}</strong><ExplorationIcon name="chevron" className={'procedure-chevron'+(expanded?' expanded':'')}/></button>{expanded&&<div className="procedure-items" id={'procedure-items-'+key}>{items.map(({title,enabled})=><button type="button" key={title} disabled={!enabled} onClick={()=>activateProcedure(title)}>{title}</button>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
+              <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key);return <section className="procedure-category-card" data-procedure-category={key} key={key}><button type="button" className="procedure-category" aria-expanded={expanded} aria-controls={'procedure-items-'+key} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key==='unclassified'?'info':key} className="procedure-category-icon"/><strong>{label}</strong><ExplorationIcon name="chevron" className={'procedure-chevron'+(expanded?' expanded':'')}/></button>{expanded&&<div className="procedure-items" id={'procedure-items-'+key}>{items.map(({title,description,enabled},index)=><button type="button" key={title} aria-label={title} aria-describedby={'procedure-description-'+key+'-'+index} disabled={!enabled} onClick={()=>activateProcedure(title)}><span className="procedure-item-title">{title}</span><span className="procedure-item-description" id={'procedure-description-'+key+'-'+index}>{description}</span></button>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
 
             </main>
           </section>
