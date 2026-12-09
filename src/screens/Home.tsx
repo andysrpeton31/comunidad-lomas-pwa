@@ -5,7 +5,6 @@ import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
 import '../styles/home.css'
 import { Dropdown } from '../components/UIControls'
-import { DropdownSheet } from '../components/DropdownSheet'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 import { procedureItems, isProcedureEnabled } from '../services/procedureCatalog'
 
@@ -101,10 +100,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     setExpandedNotification(prev=>prev===id?null:id)
   }
   const [expandedCategories,setExpandedCategories]=useState<string[]>([])
-  const [categoryFilter,setCategoryFilter]=useState('')
   const [procedureQuery,setProcedureQuery]=useState('')
   const [typeFilter,setTypeFilter]=useState('')
-  const [filterOpen,setFilterOpen]=useState(false)
   const sheetRef=useRef<HTMLElement>(null)
   const triggerRef=useRef<HTMLElement|null>(null)
   const keyboardRef=useRef(false)
@@ -144,7 +141,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   }
   function showProfile(page:ProfilePage='main'){setSheet(null);requestNavigation({kind:'profile',page})}
   function showHome(){selectTab(0)}
-  function showProcedures(category=''){setCategoryFilter('');setProcedureQuery('');setTypeFilter('');setExpandedCategories(category?[category]:[]);selectTab(2)}
+  function showProcedures(category=''){setProcedureQuery('');setTypeFilter('');setExpandedCategories(category?[category]:[]);selectTab(2)}
   function showCategory(category:string){showProcedures(category)}
   function showBooking(page:BookingPage='gestiones'){selectTab(1,{bookingPage:page})}
   function returnToProcedures(){selectTab(2)}
@@ -162,11 +159,13 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',cancel:'detail'};if(['rules','categories','sports','health'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
-  function search(e:FormEvent){e.preventDefault();showProcedures();setProcedureQuery(query.trim())}
-  const filtered=!!(categoryFilter||typeFilter||procedureQuery.trim())
-  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||norm(label+' '+item.title).includes(norm(procedureQuery.trim()))))})).filter(group=>(!categoryFilter||categoryFilter===group.key)&&group.items.length>0)
+  function search(e:FormEvent){e.preventDefault();showProcedures();setProcedureQuery(query.trim());setExpandedCategories(query.trim()?Object.keys(procedureItems):[])}
+  const filtered=!!(typeFilter||procedureQuery.trim())
+  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||norm(label+' '+item.title).includes(norm(procedureQuery.trim()))))})).filter(group=>group.items.length>0)
   const resultCount=results.reduce((n,g)=>n+g.items.length,0)
-  const clearFilters=()=>{setCategoryFilter('');setTypeFilter('');setProcedureQuery('');setExpandedCategories([])}
+  const changeProcedureQuery=(value:string)=>{setProcedureQuery(value);setExpandedCategories(value.trim()||typeFilter?Object.keys(procedureItems):[])}
+  const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(value||procedureQuery.trim()?Object.keys(procedureItems):[])}
+  const clearFilters=()=>{setTypeFilter('');setProcedureQuery('');setExpandedCategories([])}
 
   function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reserva de cancha de pádel')showBooking('rules');else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
@@ -239,11 +238,12 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           <section className="home-tab-pane" data-tab-index="2" aria-label="Trámites" {...viewProps(2)}>
             <main className="home-procedures" data-node-id="1889:33764">
               <h1>¿Qué necesitás?</h1>
-              <form className="home-search" onSubmit={e=>e.preventDefault()}><input type="search" value={procedureQuery} onChange={e=>setProcedureQuery(e.target.value)} placeholder="¿Qué estás buscando?" aria-label="Buscar trámites"/><button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt=""/></button></form>
-              <div className="procedure-filters"><Dropdown compact label="Categorías" placeholder="Categorías" value={categoryFilter} options={[{value:'',label:'Todas las categorías'},...categories.map(([value,label])=>({value,label}))]} onChange={v=>{setCategoryFilter(v);setExpandedCategories(v?[v]:[])}}/><button className="procedure-more" type="button" aria-haspopup="dialog" aria-expanded={filterOpen} onClick={()=>setFilterOpen(true)}><span>Más filtros</span>{typeFilter&&<b className="filter-count" aria-label="1 filtro activo">1</b>}<ExplorationIcon name="search-filter"/></button></div>
-              {filterOpen&&<DropdownSheet id="procedure-filter-sheet" label="Más filtros" value={typeFilter} options={[{value:'',label:'Todos los trámites'},...['Agenda','Turnos','Cursos'].map(value=>({value,label:value}))]} onDismiss={()=>setFilterOpen(false)} onPick={value=>{setTypeFilter(value);setFilterOpen(false);setExpandedCategories([])}}/>}
-              {filtered&&<><div className="procedure-active-filters">{categoryFilter&&<button type="button" onClick={()=>setCategoryFilter('')} aria-label="Quitar categoría">× {categories.find(([k])=>k===categoryFilter)?.[1]}</button>}{typeFilter&&<button type="button" onClick={()=>setTypeFilter('')} aria-label={'Quitar '+typeFilter}>× {typeFilter}</button>}{procedureQuery.trim()&&<button type="button" onClick={()=>setProcedureQuery('')} aria-label="Quitar búsqueda">× {procedureQuery}</button>}<button type="button" className="procedure-clear" onClick={clearFilters}>Limpiar</button></div><p className="procedure-result-count">Resultados ({resultCount})</p></>}
-              <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key)||filtered;return <section key={key}><button type="button" className="procedure-category" aria-expanded={expanded} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}>{key!=='unclassified'&&<ExplorationIcon name={key}/>}<strong>{label}</strong><ExplorationIcon name="chevron" className={expanded?'expanded':''}/></button>{expanded&&<div className="procedure-items">{items.map(({title,enabled})=><button type="button" key={title} disabled={!enabled} onClick={()=>activateProcedure(title)}>{title}</button>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
+              <div className="procedure-search-controls">
+                <form className="home-search" onSubmit={e=>e.preventDefault()}><input type="search" value={procedureQuery} onChange={e=>changeProcedureQuery(e.target.value)} placeholder="¿Qué estás buscando?" aria-label="Buscar trámites"/><button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt=""/></button></form>
+                <div className="procedure-filters"><Dropdown compact label="Tipo de trámite" placeholder="Tipo de trámite" value={typeFilter} options={['Agenda','Turnos','Cursos'].map(value=>({value,label:value}))} onChange={changeProcedureType}/></div>
+              </div>
+              {filtered&&<><div className="procedure-active-filters">{typeFilter&&<button type="button" onClick={()=>changeProcedureType('')} aria-label={'Quitar '+typeFilter}>× {typeFilter}</button>}{procedureQuery.trim()&&<button type="button" onClick={()=>changeProcedureQuery('')} aria-label="Quitar búsqueda">× {procedureQuery}</button>}<button type="button" className="procedure-clear" onClick={clearFilters}>Limpiar</button></div><p className="procedure-result-count">Resultados ({resultCount})</p></>}
+              <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key);return <section className="procedure-category-card" key={key}><button type="button" className="procedure-category" aria-expanded={expanded} aria-controls={'procedure-items-'+key} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key==='unclassified'?'info':key} className="procedure-category-icon"/><strong>{label}</strong><ExplorationIcon name="chevron" className={'procedure-chevron'+(expanded?' expanded':'')}/></button>{expanded&&<div className="procedure-items" id={'procedure-items-'+key}>{items.map(({title,enabled})=><button type="button" key={title} disabled={!enabled} onClick={()=>activateProcedure(title)}>{title}</button>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
 
             </main>
           </section>

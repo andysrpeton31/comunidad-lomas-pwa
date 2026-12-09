@@ -176,3 +176,20 @@
 .home-procedures .procedure-items button:disabled,.home-procedures .procedure-items button:disabled:hover,.home-procedures .procedure-items button:disabled:active{background:#e5e5e5;border:0;color:#888;opacity:1;cursor:not-allowed;box-shadow:none}
 .home-quick-grid .home-quick-card:disabled{background:#f1f1f1;color:#888;opacity:1;cursor:not-allowed}
 .home-quick-card:disabled .exploration-icon{filter:grayscale(1);opacity:.65}
+
+/* Trámites: one full-width filter, compact search stack and category accordion cards. */
+.home-procedures h1{font-size:24px;line-height:30px;font-weight:700}
+.home-procedures .procedure-search-controls{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.home-procedures .procedure-search-controls>.home-search{width:100%;margin:0;min-width:0}
+.home-procedures .procedure-filters{display:block;width:100%;min-width:0}
+.home-procedures .procedure-filters .kit-dropdown{width:100%;min-width:0}
+.home-procedures .procedure-filters .kit-dropdown .kit-control{width:100%;padding-inline:16px;gap:8px;font-size:14px}
+.home-procedures .procedure-filters .kit-dropdown .kit-control.is-filled{font-weight:700}
+.home-procedures .procedure-filters .kit-dropdown .kit-icon{width:24px;height:24px}
+.home-procedures .procedure-categories{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.home-procedures .procedure-category-card{display:flex;flex-direction:column;gap:16px;width:100%;min-width:0;box-sizing:border-box;background:#fff;border:1px solid #dedede;border-radius:16px;padding:16px}
+.home-procedures .procedure-category-card>.procedure-category{display:flex;align-items:center;gap:8px;min-height:0;height:auto;width:100%;padding:0;margin:0;border:0;background:transparent;text-align:left;font-size:18px;line-height:24px;color:var(--primary);box-sizing:border-box}
+.home-procedures .procedure-category-card>.procedure-category strong{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;overflow-wrap:anywhere}
+.home-procedures .procedure-category-card .procedure-category-icon,.home-procedures .procedure-category-card .procedure-chevron{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
+.home-procedures .procedure-category-card .procedure-chevron.expanded{transform:rotate(90deg)}
+.home-procedures .procedure-category-card .procedure-items{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;width:100%;min-width:0}
