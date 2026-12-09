@@ -3,24 +3,24 @@
 .agenda-content>*{min-width:0;max-width:100%}
 .agenda-banner,.agenda-detail-image{width:100%;display:block;border-radius:12px;height:auto}
 .agenda-intro{display:flex;flex-direction:column;gap:12px}
-.agenda-content h1{font-size:24px;line-height:1.25;color:var(--primary);font-weight:600;margin:0}
+.agenda-content h1{font-size:24px;line-height:32px;color:var(--primary);font-weight:600;margin:0}
 .agenda-content h2{font-size:20px;line-height:1.3;color:var(--primary);font-weight:700;margin:0}
-.agenda-intro p,.agenda-location p,.agenda-empty p{font-size:16px;line-height:1.4;color:#666;margin:0;overflow-wrap:anywhere}
+.agenda-intro p,.agenda-location p,.agenda-empty p{font-size:16px;line-height:24px;color:#666;margin:0;overflow-wrap:anywhere}
 .agenda-card{width:100%;border:1px solid #e0e0e0;border-radius:16px;overflow:hidden;background:#fff}
 .agenda-card-image{display:block;border:0;background:none;padding:0;width:100%;aspect-ratio:352/156;overflow:hidden}
 .agenda-card-image img{display:block;width:100%;height:100%;object-fit:cover}
 .agenda-card-content{padding:16px;display:flex;flex-direction:column;gap:8px}
-.agenda-kind{text-transform:uppercase;font-size:12px;font-weight:500;color:#666;line-height:16px}
-.agenda-card h3{font-size:18px;font-weight:700;color:var(--primary);line-height:1.3;margin:0}
+.agenda-kind{text-transform:uppercase;font-size:14px;font-weight:500;color:#666;line-height:20px}
+.agenda-card h3{font-size:20px;font-weight:700;color:var(--primary);line-height:28px;margin:0}
 .agenda-icon{display:block;width:24px;height:24px;flex:none}
-.agenda-meta{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:#555;min-width:0}
-.agenda-meta .agenda-icon{width:20px;height:20px}
+.agenda-meta{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:24px;color:#555;min-width:0}
+.agenda-meta .agenda-icon{width:24px;height:24px}
 .agenda-meta span{white-space:pre-line;min-width:0;overflow-wrap:anywhere}
 .agenda-tags{display:flex;flex-wrap:wrap;gap:6px}
-.agenda-tags span{border-radius:20px;background:#e4efff;color:#0878ff;padding:5px 10px;font-size:12px;line-height:16px}
+.agenda-tags span{border-radius:20px;background:#e4efff;color:#0878ff;padding:5px 10px;font-size:14px;line-height:20px}
 .agenda-tags .tag-purple{background:#f1e5ff;color:#995ae0}.agenda-tags .tag-registration{background:#fff5d7;color:#bd8700}
-.agenda-link,.agenda-all{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:14px;font-weight:600;border:0;background:none;text-decoration:none;text-align:left;padding:0;min-width:0}
-.agenda-link .agenda-icon{width:18px;height:18px}
+.agenda-link,.agenda-all{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:16px;font-weight:600;border:0;background:none;text-decoration:none;text-align:left;padding:0;min-width:0}
+.agenda-link .agenda-icon{width:24px;height:24px}
 .agenda-all{font-size:16px;min-height:40px}.agenda-all span{flex:1}
 .agenda-coffee{display:block;width:100%;border-radius:12px;overflow:hidden}.agenda-coffee img{display:block;width:100%;height:auto}
 .agenda-demo{color:#777;font-size:12px;line-height:1.4}
@@ -33,17 +33,17 @@
 .agenda-active-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .agenda-active-filters button{border:0;background:#e4efff;color:#0878ff;border-radius:20px;padding:7px 12px;font-size:14px;overflow-wrap:anywhere;max-width:100%}
 .agenda-active-filters .agenda-clear{margin-left:auto;background:transparent;border-left:1px solid #dedede;border-radius:0}
-.agenda-result-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.4;color:#555}
+.agenda-result-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;line-height:24px;color:#555}
 .agenda-result-row>span{min-width:0}.agenda-result-row button{flex:none}
 .agenda-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:32px 16px;border:1px solid #e0e0e0;border-radius:16px}
 .agenda-empty>.agenda-icon{width:64px;height:64px;color:#a7c7df}
-.agenda-detail-actions{display:flex;justify-content:space-between;gap:16px}
+.agenda-detail-actions{display:flex;justify-content:flex-end;gap:16px}
 .agenda-detail-box{border:1px solid #dedede;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px}
-.agenda-detail-box .agenda-meta{font-size:16px;line-height:1.4}
+.agenda-detail-box .agenda-meta{font-size:16px;line-height:24px}
 .agenda-detail-box .agenda-meta+.agenda-meta{border-top:1px solid #dedede;padding-top:16px}
 .agenda-location img{width:100%;display:block;border-radius:12px}
 .agenda-location h3{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.3;margin:0;color:#333}
-.agenda-notice{position:sticky;bottom:8px;padding:12px;border-radius:12px;background:#454545;color:white;font-size:14px}
+.agenda-notice{position:sticky;bottom:8px;padding:12px;border-radius:12px;background:#454545;color:white;font-size:16px}
 .agenda-filter-sheet.kit-sheet{padding-inline:16px}
 .agenda-filter-scroll{min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
 .agenda-filter-group+.agenda-filter-group{border-top:1px solid #e5e5e5}
@@ -55,4 +55,10 @@
 .agenda-filter-options span{min-width:0;overflow-wrap:anywhere}
 .agenda-filter-actions{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;flex:none;padding-top:12px}
 .agenda-filter-actions button{width:100%;min-width:0;padding-inline:8px;font-size:16px}
-@media(max-width:350px){.agenda-filter-trigger.kit-control{padding-inline:8px;gap:4px}.agenda-filter-trigger .agenda-icon{width:24px;height:24px}.agenda-result-row{font-size:12px}}
+@media(max-width:350px){.agenda-filter-trigger.kit-control{padding-inline:8px;gap:4px}.agenda-filter-trigger .agenda-icon{width:24px;height:24px}}
+
+/* Shared Agenda type scale. Introductory and detail descriptions use 18px; metadata and actions 16px. */
+.agenda-intro p{font-size:18px;line-height:26px}
+.agenda-result-row{flex-wrap:wrap}
+.agenda-tags span{max-width:100%;overflow-wrap:anywhere}
+.agenda-detail-actions .agenda-link{min-height:32px}

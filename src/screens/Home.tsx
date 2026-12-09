@@ -258,7 +258,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
             </main>
           </section>
           <section className="home-tab-pane" data-agenda-view aria-label="Agenda de la Comunidad" {...viewProps('agenda')}>
-            <Agenda key={agendaSession} page={agendaPage} onNavigate={navigateAgenda} onBack={backAgenda} visible={agendaOpen&&!side}/>
+            <Agenda key={agendaSession} page={agendaPage} onNavigate={navigateAgenda} visible={agendaOpen&&!side}/>
           </section>
           <section className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
             <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>

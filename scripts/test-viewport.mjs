@@ -93,6 +93,12 @@ try{
   await page.getByRole('button',{name:'Agenda de la Comunidad',exact:true}).click()
   await page.locator('[data-agenda-view][data-motion-role="current"]').waitFor()
   await check(width+' Agenda portada')
+  const agendaType=await page.locator('.agenda-landing').evaluate(el=>{
+   const size=selector=>getComputedStyle(el.querySelector(selector)).fontSize
+   const icon=el.querySelector('.agenda-card .agenda-meta .agenda-icon').getBoundingClientRect()
+   return {heading:size('h1'),intro:size('.agenda-intro p'),title:size('.agenda-card h3'),label:size('.agenda-kind'),meta:size('.agenda-meta'),link:size('.agenda-card .agenda-link'),chip:size('.agenda-tags span'),icon:[icon.width,icon.height]}
+  })
+  assert.deepEqual(agendaType,{heading:'24px',intro:'18px',title:'20px',label:'14px',meta:'16px',link:'16px',chip:'14px',icon:[24,24]})
   await page.getByRole('button',{name:'Ver todas las actividades',exact:true}).click()
   await check(width+' Agenda listado')
   await page.getByRole('button',{name:'Más filtros',exact:true}).click()
@@ -106,7 +112,10 @@ try{
   await page.getByRole('button',{name:'Ver más',exact:true}).click()
   await page.locator('.agenda-detail').waitFor()
   await check(width+' Agenda detalle')
-  await page.locator('.agenda-detail-actions').getByRole('button',{name:'Volver',exact:true}).click()
+  assert.equal(await page.locator('.agenda-detail').getByRole('button',{name:'Volver',exact:true}).count(),0)
+  assert.equal(await page.locator('.agenda-detail h1').evaluate(el=>getComputedStyle(el).fontSize),'24px')
+  assert.equal(await page.locator('.agenda-detail .agenda-intro p').evaluate(el=>getComputedStyle(el).fontSize),'18px')
+  await page.locator('.home-header').getByRole('button',{name:'Volver',exact:true}).click()
   await page.getByRole('button',{name:'Quitar Albertina',exact:true}).click()
   await page.getByRole('searchbox',{name:'Buscar actividades'}).fill('sin coincidencias 123')
   await page.getByText('No encontramos actividades',{exact:true}).waitFor()
