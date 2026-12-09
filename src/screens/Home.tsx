@@ -67,7 +67,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
   const [sheet,setSheet]=useState<string|null>(null)
-  const [read,setRead]=useState<string[]>(()=>Object.keys(procedureItems))
+  const [read,setRead]=useState<string[]>([])
   const [expandedNotification,setExpandedNotification]=useState<string|null>(null)
   const stageRef=useRef<HTMLDivElement>(null)
   const menuRef=useRef<HTMLElement>(null)
@@ -104,7 +104,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     setRead(prev=>prev.includes(id)?prev:[...prev,id])
     setExpandedNotification(prev=>prev===id?null:id)
   }
-  const [expandedCategories,setExpandedCategories]=useState<string[]>([])
+  const [expandedCategories,setExpandedCategories]=useState<string[]>(()=>Object.keys(procedureItems))
+  const procedureTarget=useRef<string>('')
   const [procedureQuery,setProcedureQuery]=useState('')
   const [typeFilter,setTypeFilter]=useState('')
   const sheetRef=useRef<HTMLElement>(null)
