@@ -116,7 +116,7 @@ try{
   assert.ok(alignment<=1,'Share and type aligned')
   assert.equal(await page.locator('.agenda-detail').getByRole('button',{name:'Volver',exact:true}).count(),0)
   assert.equal(await page.locator('.agenda-detail h1').evaluate(el=>getComputedStyle(el).fontSize),'24px')
-  assert.equal(await page.locator('.agenda-detail .agenda-intro p').evaluate(el=>getComputedStyle(el).fontSize),'18px')
+  assert.ok((await page.locator('.agenda-detail .agenda-intro p').evaluateAll(els=>els.map(el=>getComputedStyle(el).fontSize))).every(size=>size==='18px'))
   await page.locator('.home-header').getByRole('button',{name:'Volver',exact:true}).click()
   await page.getByRole('button',{name:'Quitar Albertina',exact:true}).click()
   await page.getByRole('button',{name:'Ver más sobre Taller de huerta comunitaria',exact:true}).click()
