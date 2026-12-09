@@ -30,12 +30,14 @@ try{
    const result=await page.evaluate(()=>{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
     const bad=els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>({name:el.className||el.tagName,scroll:el.scrollWidth,client:el.clientWidth}))
-    return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX}
+    const gutters=Array.from(document.querySelectorAll('.auth-frame,.home-header,.home-footer,.home-content>.home-scroll,.home-procedures,.home-assistance,.profile-content,.booking-content,.home-push-panel-inner,.kit-sheet[open],.dev-sheet')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,left:parseFloat(getComputedStyle(el).paddingLeft),right:parseFloat(getComputedStyle(el).paddingRight)}))
+    return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters}
    })
    assert.equal(result.viewport,width,label+': viewport')
    assert.equal(result.window,width,label+': window')
    assert.deepEqual(result.bad,[],label+': overflow '+JSON.stringify(result.bad))
    assert.equal(result.scroll,0,label+': page scroll')
+   assert.deepEqual(result.gutters.filter(g=>g.left!==16||g.right!==16),[],label+': 16px screen gutters')
    // Simulate a horizontal touch outside intentional carousels.
    const y=await page.evaluate(()=>{
     const region=document.querySelector('dialog[open]')||document.querySelector('[data-motion-role="current"]')||document.querySelector('.app-screen-content')
