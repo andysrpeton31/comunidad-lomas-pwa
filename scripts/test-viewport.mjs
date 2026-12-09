@@ -194,7 +194,15 @@ try{
     assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Star preview must change before release')
    }
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
-   await page.waitForTimeout(200)
+   if(verifyStar){
+    const row=locator.locator('..')
+    assert.ok(await row.evaluate(el=>el.classList.contains('is-confirming')),'Confirmation remains visible after release')
+    assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Confirmation keeps final star')
+    assert.equal(await row.locator('.procedure-swipe-reveal').evaluate(el=>el.classList.contains('is-filled')),distance>0)
+    assert.equal(await locator.evaluate(el=>getComputedStyle(el).transitionDuration),'0.42s')
+    await page.waitForFunction(el=>!el.classList.contains('is-confirming'),await row.elementHandle(),{timeout:2000})
+    assert.equal(await locator.locator('..').getAttribute('data-swipe'),'none')
+   }else await page.waitForTimeout(450)
   }
   const favoriteNames=['Hospital de animales','Reserva de cancha de pádel','Cursos de oficios','Agenda de la Comunidad']
   await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),28)
@@ -212,7 +220,9 @@ try{
   const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width,icon:el.querySelector('.exploration-icon').getBoundingClientRect().width}))
   assert.ok(quick.scroll>quick.client&&quick.card<quick.client/3&&quick.icon===24)
   assert.equal(await page.locator('.favorite-card').count(),4)
-  assert.equal(await page.locator('.favorite-card-marker').count(),0)
+  assert.equal(await page.locator('.favorite-card-marker').count(),4)
+  const favoriteCards=await page.locator('.favorite-card').evaluateAll(els=>els.map(el=>{const m=el.querySelector('.favorite-card-marker'),r=m.getBoundingClientRect();return {height:el.getBoundingClientRect().height,position:getComputedStyle(m).position,marker:[r.width,r.height],fill:m.querySelector('svg').getAttribute('fill')}}))
+  assert.ok(favoriteCards.every(c=>c.height>=80&&c.position==='absolute'&&c.marker[0]===14&&c.marker[1]===14&&c.fill==='currentColor'),JSON.stringify(favoriteCards))
   assert.deepEqual(await page.locator('.home-content h2').filter({hasText:/^(Favoritos|Categorías|Destacados|Noticias)$/}).evaluateAll(els=>els.map(el=>getComputedStyle(el).fontSize)),['24px','24px','24px','24px'])
   const featured=page.locator('.home-banners button')
   assert.deepEqual(await featured.evaluateAll(els=>els.slice(0,3).map(el=>el.querySelector('img').alt)),['Agenda de la Comunidad','Recorrido del Café','Cartelera Teatral'])

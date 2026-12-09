@@ -232,7 +232,7 @@
 .home-content .home-quick-section h2,.home-content .home-category-section h2,.home-content .home-news-title{font-size:24px;line-height:32px;color:var(--primary);font-weight:700;margin:0}
 .home-section-heading{display:flex;flex-direction:column;gap:4px}
 .home-section-heading p{font-size:16px;line-height:22px;font-weight:400;color:#555;margin:0}
-.home-content .home-quick-section .favorite-card{padding:8px 6px;min-height:68px;gap:4px;font-size:14px;line-height:18px;border-radius:16px;justify-content:center}
+.home-content .home-quick-section .favorite-card{padding:10px 8px;min-height:80px;gap:6px;font-size:14px;line-height:18px;border-radius:16px;justify-content:center}
 .home-content .favorite-card>.exploration-icon,.home-content .home-category-square>.exploration-icon{width:24px;height:24px;flex:none}
 .home-content .home-category-grid button{font-size:14px;line-height:18px}
 .home-content .home-category-square{width:48px;height:48px}
@@ -246,7 +246,7 @@
 .procedure-swipe-star.at-right{margin-left:auto}
 .procedure-swipe-star .favorite-icon{width:32px;height:32px;transition:transform 120ms ease}
 .procedure-swipe.is-armed .procedure-swipe-star .favorite-icon{transform:scale(1.12)}
-.home-procedures .procedure-category-card .procedure-swipe-button{position:relative;z-index:1;transition:transform 180ms ease-out;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none}
+.home-procedures .procedure-category-card .procedure-swipe-button{position:relative;z-index:1;transition:transform 420ms cubic-bezier(.2,.75,.25,1);touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none}
 .home-procedures .procedure-swipe.is-dragging .procedure-swipe-button{transition:none}
 .procedure-favorite-mark{align-self:flex-start;align-items:center;height:24px}
 .procedure-favorite-mark .favorite-icon{width:24px;height:24px}
@@ -263,3 +263,12 @@
 .procedure-swipe-star .favorite-icon{width:24px;height:24px;min-width:24px;justify-self:center}
 .home-procedures .procedure-swipe,.home-procedures .procedure-swipe-button{touch-action:pan-y pinch-zoom}
 .home-procedures .procedure-swipe-button>*{pointer-events:none}
+
+/* Favorite confirmation: the rear layer stays visible until the foreground covers it. */
+.procedure-swipe-reveal{transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
+.procedure-swipe-reveal.is-filled{background:var(--primary);border-color:var(--primary);color:#fff}
+.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
+.home-content .home-quick-section .favorite-card{position:relative}
+.home-content .favorite-card-marker{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:14px;height:14px;color:var(--primary);pointer-events:none}
+.home-content .favorite-card-marker .favorite-icon{width:14px;height:14px}
+@media(prefers-reduced-motion:reduce){.procedure-swipe-reveal,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}

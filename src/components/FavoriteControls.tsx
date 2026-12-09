@@ -6,17 +6,26 @@ export function FavoriteIcon({filled=false}:{filled?:boolean}){
 type SwipeProps=Omit<ButtonHTMLAttributes<HTMLButtonElement>,'onClick'|'onContextMenu'|'onPointerDown'|'onPointerMove'|'onPointerUp'|'onPointerCancel'|'onKeyDown'>&{saved:boolean;onActivate:()=>void;onFavorite:(saved:boolean)=>void}
 const THRESHOLD=48
 const MAX_OFFSET=96
+const CONFIRM_HOLD=180
+const CLOSE_DURATION=420
 type Gesture={id:number;x:number;y:number;axis:'pending'|'x'|'y';offset:number;source:'touch'|'pointer'}
 export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,children,...props}:SwipeProps){
  const button=useRef<HTMLButtonElement>(null)
  const [offset,setOffset]=useState(0)
  const [dragging,setDragging]=useState(false)
+ const [closing,setClosing]=useState<{offset:number;filled:boolean}|null>(null)
+ const closeTimer=useRef<number|null>(null)
+ const closingRef=useRef(false)
+ function clearCloseTimer(){if(closeTimer.current!==null){window.clearTimeout(closeTimer.current);closeTimer.current=null}}
+ useEffect(()=>()=>clearCloseTimer(),[])
  const gesture=useRef<Gesture|null>(null)
  const suppressClick=useRef(false)
  const latest=useRef({saved,onFavorite,disabled})
  useLayoutEffect(()=>{latest.current={saved,onFavorite,disabled}},[saved,onFavorite,disabled])
  function begin(id:number,x:number,y:number,source:Gesture['source']){
   if(latest.current.disabled)return
+  // Keep the confirmation legible; a new gesture can start after the short return.
+  if(closingRef.current){suppressClick.current=true;return}
   suppressClick.current=false
   gesture.current={id,x,y,axis:'pending',offset:0,source}
  }
@@ -41,11 +50,28 @@ export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,childr
   if(commit&&x!==undefined&&y!==undefined)update(id,x,y,source)
   gesture.current=null
   if(p.axis!=='pending'||!commit)suppressClick.current=true
-  setDragging(false);setOffset(0)
+  setDragging(false)
   if(commit&&p.axis==='x'&&Math.abs(p.offset)>=THRESHOLD&&!latest.current.disabled){
    const next=p.offset>0
-   if(next!==latest.current.saved)latest.current.onFavorite(next)
+   if(next!==latest.current.saved){
+    // Preserve the revealed side and final star independently of the saved prop.
+    // First hold the confirmed state, then animate the foreground over it.
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if(!reduced){
+     clearCloseTimer()
+     closingRef.current=true
+     setClosing({offset:p.offset,filled:next})
+     setOffset(p.offset)
+     closeTimer.current=window.setTimeout(()=>{
+      setOffset(0)
+      closeTimer.current=window.setTimeout(()=>{closingRef.current=false;setClosing(null);closeTimer.current=null},CLOSE_DURATION+30)
+     },CONFIRM_HOLD)
+    }else setOffset(0)
+    latest.current.onFavorite(next)
+    return
+   }
   }
+  setOffset(0)
  }
  // WebAPK/Android: track the actual touch identifier on the original element.
  // A non-passive listener lets horizontal gestures win without blocking vertical scroll.
@@ -88,9 +114,10 @@ export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,childr
   finish(e.pointerId,'pointer',commit,e.clientX,e.clientY)
   if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
  }
- const filled=offset>0?offset>=THRESHOLD:offset<0?Math.abs(offset)<THRESHOLD:saved
- return <div className={'procedure-swipe'+(dragging?' is-dragging':'')+(Math.abs(offset)>=THRESHOLD?' is-armed':'')} data-saved={saved} data-swipe={offset>0?'right':offset<0?'left':'none'}>
- {!disabled&&<div className="procedure-swipe-reveal" aria-hidden="true"><div className={'procedure-swipe-star'+(offset<0?' at-right':'')} style={{width:Math.abs(offset)+'px'}}><FavoriteIcon filled={filled}/></div></div>}
- <button {...props} ref={button} type="button" className="procedure-swipe-button" disabled={disabled} aria-keyshortcuts={disabled?undefined:'Shift+ArrowRight Shift+ArrowLeft'} style={{transform:'translateX('+offset+'px)'}} onPointerDown={down} onPointerMove={e=>{if(e.pointerType!=='touch')update(e.pointerId,e.clientX,e.clientY,'pointer')}} onPointerUp={e=>pointerFinish(e,true)} onPointerCancel={e=>pointerFinish(e,false)} onLostPointerCapture={e=>{if(e.pointerType!=='touch'&&e.target===e.currentTarget)pointerFinish(e,false)}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(!disabled&&e.shiftKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();onFavorite(e.key==='ArrowRight')}}} onClick={e=>{if(disabled)return;if(suppressClick.current&&e.detail!==0){e.preventDefault();e.stopPropagation();suppressClick.current=false;return}onActivate()}}>{children}</button>
+ const revealOffset=closing?.offset??offset
+ const filled=closing?.filled??(offset>0?offset>=THRESHOLD:offset<0?Math.abs(offset)<THRESHOLD:saved)
+ return <div className={'procedure-swipe'+(dragging?' is-dragging':'')+(Math.abs(revealOffset)>=THRESHOLD?' is-armed':'')+(closing?' is-confirming':'')} data-saved={saved} data-swipe={revealOffset>0?'right':revealOffset<0?'left':'none'}>
+ {!disabled&&<div className={'procedure-swipe-reveal'+(filled?' is-filled':'')} aria-hidden="true"><div className={'procedure-swipe-star'+(revealOffset<0?' at-right':'')} style={{width:Math.abs(revealOffset)+'px'}}><FavoriteIcon filled={filled}/></div></div>}
+ <button {...props} ref={button} type="button" className="procedure-swipe-button" disabled={disabled} aria-keyshortcuts={disabled?undefined:'Shift+ArrowRight Shift+ArrowLeft'} style={{transform:'translateX('+offset+'px)'}} onPointerDown={down} onPointerMove={e=>{if(e.pointerType!=='touch')update(e.pointerId,e.clientX,e.clientY,'pointer')}} onPointerUp={e=>pointerFinish(e,true)} onPointerCancel={e=>pointerFinish(e,false)} onLostPointerCapture={e=>{if(e.pointerType!=='touch'&&e.target===e.currentTarget)pointerFinish(e,false)}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(!disabled&&e.shiftKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();onFavorite(e.key==='ArrowRight')}}} onClick={e=>{if(disabled)return;if(closingRef.current||(suppressClick.current&&e.detail!==0)){e.preventDefault();e.stopPropagation();suppressClick.current=false;return}onActivate()}}>{children}</button>
  </div>
 }
