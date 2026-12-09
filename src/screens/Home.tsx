@@ -193,7 +193,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label={headerBack?'Volver':'Perfil'} aria-controls={headerBack?undefined:'home-profile'} onClick={()=>headerBack?goBack():showProfile()}>{headerBack?<ExplorationIcon name="back"/>:<UserIcon/>}</button>
-        {internalTitle&&!side?<strong className="home-internal-title">{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
+        {internalTitle&&!side?<strong className="home-internal-title" title={internalTitle}>{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
     </header>

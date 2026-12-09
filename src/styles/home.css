@@ -112,7 +112,7 @@
 
 .home-welcome{font-size:24px;line-height:1.25;font-weight:700;color:var(--primary);margin:0}
 
-.home-internal-title{font-size:20px;line-height:1.25;font-weight:700;color:#fff;text-align:center}.home-topbar:has(.home-internal-title){height:48px}
+.home-internal-title{display:block;min-width:0;width:100%;max-width:100%;font-size:18px;line-height:24px;font-weight:700;color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .home-footer{background:#f7f7f7}.home-nav-indicator{width:min(70px,17.5%);height:4px}.home-nav-indicator[hidden]{display:none}.home-services{gap:8px}.home-icon-button .exploration-icon{flex:none}
 

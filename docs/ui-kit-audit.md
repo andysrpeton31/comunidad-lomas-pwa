@@ -101,3 +101,6 @@ Se elimina el menú hamburguesa y su panel, estilos y estado de navegación. Ico
 
 ## Icono Perfil · biblioteca original
 Se sustituye Google Person por Iconly/Regular/Light/Profile, componente Figma COMPONENTES 281:7048 (24×24), exportación SVG original íntegra guardada en public/ui-kit/profile-outline.svg. Color blanco mediante filtro CSS, sin alterar geometría. Tamaño 24px igual a campana 921:8526. Se mantiene header común y navegación; Figma sin cambios.
+
+## Header de navegación uniforme (2026-12-09)
+La fila del header mantiene 52 px tanto con logo como con flecha y título (84 px con padding vertical de 16 px por lado, más safe-area superior). Se elimina la variante de 48 px. Títulos internos a 18/24 px, bold 700, centrados en el espacio entre iconos, una sola línea, truncado por ellipsis cuando no entra. Texto completo accesible y title nativo; no se altera la navegación ni el logo. Las pruebas de viewport validan altura y truncado CSS en todas las vistas con header compartido.
