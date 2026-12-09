@@ -1,0 +1,30 @@
+/* Final viewport contract. Keep document fixed; only named regions can scroll.
+ * Import after every screen stylesheet and UI kit. No viewport-width math on rails.
+ */
+html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+#root{position:fixed;inset:0;width:100%;height:100%;max-width:100%;min-width:0;overflow:hidden;overscroll-behavior:none}
+.app-shell{position:relative;width:100%;height:100%;min-height:0;min-width:0;max-width:480px;margin-inline:auto;overflow:hidden}
+.app-screen-content{position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y pinch-zoom}
+.app-screen-content::-webkit-scrollbar,.home-tab-pane::-webkit-scrollbar{display:none}
+.app-shell-home>.app-screen-content{overflow:hidden;touch-action:auto}
+.auth-frame,.splash,.onboarding,.account-created{min-height:100%;height:auto;width:100%;max-width:100%}
+.home-tab-shell{width:100%;height:100%;min-height:0;max-height:100%;padding-bottom:0;overflow:hidden;gap:0}
+.home-header{flex:none;min-width:0;width:100%}
+.home-tab-shell .home-push-stage{flex:1 1 0;min-height:0;width:100%;max-width:100%;overflow:hidden;contain:layout paint}
+.home-tab-shell .home-push-stage>[data-motion-role="hidden"]{visibility:hidden;pointer-events:none}
+.home-tab-pane{width:100%;max-width:100%;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.home-push-panel-inner{width:100%;min-width:0;max-width:100%;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.home-footer{position:relative;left:auto;bottom:auto;transform:none;flex:0 0 calc(var(--home-footer) + env(safe-area-inset-bottom));width:100%;min-width:0;max-width:100%;touch-action:pan-y pinch-zoom}
+.home-header,.home-footer{overscroll-behavior:none}
+.home-content{--home-gutter:24px;display:grid;grid-template-columns:var(--home-gutter) minmax(0,1fr) var(--home-gutter);width:100%;min-width:0;max-width:100%;padding:32px 0;gap:24px 0;align-content:start}
+.home-content>*{grid-column:2;min-width:0;max-width:100%}
+.home-content>.home-scroll{grid-column:1/-1;display:flex;width:100%;max-width:100%;min-width:0;margin:0;padding-inline:var(--home-gutter);scroll-padding-inline:var(--home-gutter);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;justify-self:stretch;align-self:start}
+.home-scroll>*{min-width:0}
+.home-quick-grid,.home-category-grid,.booking-hour-grid,.booking-date-grid,.booking-game-grid,.booking-categories,.account-shortcuts,.profile-cuil,.procedure-filters{min-width:0;max-width:100%}
+.home-procedures,.profile-content,.booking-content,.home-assistance{width:100%;max-width:100%;min-width:0}
+.account-manage,.profile-form,.profile-fields,.booking-stack,.booking-date-section,.booking-guest,.field,.kit-dropdown,.message>div,.home-push-notification-text{min-width:0;max-width:100%}
+.home-sheet,.dev-sheet,.kit-sheet{max-width:min(100%,480px);overflow-x:hidden}
+.home-tab-pane .profile-snack{max-width:100%}
+.booking-hour-grid button{min-width:0}
+.booking-legend>span{min-width:0}
+@media(max-width:320px){.home-content{--home-gutter:16px}.home-category-grid{gap:6px}.booking-hour-grid button{font-size:11px}}

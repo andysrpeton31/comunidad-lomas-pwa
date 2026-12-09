@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { readFile, stat } from 'node:fs/promises'
+import { resolve, extname } from 'node:path'
+import { chromium } from 'playwright'
+const base='/comunidad-lomas-pwa/'
+const root=resolve('dist')
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
+const server=createServer(async(req,res)=>{
+ try{
+  const path=new URL(req.url,'http://localhost').pathname
+  let file=resolve(root,decodeURIComponent(path.startsWith(base)?path.slice(base.length):path.slice(1))||'index.html')
+  if(file!==root&&!file.startsWith(root+'/')){res.writeHead(403).end();return}
+  if((await stat(file)).isDirectory())file=resolve(file,'index.html')
+  res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});res.end(await readFile(file))
+ }catch{res.writeHead(404).end()}
+})
+await new Promise(r=>server.listen(0,'127.0.0.1',r))
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']})
+const url='http://127.0.0.1:'+server.address().port+base
+let checks=0
+try{
+ for(const width of [320,360,393,480]){
+  const context=await browser.newContext({viewport:{width,height:780},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'})
+  await context.addInitScript(()=>localStorage.setItem('lomas.demo.onboarding','1'))
+  const page=await context.newPage()
+  const cdp=await context.newCDPSession(page)
+  async function check(label){
+   await page.waitForTimeout(360)
+   const result=await page.evaluate(()=>{
+    const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
+    const bad=els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>({name:el.className||el.tagName,scroll:el.scrollWidth,client:el.clientWidth}))
+    return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX}
+   })
+   assert.equal(result.viewport,width,label+': viewport')
+   assert.equal(result.window,width,label+': window')
+   assert.deepEqual(result.bad,[],label+': overflow '+JSON.stringify(result.bad))
+   assert.equal(result.scroll,0,label+': page scroll')
+   // Simulate a horizontal touch outside intentional carousels.
+   const box=await page.locator('.home-header:visible').boundingBox().catch(()=>null)
+   const y=box?box.y+box.height/2:Math.min(100,780/2)
+   const x=width-24
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+   for(let step=1;step<=5;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-(width-48)*step/5,y}]})
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+   await page.waitForTimeout(50)
+   const after=await page.evaluate(()=>[scrollX,document.documentElement.scrollLeft,document.body.scrollLeft,document.querySelector('#root').scrollLeft,document.querySelector('.app-screen-content').scrollLeft,document.querySelector('[data-motion-role="current"]')?.scrollLeft||0])
+   assert.ok(after.every(v=>v===0),label+': horizontal gesture '+after)
+   checks++
+  }
+  await page.goto(url)
+  await page.getByRole('button',{name:'Completar datos de prueba',exact:true}).waitFor({timeout:15000})
+  await check(width+' Login')
+  await page.getByRole('button',{name:'Completar datos de prueba',exact:true}).click()
+  await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click()
+  await page.locator('.home-header').waitFor()
+  await check(width+' Inicio')
+  // Only the two intentional rails may scroll horizontally.
+  const rail=page.locator('.home-banners')
+  const railResult=await rail.evaluate(el=>{el.scrollLeft=100;return {scroll:el.scrollLeft,max:el.scrollWidth-el.clientWidth}})
+  assert.ok(railResult.max>0&&railResult.scroll>0,'Carousel must still scroll')
+  await check(width+' Inicio después de carrusel')
+  await page.getByRole('button',{name:'Abrir menú',exact:true}).click()
+  await page.locator('#home-push-menu[data-motion-role="current"]').waitFor()
+  await check(width+' Menú')
+  await page.getByRole('button',{name:'Mi perfil',exact:true}).click()
+  await page.locator('[data-profile-view][data-motion-role="current"]').waitFor()
+  await check(width+' Perfil')
+  await page.getByRole('button',{name:/Gestioná tu cuenta/}).click()
+  await check(width+' Cuenta')
+  await page.getByRole('button',{name:/Datos Personales/}).click()
+  await check(width+' Datos personales')
+  await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click()
+  await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
+  await check(width+' Trámites')
+  await page.getByRole('button',{name:/Categorías:/}).click()
+  await page.locator('dialog[open]').waitFor()
+  await check(width+' Drawer')
+  await page.getByRole('button',{name:'Cerrar selector'}).click()
+  await page.locator('dialog[open]').waitFor({state:'detached'})
+  await page.locator('.home-footer').getByRole('button',{name:'Gestiones',exact:true}).click()
+  await page.locator('[data-tab-index="1"][data-motion-role="current"]').waitFor()
+  await check(width+' Gestiones')
+  await page.locator('.home-footer').getByRole('button',{name:'Asistencia',exact:true}).click()
+  await page.locator('[data-tab-index="3"][data-motion-role="current"]').waitFor()
+  await check(width+' Asistencia')
+  await context.close()
+ }
+ console.log('Viewport: '+checks+' mobile screen/gesture checks passed; carousel scrolling preserved.')
+}finally{await browser.close();await new Promise(r=>server.close(r))}

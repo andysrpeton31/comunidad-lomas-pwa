@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { Brand } from '../components/Brand'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 import { ProfileTerms } from './ProfileTerms'
@@ -57,7 +57,9 @@ export function App() {
   useEffect(()=>{if(screen==='code')setSeconds(30)},[screen])
   useEffect(()=>{if(seconds<=0)return;const t=window.setTimeout(()=>setSeconds(v=>v-1),1000);return()=>window.clearTimeout(t)},[seconds])
   const touchX=useRef<number|null>(null)
-  function go(next:Screen){setDevOpen(false);setError('');setScreen(next);window.scrollTo(0,0)}
+  const screenScrollRef=useRef<HTMLDivElement>(null)
+  useLayoutEffect(()=>{screenScrollRef.current?.scrollTo({top:0,left:0,behavior:'instant'})},[screen])
+  function go(next:Screen){setDevOpen(false);setError('');setScreen(next)}
   function clean(){setDni('');setPassword('');setConfirm('');setEmail('');setCode('');setAccepted(false);setRemember(false);setSeconds(0);setRegistration({sex:'',prefix:'',suffix:'',emailConfirm:'',phone:'',facebook:'',instagram:'',district:'',locality:'',street:'',number:'',floor:'',apartment:''})}
   function first(){resetDemo();clean();setReturningLogin(false);setSlide(0);go('splash')}
   function demo(){restoreDemoAccount();setHomeRevision(v=>v+1);signIn(true);clean();go('home')}
@@ -117,5 +119,5 @@ export function App() {
     case 'success':content=purpose==='register'?<section className="account-created" data-node-id="1694:30123"><div className="account-created-hero"><Brand white className="created-logo"/><h1><strong>Cuenta<br/>creada</strong><span>con<br/>éxito</span></h1><img className="created-mascot" src={import.meta.env.BASE_URL+'explorations/mascot.png'} alt="MiniMuni"/><div className="loader" aria-hidden="true"><img src={import.meta.env.BASE_URL+'brand/splash-loading.png'} alt=""/></div></div><div className="created-actions"><Primary onClick={demo}>Continuar</Primary></div></section>:<AuthFrame><div className="auth-form success"><ExplorationIcon name="success"/><h1>¡Contraseña actualizada!</h1><p>La operación de prueba finalizó correctamente.</p><Primary onClick={()=>{clean();go('login')}}>Volver al login</Primary></div></AuthFrame>;break
     case 'home':content=<Home key={homeRevision} firstName={DEMO.firstName} onLogout={profileLogout} onDelete={profileDelete} onOpenDev={openDev} devBuild={buildInfo.build} devUpdateAvailable={buildInfo.status==='available'} devOpen={devOpen}/>;break
   }
-  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div className="app-screen-content" inert={devOpen}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen} onClose={closeDev} buildInfo={buildInfo} onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
+  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div ref={screenScrollRef} className="app-screen-content" inert={devOpen}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen} onClose={closeDev} buildInfo={buildInfo} onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
 }

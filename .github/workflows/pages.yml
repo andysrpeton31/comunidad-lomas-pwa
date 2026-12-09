@@ -27,6 +27,12 @@ jobs:
         run: |
           export VITE_BUILD_ID="${GITHUB_SHA:0:7}"
           npm run build
+      - name: Test viewport in Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROMIUM_PATH" ]; then npx playwright install chromium --with-deps; fi
+          CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-viewport.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -16,7 +16,7 @@
 .home-search input:focus{outline:none}
 .home-search:focus-within{outline:2px solid #91c9e7;outline-offset:2px}
 .home-search button{display:grid;place-items:center;background:none;border:0;padding:0;width:32px;height:40px}
-.home-scroll{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px;scroll-snap-type:x proximity}
+.home-scroll{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding-inline:24px;scroll-padding-inline:24px;scroll-snap-type:x proximity}
 .home-scroll::-webkit-scrollbar{display:none}
 .home-categories{gap:5px;padding-block:10px;align-items:center}
 .home-category{display:flex;gap:5px;align-items:center;justify-content:center;border:1px solid var(--primary);border-radius:16px;background:#fff;color:var(--primary);font-size:14px;white-space:nowrap;font-weight:500;padding:0 10px;height:36px;flex:none;scroll-snap-align:start}
@@ -149,7 +149,7 @@
 .procedure-items{padding:0 0 8px 28px;min-width:0}
 .procedure-items button{font-size:14px;justify-content:space-between;gap:8px}
 .home-footer .exploration-icon{width:36px;height:36px}
-.home-scroll{width:calc(100% + 48px);max-width:none;min-width:0;align-self:center;flex:none}
+
 @media(max-width:350px){.home-quick-card{padding:12px;font-size:14px}.home-category-grid{gap:8px}.home-category-grid button{font-size:11px}.home-category-square{width:46px;height:46px}}
 
 .procedure-filters .kit-dropdown{min-width:0}.procedure-filters .kit-dropdown .kit-control{justify-content:space-between;padding:0 12px;font-weight:400;font-size:14px}.procedure-filters .kit-dropdown .kit-icon{width:20px;height:20px}
