@@ -5,6 +5,9 @@ import '@fontsource-variable/montserrat'
 import './styles/global.css'
 import './styles/ui-kit.css'
 import './styles/viewport.css'
+import { installViewport } from './services/viewport'
+
+installViewport()
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
 

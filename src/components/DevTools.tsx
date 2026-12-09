@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DEMO } from '../services/demoAuth'
+import { viewportReport } from '../services/viewport'
 import type { useBuild } from '../hooks/useBuild'
 import { sendTestNotification } from '../services/testNotification'
 import { checkAppIcons, type IconReport } from '../services/iconUpdate'
@@ -24,6 +25,7 @@ export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLog
     window.addEventListener('keydown',handle,true)
     return()=>window.removeEventListener('keydown',handle,true)
   },[open])
+  const [layoutReport,setLayoutReport]=useState('')
   const [iconBusy,setIconBusy]=useState(false)
   const [iconReport,setIconReport]=useState<IconReport|null>(null)
   const [iconError,setIconError]=useState('')
@@ -57,10 +59,12 @@ export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLog
           <button onClick={()=>action(onLogin)}>Cerrar sesión / Login <span>›</span></button>
           <button onClick={()=>action(onHome)}>Ir al Home de prueba <span>›</span></button>
           <button onClick={()=>action(onReset)}>Restablecer aplicación <span>›</span></button>
+          <button type="button" onClick={()=>setLayoutReport(JSON.stringify(viewportReport(),null,2))}>Diagnóstico de pantalla <span>›</span></button>
           <button type="button" disabled={iconBusy} onClick={()=>void checkIcons()}>{iconBusy?'Comprobando iconos…':'Buscar actualización del icono'} <span>›</span></button>
           <button type="button" onClick={()=>{try{const key='lomas.demo.reports';const old=JSON.parse(localStorage.getItem(key)||'[]');const next=[...(Array.isArray(old)?old:[]),{id:String(Date.now()),status:'registered'}];localStorage.setItem(key,JSON.stringify(next));onClose();window.dispatchEvent(new Event('lomas:demo-report'))}catch{setNotificationStatus('No se pudo crear el reporte de prueba.')}}}>Simular reporte vecinal <span>›</span></button>
           <button type="button" disabled={notificationBusy} onClick={()=>void testNotification()}>{notificationBusy?'Generando notificación…':'Simular notificación push'} <span>›</span></button>
         </div>
+        {layoutReport&&<section aria-label="Diagnóstico de pantalla"><pre className="dev-layout-report">{layoutReport}</pre><button type="button" className="secondary" onClick={()=>{void navigator.clipboard?.writeText(layoutReport).catch(()=>{})}}>Copiar diagnóstico</button></section>}
         {iconBusy&&<p className="dev-notification-status" role="status">Consultando el manifest y los PNG sin usar la caché habitual…</p>}
         {iconError&&<p className="dev-notification-status" role="alert">{iconError}</p>}
         {iconReport&&<section className="dev-icon-report" aria-label="Diagnóstico del icono">

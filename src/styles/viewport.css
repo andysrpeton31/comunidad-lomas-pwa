@@ -54,3 +54,26 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .home-screen .home-footer>button>img{flex:none;width:36px;height:36px}
 .home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:12px;line-height:16px;text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
 @media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:11px}}
+
+/* WebAPK: contained system bars and one real, measured viewport. No legacy
+   min-height or fixed footer can grow the shell behind Android controls. */
+html,body{height:100%;width:100%;overflow:clip;overscroll-behavior:none}
+#root{position:fixed;inset:0 auto auto 0;width:min(100%,var(--app-viewport-width,100vw));height:min(100dvh,var(--app-viewport-height,100dvh));max-width:100%;max-height:100dvh;overflow:clip;contain:layout paint}
+.app-shell,.app-shell.app-shell-home{height:100%;min-height:0;max-height:100%;width:100%;max-width:480px;margin:0 auto;overflow:clip;display:flex;flex-direction:column}
+.app-shell>.app-screen-content{flex:1 1 0;height:100%;min-height:0;min-width:0;max-width:100%;overflow-x:hidden}
+.app-shell-home>.app-screen-content{overflow:clip}
+.home-screen.home-tab-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0;max-height:100%;overflow:clip}
+.home-screen .home-push-stage{position:relative;height:100%;min-height:0;overflow:clip;contain:layout paint}
+.home-push-stage>[data-motion-role="hidden"]{display:none}
+.home-screen .home-header{padding-inline:16px;box-sizing:border-box}
+.home-screen #home-push-menu .home-push-panel-inner{padding-inline:0;overflow-x:hidden}
+.home-screen #home-push-menu .home-push-links{margin-inline:16px;width:auto;max-width:calc(100% - 32px);min-width:0;align-self:stretch}
+.home-screen #home-push-menu .home-push-links-main,.home-screen #home-push-menu .home-push-links button{width:100%;min-width:0}
+.home-screen #home-push-notifications .home-push-panel-inner{padding-inline:16px}
+.home-screen .home-footer{grid-row:3;position:relative;inset:auto;transform:none;min-height:0;height:auto;max-height:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));overflow:visible;align-content:start}
+.home-screen .home-footer>button{min-height:60px;gap:4px}
+.home-screen .home-footer>button>.home-nav-label{line-height:16px;min-height:16px;flex:0 0 16px}
+.app-shell .dev-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.app-shell .dev-overlay>.dev-sheet{width:100%;max-width:480px;max-height:90%;padding-inline:16px;overflow-x:hidden}
+.dev-layout-report{white-space:pre-wrap;font:11px/1.4 monospace;overflow-wrap:anywhere;max-width:100%;margin:0;background:#edf1f5;color:#263648;border-radius:12px;padding:12px}
+button{touch-action:manipulation}

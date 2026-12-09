@@ -20,8 +20,8 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const url='http://127.0.0.1:'+server.address().port+base
 let checks=0
 try{
- for(const width of [320,360,393,480]){
-  const context=await browser.newContext({viewport:{width,height:780},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'})
+ for(const [width,height] of [[320,640],[360,780],[393,835],[411,873],[480,780]]){
+  const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'})
   await context.addInitScript(()=>{
    localStorage.setItem('lomas.demo.onboarding','1')
    const date=new Date();date.setDate(date.getDate()+1)
@@ -38,14 +38,23 @@ try{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
     const bad=els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>({name:el.className||el.tagName,scroll:el.scrollWidth,client:el.clientWidth}))
     const gutters=Array.from(document.querySelectorAll('.auth-frame,.home-header,.home-footer,.home-content>.home-scroll,.home-procedures,.home-assistance,.profile-content,.booking-content,.home-push-panel-inner,.kit-sheet[open],.dev-sheet')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,left:parseFloat(getComputedStyle(el).paddingLeft),right:parseFloat(getComputedStyle(el).paddingRight)}))
-    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=innerHeight&&s.visibility==='visible'&&s.display!=='none'}}):[];return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,labels}
+    const shell=document.querySelector('.app-shell').getBoundingClientRect()
+    const vv=window.visualViewport
+    const edges=[]
+    const menu=document.querySelector('#home-push-menu[data-motion-role="current"] .home-push-links-main button')
+    const dev=document.querySelector('.dev-sheet')
+    if(menu){const r=menu.getBoundingClientRect();edges.push({name:'menu row',left:r.left-shell.left,right:shell.right-r.right})}
+    if(dev){const r=dev.querySelector('.dev-actions').getBoundingClientRect(),d=dev.getBoundingClientRect();edges.push({name:'DEV actions',left:r.left-d.left,right:d.right-r.right})}
+    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=(vv?.height??innerHeight)+1&&s.visibility==='visible'&&s.display!=='none'}}):[];return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,labels,edges,shellBottom:shell.bottom,visibleBottom:vv?.height??innerHeight}
    })
    assert.equal(result.viewport,width,label+': viewport')
    assert.equal(result.window,width,label+': window')
    assert.deepEqual(result.bad,[],label+': overflow '+JSON.stringify(result.bad))
    assert.equal(result.scroll,0,label+': page scroll')
+   assert.ok(result.shellBottom<=result.visibleBottom+1,label+': shell fits visible viewport')
+   assert.deepEqual(result.edges.filter(e=>Math.abs(e.left-16)>1||Math.abs(e.right-16)>1),[],label+': measured edge distances '+JSON.stringify(result.edges))
    if(result.labels.length){assert.equal(result.labels.length,4,label+': all navbar labels');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
-   assert.deepEqual(result.gutters.filter(g=>g.left!==16||g.right!==16),[],label+': 16px screen gutters')
+   assert.deepEqual(result.gutters.filter(g=>(g.name.includes('home-push-panel-inner')&&g.left===0&&g.right===0)?false:g.left!==16||g.right!==16),[],label+': 16px screen gutters')
    // Simulate a horizontal touch outside intentional carousels.
    const y=await page.evaluate(()=>{
     const region=document.querySelector('dialog[open]')||document.querySelector('[data-motion-role="current"]')||document.querySelector('.app-screen-content')
@@ -84,6 +93,9 @@ try{
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click()
   await page.locator('#home-push-menu[data-motion-role="current"]').waitFor()
   await check(width+' Menú')
+  await page.setViewportSize({width,height:height-70})
+  await check(width+' Menú con viewport reducido')
+  await page.setViewportSize({width,height})
   await page.getByRole('button',{name:/Menú DEV/}).click()
   await page.getByRole('dialog',{name:'Herramientas DEV'}).waitFor()
   await check(width+' DEV')
