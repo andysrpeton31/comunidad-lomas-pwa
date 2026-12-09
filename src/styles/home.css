@@ -171,3 +171,8 @@
 @media(max-width:350px){.home-procedures .procedure-filters .kit-control,.home-procedures .procedure-more{font-size:12px;padding-inline:8px}.procedure-items button{font-size:16px;padding:18px 16px}}
 
 .home-procedures .procedure-filters .kit-select .kit-icon{width:20px;height:20px}
+
+/* Catalog availability — same disabled state regardless of search or filter. */
+.home-procedures .procedure-items button:disabled,.home-procedures .procedure-items button:disabled:hover,.home-procedures .procedure-items button:disabled:active{background:#e5e5e5;border:0;color:#888;opacity:1;cursor:not-allowed;box-shadow:none}
+.home-quick-grid .home-quick-card:disabled{background:#f1f1f1;color:#888;opacity:1;cursor:not-allowed}
+.home-quick-card:disabled .exploration-icon{filter:grayscale(1);opacity:.65}
