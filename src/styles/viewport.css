@@ -108,3 +108,9 @@ button{touch-action:manipulation}
 .home-menu-build{font-size:14px;font-weight:400;max-width:45%;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .home-menu-label{font-size:16px;line-height:24px}
 .home-push-links button>.home-menu-icon{width:24px;height:24px;flex:0 0 24px}
+
+/* Agenda uses the same safe viewport and fields; only quick access rail scrolls sideways. */
+.agenda-content{min-width:0;max-width:100%;padding-inline:var(--app-gutter)}
+.agenda-filter-sheet.kit-sheet{padding-inline:var(--app-gutter)}
+.agenda-search-controls .home-search button>.agenda-icon,.agenda-filter-trigger .agenda-icon{width:24px;height:24px}
+.home-quick-section .home-quick-grid{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}

@@ -3,6 +3,7 @@ import { initialNavigation, navigationReducer, viewRole, type View, type NavInte
 import { Brand } from '../components/Brand'
 import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
+import { Agenda, type AgendaPage } from './Agenda'
 import '../styles/home.css'
 import { Dropdown } from '../components/UIControls'
 import { ExplorationIcon } from '../components/ExplorationIcon'
@@ -20,7 +21,7 @@ const services = [
 ] as const
 const nav = [['inicio','Inicio'],['gestiones','Gestiones'],['tramites','Trámites'],['asistencia','Asistencia']] as const
 const banners = [
-  {file:'banner-1',title:'Lomas corre en comunidad'},
+  {file:'agenda',title:'Agenda de la Comunidad'},
   {file:'banner-2',title:'Espectáculos gratuitos'},
 ]
 const demoNotifications=[
@@ -40,8 +41,11 @@ function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
-  const {tab,side,profileOpen,profilePage,bookingPage,motion,revision,pending}=navigation
-  const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'||pending?.kind==='profile'?null:side
+  const {tab,side,profileOpen,agendaOpen,profilePage,bookingPage,motion,revision,pending}=navigation
+  const [agendaPage,setAgendaPage]=useState<AgendaPage>('landing')
+  const [agendaReturn,setAgendaReturn]=useState<AgendaPage>('landing')
+  const [agendaSession,setAgendaSession]=useState(0)
+  const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'||pending?.kind==='profile'||pending?.kind==='agenda'?null:side
   function requestNavigation(intent:NavIntent){dispatchNavigation({type:'request',intent})}
   function viewProps(view:View){
     const role=viewRole(navigation,view)
@@ -142,6 +146,10 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   }
   function showProfile(page:ProfilePage='main'){setSheet(null);requestNavigation({kind:'profile',page})}
   function showHome(){selectTab(0)}
+  function showAgenda(){setSheet(null);setAgendaPage('landing');setAgendaReturn('landing');setAgendaSession(n=>n+1);requestNavigation({kind:'agenda'})}
+  function navigateAgenda(page:AgendaPage){if(page==='detail')setAgendaReturn(agendaPage);setAgendaPage(page)}
+  function backAgenda(){if(agendaPage==='detail')setAgendaPage(agendaReturn);else if(agendaPage==='list')setAgendaPage('landing');else selectTab(tab)}
+  useLayoutEffect(()=>{if(agendaOpen)stageRef.current?.querySelector<HTMLElement>('[data-agenda-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[agendaOpen,agendaPage])
   function showProcedures(category=''){setProcedureQuery('');setTypeFilter('');setExpandedCategories(category?[category]:[]);selectTab(2)}
   function showCategory(category:string){showProcedures(category)}
   function showBooking(page:BookingPage='gestiones'){selectTab(1,{bookingPage:page})}
@@ -152,10 +160,11 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
       if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})
   },[tab,profileOpen,profilePage,bookingPage])
-  const internalTitle=profileOpen?'Perfil':tab===2?'Trámites':tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Reserva de pádel':''
-  const navNeutral=profileOpen||(tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage))
+  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Reserva de pádel':''
+  const navNeutral=agendaOpen||profileOpen||(tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage))
   function goBack(){
     if(desiredSide){closeSide();return}
+    if(agendaOpen){backAgenda();return}
     if(profileOpen){const previous:Partial<Record<ProfilePage,ProfilePage>>={edit:'account',password:'account',email:'account',verify:'email',delete:'account','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main',cgm:'main'};if(profilePage==='main')selectTab(tab);else showProfile(previous[profilePage]??'main');return}
     if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',cancel:'detail'};if(['rules','categories','sports','health'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
@@ -168,7 +177,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(value||procedureQuery.trim()?Object.keys(procedureItems):[])}
   const clearFilters=()=>{setTypeFilter('');setProcedureQuery('');setExpandedCategories([])}
 
-  function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reserva de cancha de pádel')showBooking('rules');else open(title)}
+  function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
@@ -213,11 +222,11 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
-      <section className="home-quick-section"><h2>Accesos rápidos</h2><div className="home-quick-grid">{services.map(item=><button key={item.icon} type="button" className="home-quick-card" disabled={!isProcedureEnabled(item.title)} onClick={()=>activateProcedure(item.title)}><ExplorationIcon name={item.icon}/><span>{item.title}</span></button>)}</div></section>
+      <section className="home-quick-section"><h2>Accesos rápidos</h2><div className="home-quick-grid" aria-label="Accesos rápidos desplazables">{services.map(item=><button key={item.icon} type="button" className="home-quick-card" disabled={!isProcedureEnabled(item.title)} onClick={()=>activateProcedure(item.title)}><ExplorationIcon name={item.icon}/><span>{item.title}</span></button>)}</div></section>
       <section className="home-category-section"><h2>Categorías</h2><div className="home-category-grid">{categories.map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><span className="home-category-square"><ExplorationIcon name={icon}/></span><span>{label}</span></button>)}</div></section>
       <h2 className="home-news-title">Destacados</h2>
       <div className="home-banners home-scroll" aria-label="Destacados">
-        {banners.map(item=><button key={item.file} type="button" className="home-banner" onClick={()=>open(item.title)}><img src={assets+item.file+'.png'} alt={item.title}/></button>)}
+        {banners.map(item=><button key={item.file} type="button" className={'home-banner'+(item.file==='agenda'?' agenda-feature':'')} onClick={()=>item.file==='agenda'?showAgenda():open(item.title)}><img src={item.file==='agenda'?import.meta.env.BASE_URL+'agenda/banner.png':assets+item.file+'.png'} alt={item.title}/></button>)}
       </div>
       <h2 className="home-news-title">Noticias</h2>
       <div className="home-news home-scroll" aria-label="Noticias">
@@ -248,6 +257,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
 
             </main>
           </section>
+          <section className="home-tab-pane" data-agenda-view aria-label="Agenda de la Comunidad" {...viewProps('agenda')}>
+            <Agenda key={agendaSession} page={agendaPage} onNavigate={navigateAgenda} onBack={backAgenda} visible={agendaOpen&&!side}/>
+          </section>
           <section className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
             <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
           </section>
@@ -261,7 +273,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     </div>
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(var(--app-gutter) + (100% - 2 * var(--app-gutter)) * '+((tab+.5)/4)+')'}}/>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>

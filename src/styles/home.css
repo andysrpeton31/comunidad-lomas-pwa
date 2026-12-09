@@ -193,3 +193,15 @@
 .home-procedures .procedure-category-card .procedure-category-icon,.home-procedures .procedure-category-card .procedure-chevron{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
 .home-procedures .procedure-category-card .procedure-chevron.expanded{transform:rotate(90deg)}
 .home-procedures .procedure-category-card .procedure-items{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;width:100%;min-width:0}
+
+/* Home quick access rail: ~3.2 cards in the visible content width. */
+.home-quick-section .home-quick-grid{display:flex;width:100%;max-width:100%;min-width:0;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;padding:0}
+.home-quick-grid::-webkit-scrollbar{display:none}
+.home-quick-section .home-quick-card{flex:0 0 calc((100% - 24px)/3.15);width:calc((100% - 24px)/3.15);height:auto;min-height:88px;padding:10px 8px;gap:8px;justify-content:center;align-items:center;text-align:center;font-size:12px;line-height:16px;scroll-snap-align:start;border-radius:12px}
+.home-quick-card>.exploration-icon{width:28px;height:28px}
+.home-quick-card>span{max-width:100%;overflow-wrap:anywhere}
+.home-banners{align-items:center}
+.home-banner.agenda-feature{aspect-ratio:352/179;border-radius:16px}
+.home-banner.agenda-feature img{object-fit:contain}
+.home-procedures .procedure-categories{gap:16px}
+.home-procedures .procedure-category-card .procedure-items>button{height:auto;min-height:56px;padding:16px;line-height:24px;font-size:18px;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}

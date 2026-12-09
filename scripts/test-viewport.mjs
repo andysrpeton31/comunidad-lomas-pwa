@@ -5,7 +5,7 @@ import { resolve, extname } from 'node:path'
 import { chromium } from 'playwright'
 const base='/comunidad-lomas-pwa/'
 const root=resolve('dist')
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
 const server=createServer(async(req,res)=>{
  try{
   const path=new URL(req.url,'http://localhost').pathname
@@ -37,7 +37,7 @@ try{
    const result=await page.evaluate(()=>{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
     const bad=els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>({name:el.className||el.tagName,scroll:el.scrollWidth,client:el.clientWidth}))
-    const gutters=Array.from(document.querySelectorAll('.auth-frame,.home-header,.home-footer,.home-content>.home-scroll,.home-procedures,.home-assistance,.profile-content,.booking-content,.home-push-panel-inner,.kit-sheet[open],.dev-sheet')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,left:parseFloat(getComputedStyle(el).paddingLeft),right:parseFloat(getComputedStyle(el).paddingRight)}))
+    const gutters=Array.from(document.querySelectorAll('.auth-frame,.home-header,.home-footer,.home-content>.home-scroll,.home-procedures,.home-assistance,.profile-content,.booking-content,.agenda-content,.home-push-panel-inner,.kit-sheet[open],.dev-sheet')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,left:parseFloat(getComputedStyle(el).paddingLeft),right:parseFloat(getComputedStyle(el).paddingRight)}))
     const shell=document.querySelector('.app-shell').getBoundingClientRect()
     const vv=window.visualViewport
     const edges=[]
@@ -68,7 +68,7 @@ try{
     const start=Math.max(0,r.top)+Math.min(104,r.height/3)
     for(let y=start;y<Math.min(r.bottom-20,innerHeight-20);y+=20){
      const el=document.elementFromPoint(innerWidth/2,y)
-     if(el&&!el.closest('.home-scroll,.kit-sheet-grabber'))return y
+     if(el&&!el.closest('.home-scroll,.home-quick-grid,.kit-sheet-grabber'))return y
     }
     return Math.max(20,Math.min(innerHeight-20,start))
    })
@@ -88,6 +88,35 @@ try{
   await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click()
   await page.locator('.home-header').waitFor()
   await check(width+' Inicio')
+  const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width}))
+  assert.ok(quick.scroll>quick.client&&quick.card<quick.client/3)
+  await page.getByRole('button',{name:'Agenda de la Comunidad',exact:true}).click()
+  await page.locator('[data-agenda-view][data-motion-role="current"]').waitFor()
+  await check(width+' Agenda portada')
+  await page.getByRole('button',{name:'Ver todas las actividades',exact:true}).click()
+  await check(width+' Agenda listado')
+  await page.getByRole('button',{name:'Más filtros',exact:true}).click()
+  const agendaDialog=page.getByRole('dialog',{name:'Filtrar actividades'})
+  await agendaDialog.waitFor()
+  await agendaDialog.getByRole('button',{name:'Localidad',exact:true}).click()
+  assert.equal(await agendaDialog.getByRole('searchbox').count(),0)
+  await agendaDialog.getByRole('checkbox',{name:'Albertina',exact:true}).check()
+  await agendaDialog.getByRole('button',{name:'Ver resultados (1)',exact:true}).click()
+  await page.getByText('Mostrando 1 de 1 actividades',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Ver más',exact:true}).click()
+  await page.locator('.agenda-detail').waitFor()
+  await check(width+' Agenda detalle')
+  await page.locator('.agenda-detail-actions').getByRole('button',{name:'Volver',exact:true}).click()
+  await page.getByRole('button',{name:'Quitar Albertina',exact:true}).click()
+  await page.getByRole('searchbox',{name:'Buscar actividades'}).fill('sin coincidencias 123')
+  await page.getByText('No encontramos actividades',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Limpiar filtros',exact:true}).click()
+  await page.getByRole('button',{name:'Fecha',exact:true}).click()
+  await page.getByRole('dialog',{name:'Fecha',exact:true}).getByRole('checkbox',{name:'Hoy',exact:true}).check()
+  await page.getByRole('dialog',{name:'Fecha',exact:true}).getByRole('button',{name:/Ver resultados/}).click()
+  await page.getByRole('button',{name:'Quitar Hoy',exact:true}).click()
+  await page.locator('.home-footer').getByRole('button',{name:'Inicio',exact:true}).click()
+  await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
   // Only the two intentional rails may scroll horizontally.
   const rail=page.locator('.home-banners')
   await rail.evaluate(el=>{el.scrollLeft=el.scrollWidth})
@@ -145,6 +174,13 @@ try{
   await page.getByRole('button',{name:'Limpiar',exact:true}).click()
   await page.getByRole('button',{name:'Documentación',exact:true}).click()
   assert.equal(await page.getByRole('button',{name:'DNI',exact:true}).isDisabled(),true)
+  const dni=await page.getByRole('button',{name:'DNI',exact:true}).evaluate(el=>({height:el.getBoundingClientRect().height,font:getComputedStyle(el).fontSize,padding:getComputedStyle(el).paddingTop}))
+  assert.deepEqual(dni,{height:56,font:'18px',padding:'16px'})
+  const categoryGap=await procedures.locator('.procedure-categories').evaluate(el=>getComputedStyle(el).gap)
+  assert.equal(categoryGap,'16px')
+  await page.getByRole('button',{name:'Salud',exact:true}).click()
+  const long=await page.getByRole('button',{name:'Relevamiento de personas electrodependientes',exact:true}).evaluate(el=>({height:el.getBoundingClientRect().height,font:getComputedStyle(el).fontSize,padding:getComputedStyle(el).paddingTop}))
+  assert.ok(long.height>56&&long.font==='18px'&&long.padding==='16px')
   await page.getByRole('button',{name:'Actividades deportivas y recreativas',exact:true}).click()
   await page.getByRole('button',{name:'Reserva de cancha de pádel',exact:true}).click()
   await page.getByText('Antes de reservar',{exact:true}).waitFor()

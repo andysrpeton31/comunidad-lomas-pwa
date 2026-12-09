@@ -1,0 +1,43 @@
+// Fictional activity catalogue transcribed from Figma Agenda V2 (November–December 2026).
+export const filterGroups=[
+ {key:'type',label:'Tipo de actividad',options:['Aeróbica','Artes del movimiento','Charla','Cine','Circo','Conversatorio','Cuerpo–mente','Danza','Danza/baile','Encuentro literario','Entrenamiento','Evento','Exposición','Función','Humor','Infantil','Jornada','Literatura','Magia','Muestra','Música','Pileta','Postural','Presentación','Taller','Taller ambiental','Taller artístico','Taller de danza','Taller musical','Teatro','Torneo','Títeres','Varieté','Visita guiada']},
+ {key:'category',label:'Categoría',options:['Ambiental','Cultural','Deportiva y recreativa']},
+ {key:'locality',label:'Localidad',options:['Albertina','Banfield','Budge','Centenario','Fiorito','Lamadrid','Llavallol','Lomas de Zamora','Parque Barón','San José','Santa Catalina','Temperley','Turdera']},
+ {key:'date',label:'Fecha',options:['Esta semana','Este fin de semana','Hoy']},
+] as const
+export type FilterKey=typeof filterGroups[number]['key']
+export type AgendaFilters=Record<FilterKey,string[]>
+export const emptyFilters=():AgendaFilters=>({type:[],category:[],locality:[],date:[]})
+export type Activity={id:string;title:string;type:string;filterTypes:string[];category:string;locality:string;place:string;address:string;dateLabel:string;start:string;end:string;weekday?:number;time:string;image:string;description:string;tags?:string[];extra?:string}
+const parque={place:'Parque de Lomas',address:'Frías y Portela',locality:'Lomas de Zamora'}
+const plaza={place:'Plaza Grigera',address:'Av. Hipólito Yrigoyen 8700',locality:'Lomas de Zamora'}
+const football={title:'Fútbol en Comunidad',type:'Práctica deportiva',filterTypes:['Entrenamiento'],category:'Deportiva y recreativa',time:'16:00 a 18:00 h',image:'sport',description:'Entrenamientos gratuitos de fútbol abiertos a la comunidad en distintos espacios de Lomas de Zamora.',tags:['Se suspende por lluvia']}
+const yoga={title:'Yoga en Comunidad',type:'Cuerpo–mente',filterTypes:['Cuerpo–mente'],category:'Deportiva y recreativa',image:'yoga',description:'Una propuesta de movimiento y bienestar abierta a la comunidad.'}
+const music={title:'Folklore en Comunidad',type:'Música',filterTypes:['Música'],category:'Cultural',time:'17:00 h',image:'music',description:'Una jornada de música y folklore para compartir en comunidad.',tags:['Se suspende por lluvia']}
+export const activities:Activity[]=[
+ {...yoga,id:'yoga-evita',place:'Polideportivo Evita',address:'Atenas 2002',locality:'Albertina',dateLabel:'Todos los jueves\nDel 12 de noviembre al 17 de diciembre',start:'2026-11-12',end:'2026-12-17',weekday:4,time:'18:00 a 19:00 h'},
+ {...football,...parque,id:'football-parque',dateLabel:'Todos los jueves\nDel 12 al 26 de noviembre',start:'2026-11-12',end:'2026-11-26',weekday:4},
+ {...parque,id:'recycle',title:'Jornada de reciclaje',type:'Jornada',filterTypes:['Jornada','Taller ambiental'],category:'Ambiental',dateLabel:'Sábado 21 de noviembre',start:'2026-11-21',end:'2026-11-21',time:'10:00 a 14:00 h',image:'recycle',description:'Una jornada de reciclaje y cuidado del ambiente.'},
+ {...music,...plaza,id:'folklore-14',dateLabel:'Sábado 14 de noviembre',start:'2026-11-14',end:'2026-11-14',extra:'Andrea Gauna y Lautaro Rotela'},
+ {...music,...plaza,id:'folklore-21',dateLabel:'Sábado 21 de noviembre',start:'2026-11-21',end:'2026-11-21',tags:['Destacado','Se suspende por lluvia'],extra:'Brian Albornoz y Luz Pedrosa'},
+ {...parque,id:'garden',title:'Taller de huerta comunitaria',type:'Taller',filterTypes:['Taller','Taller ambiental'],category:'Ambiental',dateLabel:'Todos los miércoles\nDel 11 al 25 de noviembre',start:'2026-11-11',end:'2026-11-25',weekday:3,time:'15:00 a 17:00 h',image:'garden',description:'Aprendé a cultivar y compartir conocimientos sobre huertas comunitarias.',tags:['Requiere inscripción','Disciplina inclusiva']},
+ {...yoga,...plaza,id:'yoga-plaza',dateLabel:'Todos los martes\nDel 10 de noviembre al 15 de diciembre',start:'2026-11-10',end:'2026-12-15',weekday:2,time:'09:00 a 10:00 h',tags:['Se suspende por lluvia']},
+ {...parque,id:'photo',title:'Muestra fotográfica barrial',type:'Muestra',filterTypes:['Muestra'],category:'Cultural',dateLabel:'Todos los días\nDel 10 al 17 de noviembre',start:'2026-11-10',end:'2026-11-17',time:'11:00 a 19:00 h',image:'art',description:'Una muestra de fotografías de la comunidad y sus barrios.'},
+ {...parque,id:'compost',title:'Taller de compostaje',type:'Taller',filterTypes:['Taller','Taller ambiental'],category:'Ambiental',dateLabel:'Todos los sábados\nDel 7 al 28 de noviembre',start:'2026-11-07',end:'2026-11-28',weekday:6,time:'10:00 a 12:00 h',image:'garden',description:'Conocé técnicas para transformar residuos orgánicos en compost.',tags:['Requiere inscripción','Disciplina inclusiva'],extra:'Equipo de educación ambiental'},
+ {...football,...plaza,id:'football-plaza',dateLabel:'Todos los martes\nDel 10 al 24 de noviembre',start:'2026-11-10',end:'2026-11-24',weekday:2},
+]
+export function normalized(text:string){return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function dayKey(d:Date){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function occurrence(a:Activity,d:Date){const key=dayKey(d);return key>=a.start&&key<=a.end&&(a.weekday===undefined||a.weekday===d.getDay())}
+function dateMatch(a:Activity,option:string,now:Date){
+ if(option==='Hoy')return occurrence(a,now)
+ const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7)
+ const first=option==='Este fin de semana'?5:0
+ for(let i=first;i<7;i++){const d=new Date(monday);d.setDate(d.getDate()+i);if(occurrence(a,d))return true}
+ return false
+}
+export function filterActivities(query:string,filters:AgendaFilters,now=new Date()){
+ const q=normalized(query.trim())
+ return activities.filter(a=>(!q||normalized([a.title,a.type,a.category,a.locality,a.place,a.address,a.description,a.extra].join(' ')).includes(q))&&(!filters.type.length||filters.type.some(t=>a.filterTypes.includes(t)))&&(!filters.category.length||filters.category.includes(a.category))&&(!filters.locality.length||filters.locality.includes(a.locality))&&(!filters.date.length||filters.date.some(d=>dateMatch(a,d,now))))
+}
+export function countFilters(filters:AgendaFilters){return Object.values(filters).reduce((n,a)=>n+a.length,0)}
