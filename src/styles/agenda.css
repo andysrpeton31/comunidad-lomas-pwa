@@ -62,3 +62,31 @@
 .agenda-result-row{flex-wrap:wrap}
 .agenda-tags span{max-width:100%;overflow-wrap:anywhere}
 .agenda-detail-actions .agenda-link{min-height:32px}
+
+/* Mobile adaptation of Santiago's Agenda reference; preserve the PWA design tokens. */
+.agenda-banner,.agenda-detail-image,.agenda-coffee{border-radius:16px}
+.agenda-detail-image{aspect-ratio:400/224;object-fit:cover}
+.agenda-card{position:relative;isolation:isolate;border-radius:16px;border-color:#e7e7e7}
+.agenda-card-hit{position:absolute;inset:0;z-index:1;border:0;background:transparent;padding:0;width:100%;height:100%;cursor:pointer;border-radius:16px}
+.agenda-card-hit:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
+.agenda-card-image{aspect-ratio:auto;height:154px}
+.agenda-card-content{gap:16px}
+.agenda-card-heading{display:flex;flex-direction:column;gap:8px;min-width:0}
+.agenda-meta strong{font-weight:700;overflow-wrap:anywhere}
+.agenda-tags{gap:8px}
+.agenda-tags span{display:inline-flex;align-items:center;gap:6px;min-width:0;border-radius:6px;background:#e5f0ff;color:#006eff;font-size:14px;line-height:20px;padding:4px 8px;font-weight:500}
+.agenda-tags .agenda-icon{width:18px;height:18px;flex:0 0 18px}
+.agenda-tags .tag-purple{background:#ecddff;color:#9747ff}
+.agenda-tags .tag-registration{background:#fff7dd;color:#a65f00}
+.agenda-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.agenda-detail-actions .agenda-kind{min-width:0;overflow-wrap:anywhere}
+.agenda-detail-actions .agenda-link{flex:none;font-size:16px}
+.agenda-location-card{display:grid;grid-template-columns:minmax(0,1fr) 112px;border:1px solid #d1d1d1;border-radius:16px;overflow:hidden;width:100%;min-width:0}
+.agenda-location-card .agenda-location{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;min-width:0}
+.agenda-location-card iframe{display:block;width:100%;height:100%;min-height:148px;border:0;pointer-events:none}
+.agenda-location-card .agenda-link{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.agenda-registration{display:flex;flex-direction:column;gap:8px}
+.agenda-registration p{font-size:16px;line-height:24px;color:#555;white-space:pre-line;margin:0}
+.agenda-registration .primary{border-radius:16px;min-height:56px}
+.agenda-sort{border:1px solid #d9d9d9;border-radius:16px;min-height:48px;padding:8px 12px;font-weight:500}
+.agenda-coffee p{font-size:16px;line-height:24px;margin:8px 0;color:#666}
