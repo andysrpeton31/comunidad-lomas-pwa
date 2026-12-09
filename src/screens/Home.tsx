@@ -165,7 +165,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     pane?.scrollTo({top:0,left:0,behavior:'instant'})
     if(tab===2&&procedureTarget.current&&pane){
       const card=pane.querySelector<HTMLElement>('[data-procedure-category="'+procedureTarget.current+'"]')
-      if(card)pane.scrollTop=card.getBoundingClientRect().top-pane.getBoundingClientRect().top
+      if(card)pane.scrollTop=Math.max(0,pane.scrollTop+card.getBoundingClientRect().top-pane.getBoundingClientRect().top-16)
       procedureTarget.current=''
     }
   },[tab,bookingPage])

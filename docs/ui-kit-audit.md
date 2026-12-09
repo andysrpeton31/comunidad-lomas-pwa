@@ -104,3 +104,6 @@ Se sustituye Google Person por Iconly/Regular/Light/Profile, componente Figma CO
 
 ## Header de navegación uniforme (2026-12-09)
 La fila del header mantiene 52 px tanto con logo como con flecha y título (84 px con padding vertical de 16 px por lado, más safe-area superior). Se elimina la variante de 48 px. Títulos internos a 18/24 px, bold 700, centrados en el espacio entre iconos, una sola línea, truncado por ellipsis cuando no entra. Texto completo accesible y title nativo; no se altera la navegación ni el logo. Las pruebas de viewport validan altura y truncado CSS en todas las vistas con header compartido.
+
+## Acceso a categorías desde Home (2026-12-09)
+El salto a la categoría seleccionada en Trámites deja 16 px de separación vertical entre el inicio del área de contenido (debajo del header) y el borde superior de la caja. Se mantiene el desplazamiento directo, los acordeones abiertos y el padding interno. Se valida en viewport el acceso a Documentación desde Home.
