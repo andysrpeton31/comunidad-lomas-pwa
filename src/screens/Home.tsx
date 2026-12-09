@@ -8,15 +8,15 @@ import { ExplorationIcon } from '../components/ExplorationIcon'
 
 const assets = import.meta.env.BASE_URL + 'home/'
 const categories = [
-  ['salud','Salud'],['deportes','Deportes'],['cultura','Cultura'],['educacion','Educación'],['ambiente','Ambiente'],['comunidad','Comunidad'],
+ ['doc','Documentación'],['health','Salud'],['payments','Pagos'],['sports','Actividades deportivas y recreativas'],['education','Educación y empleo'],['community','Participación de la Comunidad'],['commerce','Comercios'],['consumer','Defensa al consumidor'],
 ] as const
 const services = [
-  {icon:'agenda',bold:'Agenda',light:'de la Comunidad',title:'Agenda de la Comunidad'},
-  {icon:'turnos',bold:'Turnos',light:'y reservas',title:'Turnos y reservas'},
-  {icon:'cursos',bold:'Cursos',light:'e inscripciones',title:'Cursos e inscripciones'},
-  {icon:'consultas',bold:'Consultas',light:'y propuestas',title:'Consultas y propuestas'},
+ {icon:'quick-health',title:'Turnos de salud',category:'health'},
+ {icon:'quick-license',title:'Licencia de conducir',category:'doc'},
+ {icon:'quick-payments',title:'Tasas',category:'payments'},
+ {icon:'quick-vet',title:'Hospital de animales',category:'health'},
 ] as const
-const nav = [['inicio','Inicio'],['gestiones','Gestiones'],['perfil','Perfil'],['asistencia','Asistencia']] as const
+const nav = [['inicio','Inicio'],['gestiones','Gestiones'],['tramites','Trámites'],['asistencia','Asistencia']] as const
 const banners = [
   {file:'banner-1',title:'Lomas corre en comunidad'},
   {file:'banner-2',title:'Espectáculos gratuitos'},
@@ -37,8 +37,8 @@ function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
-  const {tab,side,profilePage,bookingPage,motion,revision,pending}=navigation
-  const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'?null:side
+  const {tab,side,profileOpen,profilePage,bookingPage,motion,revision,pending}=navigation
+  const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'||pending?.kind==='profile'?null:side
   function requestNavigation(intent:NavIntent){dispatchNavigation({type:'request',intent})}
   function viewProps(view:View){
     const role=viewRole(navigation,view)
@@ -97,7 +97,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     setRead(prev=>prev.includes(id)?prev:[...prev,id])
     setExpandedNotification(prev=>prev===id?null:id)
   }
-  const [selected,setSelected]=useState<string|null>(null)
+  const [expandedCategories,setExpandedCategories]=useState<string[]>([])
+  const [categoryFilter,setCategoryFilter]=useState('')
+  const [procedureQuery,setProcedureQuery]=useState('')
   const sheetRef=useRef<HTMLElement>(null)
   const triggerRef=useRef<HTMLElement|null>(null)
   const keyboardRef=useRef(false)
@@ -135,25 +137,29 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     setSheet(null)
     requestNavigation({kind:'tab',tab:index,...route})
   }
-  function showProfile(page:ProfilePage='main'){selectTab(2,{profilePage:page})}
+  function showProfile(page:ProfilePage='main'){setSheet(null);requestNavigation({kind:'profile',page})}
   function showHome(){selectTab(0)}
+  function showProcedures(category=''){setCategoryFilter('');setProcedureQuery('');setExpandedCategories(category?[category]:[]);selectTab(2)}
+  function showCategory(category:string){showProcedures(category)}
   function showBooking(page:BookingPage='categories'){selectTab(1,{bookingPage:page})}
   function showAssistance(){selectTab(3)}
   useLayoutEffect(()=>{
     stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')?.scrollTo({top:0,left:0,behavior:'instant'})
-  },[tab,profilePage,bookingPage])
-  const rootProfile=profilePage==='main'||profilePage==='logout'
-  const internalTitle=tab===2?'Cuenta':tab===1&&bookingPage!=='gestiones'?(['detail','cancel'].includes(bookingPage)?'Mis gestiones':'Turnos y reservas'):''
-  const navNeutral=tab===1&&!['gestiones','detail'].includes(bookingPage)
+      if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})
+  },[tab,profileOpen,profilePage,bookingPage])
+  const internalTitle=profileOpen?'Perfil':tab===2?'Trámites':tab===1&&bookingPage!=='gestiones'?(['detail','cancel'].includes(bookingPage)?'Mis gestiones':'Turnos y reservas'):''
+  const navNeutral=profileOpen||(tab===1&&!['gestiones','detail'].includes(bookingPage))
   function goBack(){
     if(desiredSide){closeSide();return}
-    if(tab===2){const previous:Partial<Record<ProfilePage,ProfilePage>>={verify:'email','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main'};if(profilePage==='main')showHome();else showProfile(previous[profilePage]??'main');return}
+    if(profileOpen){const previous:Partial<Record<ProfilePage,ProfilePage>>={edit:'account',password:'account',email:'account',verify:'email',delete:'account','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main',cgm:'main'};if(profilePage==='main')selectTab(tab);else showProfile(previous[profilePage]??'main');return}
     if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'sports',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',cancel:'detail'};if(bookingPage==='categories')showHome();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
-  function search(e:FormEvent){e.preventDefault();if(query.trim())open('Buscar: '+query.trim())}
-  const visibleServices=services.filter(s=>!query.trim()||norm(s.title).includes(norm(query.trim())))
-  return <section className="home-screen home-tab-shell" data-node-id={tab===0?"1694:30381":undefined}>
+  function search(e:FormEvent){e.preventDefault();showProcedures();setProcedureQuery(query.trim())}
+  const procedureItems:Record<string,string[]>={doc:['Licencia de conducir'],health:['Turnos de salud','Hospital de animales'],payments:['Tasas'],sports:['Reservas deportivas','Cancha de pádel'],education:['Cursos e inscripciones'],community:['Agenda de la Comunidad','Consultas y propuestas'],commerce:['Habilitaciones comerciales'],consumer:['Defensa al consumidor']}
+  const shownCategories=categories.filter(([key,label])=>(!categoryFilter||categoryFilter===key)&&(!procedureQuery.trim()||norm(label+' '+procedureItems[key].join(' ')).includes(norm(procedureQuery.trim()))));
+  function activateProcedure(title:string){if(title==='Reservas deportivas'||title==='Cancha de pádel')showBooking('sports');else if(title==='Turnos de salud')showBooking('health');else open(title)}
+  return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label={desiredSide||internalTitle?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide||internalTitle?goBack():openSide('menu',e.currentTarget)}>{side||internalTitle?<ExplorationIcon name="back"/>:<ExplorationIcon name="menu"/>}</button>
@@ -198,16 +204,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
-      <div className="home-categories home-scroll" aria-label="Categorías">
-        {categories.map(([icon,label])=><button type="button" key={icon} className={'home-category'+(selected===label?' selected':'')} onClick={()=>{setSelected(label);if(label==='Deportes')showBooking('sports');else if(label==='Salud')showBooking('health');else open(label)}}><ExplorationIcon name={"home-"+icon}/>{label}</button>)}
-      </div>
-      <div className="home-services" aria-label="Servicios principales">
-        {visibleServices.map(item=><button key={item.icon} className={'home-service home-service-'+item.icon} type="button" onClick={()=>item.icon==='turnos'?showBooking('categories'):open(item.title)}>
-          <ExplorationIcon name={"home-"+item.icon}/>
-          <span><strong>{item.bold}</strong>{item.icon==='turnos'||item.icon==='consultas'?<br/>:' '}{item.icon==='agenda'?<>de<br/>la Comunidad</>:item.light}</span>
-        </button>)}
-        {!visibleServices.length&&<p className="home-empty">No se encontraron accesos para esta búsqueda.</p>}
-      </div>
+      <section className="home-quick-section"><h2>Accesos rápidos</h2><div className="home-quick-grid">{services.map(item=><button key={item.icon} type="button" className="home-quick-card" onClick={()=>activateProcedure(item.title)}><ExplorationIcon name={item.icon}/><span>{item.title}</span></button>)}</div></section>
+      <section className="home-category-section"><h2>Categorías</h2><div className="home-category-grid">{categories.map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><span className="home-category-square"><ExplorationIcon name={icon}/></span><span>{label}</span></button>)}</div></section>
+      <h2 className="home-news-title">Destacados</h2>
       <div className="home-banners home-scroll" aria-label="Destacados">
         {banners.map(item=><button key={item.file} type="button" className="home-banner" onClick={()=>open(item.title)}><img src={assets+item.file+'.png'} alt={item.title}/></button>)}
       </div>
@@ -228,7 +227,15 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           <section className="home-tab-pane" data-tab-index="1" aria-label="Gestiones" {...viewProps(1)}>
             <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome}/>
           </section>
-          <section className={'home-tab-pane'+(rootProfile?' home-tab-profile':'')} data-tab-index="2" aria-label="Perfil" {...viewProps(2)}>
+          <section className="home-tab-pane" data-tab-index="2" aria-label="Trámites" {...viewProps(2)}>
+            <main className="home-procedures" data-node-id="1889:33764">
+              <h1>¿Qué necesitás?</h1>
+              <form className="home-search" onSubmit={e=>e.preventDefault()}><input type="search" value={procedureQuery} onChange={e=>setProcedureQuery(e.target.value)} placeholder="¿Qué estás buscando?" aria-label="Buscar trámites"/><button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt=""/></button></form>
+              <div className="procedure-filters"><label><span className="sr-only">Categorías</span><select value={categoryFilter} onChange={e=>{setCategoryFilter(e.target.value);setExpandedCategories(e.target.value?[e.target.value]:[])}}><option value="">Categorías</option>{categories.map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></label><button type="button" onClick={()=>open('Más filtros')}>Más filtros <span aria-hidden="true">☷</span></button></div>
+              <div className="procedure-categories">{shownCategories.map(([key,label])=>{const expanded=expandedCategories.includes(key)||!!procedureQuery.trim();return <section key={key}><button type="button" className="procedure-category" aria-expanded={expanded} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key}/><strong>{label}</strong><ExplorationIcon name="chevron" className={expanded?'expanded':''}/></button>{expanded&&<div className="procedure-items">{procedureItems[key].map(title=><button type="button" key={title} onClick={()=>activateProcedure(title)}>{title}<ExplorationIcon name="chevron"/></button>)}</div>}</section>})}{!shownCategories.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
+            </main>
+          </section>
+          <section className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
             <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
           </section>
           <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
@@ -241,7 +248,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     </div>
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(10px + (100% - 20px) * '+((tab+.5)/4)+')'}}/>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProfile();else showAssistance()}}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/><span>{label}</span></button>)}
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<svg className="home-icon" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#358dc2"/><path d="m26 26 6 6" stroke="#b8d4e4" strokeWidth="3" strokeLinecap="round"/></svg>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>}<span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>

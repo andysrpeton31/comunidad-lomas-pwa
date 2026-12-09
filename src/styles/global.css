@@ -2,7 +2,7 @@
 :root{--font-family:'Montserrat Variable',Montserrat,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:24px}
 /* Suppress the browser's native rectangular touch flash; keep keyboard focus indicators. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-width:280px}
+html,body,#root{margin:0;width:100%;max-width:100%;min-width:0;overflow-x:clip;overscroll-behavior-x:none}
 button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid #8cc8ee;outline-offset:3px}
@@ -164,3 +164,17 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 @media(max-height:700px){.new-onboarding{gap:12px}.onboard-visual{height:clamp(170px,38dvh,300px)}.onboard-title h1{font-size:22px}.onboard-description p{font-size:14px}}
 
 .auth-snackbar{position:fixed;z-index:65;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 48px),432px);background:#454545;color:#fff;border-radius:16px;padding:16px;font-size:14px;line-height:1.35;box-shadow:0 3px 4px #0002}
+
+/* Global mobile width contract. Deliberate horizontal carousels retain their own scrolling. */
+.app-shell{width:100%;max-width:480px;min-width:0;overflow-x:clip}
+.app-screen-content,.auth-frame,.auth-body,.auth-form,.onboarding,.onboard-body,.home-screen,.home-tab-shell,.home-push-stage,.home-tab-pane,.home-content,.profile-content,.booking-content,.profile-form,.profile-fields,.profile-group,.booking-stack,.booking-date-section,.booking-guest,.kit-dropdown,.field,.password-wrap,.profile-cuil,.kit-otp,.account-cards,.account-card,.account-shortcuts{min-width:0;max-width:100%}
+.auth-frame,.home-tab-shell{width:100%}
+.auth-form,.profile-form,.booking-content,.profile-content{overflow-wrap:anywhere}
+.auth-form>*,.profile-form>*,.booking-content>*,.home-content>*,.account-card>*{min-width:0}
+img{max-width:100%}
+.profile-legal-text,.message>div,.profile-copy,.booking-copy,.kit-sheet-options button>span{min-width:0;overflow-wrap:anywhere}
+.kit-sheet,.dev-sheet,.home-sheet{max-width:min(100%,480px);overflow-x:hidden}
+.booking-legend{flex-wrap:wrap}
+.profile-cuil input{min-width:0}
+@media(max-width:320px){.auth-frame,.profile-content,.booking-content,.home-content,.home-procedures{padding-inline:16px}.home-scroll{margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}.booking-hour-grid button{font-size:11px}.profile-cuil .kit-select{padding-inline:4px}.profile-cuil input{padding-inline:4px}.account-link{gap:6px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

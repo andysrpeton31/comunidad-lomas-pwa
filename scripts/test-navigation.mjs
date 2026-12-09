@@ -7,7 +7,7 @@ const request=(s,intent)=>r(s,{type:'request',intent})
 const finish=s=>r(s,{type:'finish',revision:s.revision})
 const tab=(s,n,route={})=>request(s,{kind:'tab',tab:n,...route})
 const side=(s,name)=>request(s,{kind:'side',side:name})
-const views=[0,1,2,3,'menu','notifications']
+const views=[0,1,2,3,'menu','notifications','profile']
 let count=0
 for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(const panel of [null,'menu','notifications']){
   let s=finish(tab(initialNavigation,a))
@@ -41,3 +41,6 @@ s=tab(s,1,{bookingPage:'rules'});s=finish(s);assert.equal(s.bookingPage,'rules')
 s=tab(s,1,{bookingPage:'schedule'});assert.equal(s.motion,null);assert.equal(s.bookingPage,'schedule')
 const stale=r(s,{type:'finish',revision:s.revision-1});assert.equal(stale,s)
 console.log('Navigation: '+count+' direct motion combinations plus rapid-input scenarios passed.')
+
+for(let i=0;i<4;i++){let p=finish(tab(initialNavigation,i));p=finish(side(p,'menu'));p=request(p,{kind:'profile',page:'main'});assert.equal(p.tab,i);assert.equal(visibleView(p),'profile');p=finish(p);p=request(p,{kind:'profile',page:'account'});assert.equal(p.motion,null);assert.equal(p.profilePage,'account');p=finish(side(p,'notifications'));p=finish(side(p,null));assert.equal(visibleView(p),'profile');p=finish(tab(p,i));assert.equal(visibleView(p),i);assert.equal(p.profileOpen,false)}
+console.log('Profile overlay and tab return tests passed.')
