@@ -192,6 +192,7 @@ try{
     assert.equal(await row.getAttribute('data-swipe'),distance>0?'right':'left','Gesture should move '+await locator.getAttribute('aria-label'))
     assert.ok(await row.evaluate(el=>el.classList.contains('is-armed')),'Gesture should reach threshold')
     assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Star preview must change before release')
+    await page.waitForFunction(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.abs(m.a-1.2)<.025},await row.locator('.procedure-swipe-reveal svg').elementHandle(),{timeout:1500})
    }
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    if(verifyStar){
@@ -200,7 +201,10 @@ try{
     assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Confirmation keeps final star')
     assert.equal(await row.locator('.procedure-swipe-reveal').evaluate(el=>el.classList.contains('is-filled')),distance>0)
     assert.equal(await locator.evaluate(el=>getComputedStyle(el).transitionDuration),'0.42s')
+    await page.waitForFunction(el=>el.classList.contains('is-returning'),await row.elementHandle(),{timeout:2000})
+    assert.equal(await row.locator('.procedure-swipe-reveal svg').evaluate(el=>getComputedStyle(el).transitionDuration),'0.42s')
     await page.waitForFunction(el=>!el.classList.contains('is-confirming'),await row.elementHandle(),{timeout:2000})
+    assert.ok(await row.locator('.procedure-swipe-reveal svg').evaluate(el=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).a-1)<.025),'Star settles to 100%')
     assert.equal(await locator.locator('..').getAttribute('data-swipe'),'none')
    }else await page.waitForTimeout(450)
   }

@@ -244,8 +244,8 @@
 .procedure-swipe-reveal{position:absolute;inset:0;background:var(--primary-100);border:1px solid #d4e7f5;border-radius:16px;color:var(--primary);display:flex;align-items:center;pointer-events:none}
 .procedure-swipe-star{width:88px;display:grid;place-items:center;flex:none}
 .procedure-swipe-star.at-right{margin-left:auto}
-.procedure-swipe-star .favorite-icon{width:32px;height:32px;transition:transform 120ms ease}
-.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon{transform:scale(1.12)}
+.procedure-swipe-star .favorite-icon{width:32px;height:32px;transform:scale(1);transform-origin:center;transition:transform 140ms cubic-bezier(.2,.75,.25,1)}
+.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon{transform:scale(1.2)}
 .home-procedures .procedure-category-card .procedure-swipe-button{position:relative;z-index:1;transition:transform 420ms cubic-bezier(.2,.75,.25,1);touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none}
 .home-procedures .procedure-swipe.is-dragging .procedure-swipe-button{transition:none}
 .procedure-favorite-mark{align-self:flex-start;align-items:center;height:24px}
@@ -272,3 +272,7 @@
 .home-content .favorite-card-marker{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:14px;height:14px;color:var(--primary);pointer-events:none}
 .home-content .favorite-card-marker .favorite-icon{width:14px;height:14px}
 @media(prefers-reduced-motion:reduce){.procedure-swipe-reveal,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}
+
+/* Star pulses at the confirmation threshold, then settles with the card. */
+.procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:scale(1);transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
+@media(prefers-reduced-motion:reduce){.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon,.procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:none;transition:none}}
