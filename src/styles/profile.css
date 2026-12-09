@@ -102,7 +102,7 @@
 .profile-form .newsletter-topics{gap:12px}
 
 /* 2026-12-08: Exploraciones UI Andy — exact account slots, white background. */
-.profile-main{background:#fff}
+.profile-content:not(.profile-main){background:#fff}
 .account-card{border-color:#dceafa;box-shadow:none}
 .account-identity{min-height:90px;align-items:flex-start}
 .account-identity>div{gap:8px;justify-content:center;min-height:56px}
