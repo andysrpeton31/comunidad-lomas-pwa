@@ -1,5 +1,5 @@
 /* Home: Figma DESARROLLO / Etapa 1 / 1305:33275. Native status bar is supplied by Android. */
-.app-shell-home{--home-footer:100px;overflow-x:clip}
+.app-shell-home{--home-footer:64px;overflow-x:clip}
 .home-screen{background:#fff;min-height:100dvh;color:var(--primary);padding-bottom:calc(var(--home-footer) + env(safe-area-inset-bottom) + 20px)}
 .home-screen button{font-family:var(--font-family)}
 .home-icon{display:block;flex:none;object-fit:contain}
@@ -148,7 +148,7 @@
 .procedure-category .expanded{transform:rotate(90deg)}
 .procedure-items{padding:0 0 8px 28px;min-width:0}
 .procedure-items button{font-size:14px;justify-content:space-between;gap:8px}
-.home-footer .exploration-icon{width:36px;height:36px}
+.home-footer .exploration-icon{width:28px;height:28px}
 
 @media(max-width:350px){.home-quick-card{padding:12px;font-size:14px}.home-category-grid{gap:8px}.home-category-grid button{font-size:11px}.home-category-square{width:46px;height:46px}}
 

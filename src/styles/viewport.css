@@ -51,7 +51,7 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .dev-actions button{width:100%;min-width:0}
 .home-screen .home-footer{position:relative;inset:auto;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;justify-content:stretch;gap:0;flex:0 0 auto;width:100%;height:auto;min-height:calc(92px + env(safe-area-inset-bottom));max-height:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible}
 .home-screen .home-footer>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:auto;min-height:64px;width:100%;min-width:0;padding:0;overflow:visible}
-.home-screen .home-footer>button>img{flex:none;width:36px;height:36px}
+.home-screen .home-footer>button>img{flex:0 0 28px;width:28px;height:28px;object-fit:contain}
 .home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:12px;line-height:16px;text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
 @media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:11px}}
 
@@ -70,8 +70,8 @@ html,body{height:100%;width:100%;overflow:clip;overscroll-behavior:none}
 .home-screen #home-push-menu .home-push-links{margin-inline:16px;width:auto;max-width:calc(100% - 32px);min-width:0;align-self:stretch}
 .home-screen #home-push-menu .home-push-links-main,.home-screen #home-push-menu .home-push-links button{width:100%;min-width:0}
 .home-screen #home-push-notifications .home-push-panel-inner{padding-inline:16px}
-.home-screen .home-footer{grid-row:3;position:relative;inset:auto;transform:none;min-height:0;height:auto;max-height:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));overflow:visible;align-content:start}
-.home-screen .home-footer>button{min-height:60px;gap:4px}
+.home-screen .home-footer{grid-row:3;position:relative;inset:auto;transform:none;min-height:0;height:auto;max-height:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px var(--app-gutter) calc(8px + env(safe-area-inset-bottom,0px));overflow:visible;align-content:start}
+.home-screen .home-footer>button{height:48px;min-height:48px;gap:4px}
 .home-screen .home-footer>button>.home-nav-label{line-height:16px;min-height:16px;flex:0 0 16px}
 .app-shell .dev-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .app-shell .dev-overlay>.dev-sheet{width:100%;max-width:480px;max-height:90%;padding-inline:16px;overflow-x:hidden}

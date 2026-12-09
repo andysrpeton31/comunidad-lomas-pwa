@@ -58,7 +58,7 @@
 .home-footer{border-top:0;gap:0;padding:14px 10px calc(25px + env(safe-area-inset-bottom));height:calc(100px + env(safe-area-inset-bottom))}
 .home-footer button{height:61px;min-height:61px;gap:0;font-size:12px;font-weight:500;justify-content:flex-start;color:#888}
 .home-footer button>span{height:25px;display:grid;place-items:center;line-height:1.15}
-.home-footer .home-icon{width:36px;height:36px;filter:none}
+.home-footer .home-icon{width:28px;height:28px;filter:none}
 .home-nav-indicator{position:absolute;top:0;width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--primary);transform:translateX(-50%);transition:left 280ms cubic-bezier(.22,.72,.2,1);pointer-events:none}
 .home-service{box-shadow:none}
 .booking-categories button{font-weight:500}
