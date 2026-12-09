@@ -1,36 +1,44 @@
-import {useEffect,useLayoutEffect,useRef,type ButtonHTMLAttributes,type PointerEvent as ReactPointerEvent} from 'react'
-import {createPortal} from 'react-dom'
-
-export function FavoriteIcon({kind='star',filled=false}:{kind?:'star'|'clip';filled?:boolean}){
- return <svg className="favorite-icon" width="24" height="24" viewBox="0 0 24 24" fill={filled?'currentColor':'none'} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind==='clip'?<path d="m21 11-9.3 9.3a5 5 0 0 1-7.1-7.1L14.8 3a3.5 3.5 0 0 1 5 5l-10 10a2 2 0 0 1-2.8-2.8l9-9"/>:<path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.3-5.7-3-5.7 3 1.1-6.3L3 9.6l6.2-.9L12 3z"/>}</svg>
+import {useRef,useState,type ButtonHTMLAttributes,type PointerEvent as ReactPointerEvent} from 'react'
+export function FavoriteIcon({filled=false}:{filled?:boolean}){
+ return <svg className="favorite-icon" width="24" height="24" viewBox="0 0 24 24" fill={filled?'currentColor':'none'} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.3-5.7-3-5.7 3 1.1-6.3L3 9.6l6.2-.9L12 3z"/></svg>
 }
-type HoldProps=Omit<ButtonHTMLAttributes<HTMLButtonElement>,'onClick'|'onContextMenu'|'onPointerDown'|'onPointerMove'|'onPointerUp'|'onPointerCancel'|'onPointerLeave'|'onKeyDown'>&{onActivate:()=>void;onHold:()=>void}
-export function FavoriteHoldButton({onActivate,onHold,disabled,children,...props}:HoldProps){
- const timer=useRef<number|null>(null)
- const gesture=useRef<{id:number;x:number;y:number}|null>(null)
- const suppressed=useRef(false)
- const opened=useRef(false)
- const clear=()=>{if(timer.current!==null){window.clearTimeout(timer.current);timer.current=null}}
- useEffect(()=>()=>{if(timer.current!==null)window.clearTimeout(timer.current)},[])
- const show=()=>{clear();if(disabled||opened.current)return;opened.current=true;suppressed.current=true;onHold()}
+type SwipeProps=Omit<ButtonHTMLAttributes<HTMLButtonElement>,'onClick'|'onContextMenu'|'onPointerDown'|'onPointerMove'|'onPointerUp'|'onPointerCancel'|'onKeyDown'>&{saved:boolean;onActivate:()=>void;onFavorite:(saved:boolean)=>void}
+const THRESHOLD=64
+const MAX_OFFSET=104
+export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,children,...props}:SwipeProps){
+ const [offset,setOffset]=useState(0)
+ const [dragging,setDragging]=useState(false)
+ const gesture=useRef<{id:number;x:number;y:number;axis:'none'|'x'|'y';offset:number}|null>(null)
+ const suppressClick=useRef(false)
  function down(e:ReactPointerEvent<HTMLButtonElement>){
   if(disabled||!e.isPrimary||e.button!==0)return
-  clear();suppressed.current=false;opened.current=false
-  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY}
-  timer.current=window.setTimeout(show,500)
+  suppressClick.current=false
+  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,axis:'none',offset:0}
  }
- function move(e:ReactPointerEvent<HTMLButtonElement>){const p=gesture.current;if(p&&p.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>10){clear();suppressed.current=true}}
- function finish(){clear();gesture.current=null}
- return <button {...props} type="button" disabled={disabled} aria-keyshortcuts={disabled?undefined:'Shift+F10'} onPointerDown={down} onPointerMove={move} onPointerUp={finish} onPointerCancel={()=>{suppressed.current=true;finish()}} onPointerLeave={finish} onContextMenu={e=>{e.preventDefault();if(!disabled&&!opened.current&&!suppressed.current){show()}}} onKeyDown={e=>{if(!disabled&&(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))){e.preventDefault();opened.current=false;suppressed.current=false;show()}}} onClick={e=>{if(disabled)return;if(suppressed.current&&e.detail!==0){e.preventDefault();e.stopPropagation();return}onActivate()}}>{children}</button>
-}
-export function FavoriteDialog({title,saved,onClose,onConfirm}:{title:string;saved:boolean;onClose:()=>void;onConfirm:()=>void}){
- const ref=useRef<HTMLDialogElement>(null)
- const closeRef=useRef<HTMLButtonElement>(null)
- useLayoutEffect(()=>{const el=ref.current;if(!el)return;const previous=document.activeElement as HTMLElement|null;el.showModal();closeRef.current?.focus({preventScroll:true});return()=>{if(el.open)el.close();if(previous?.isConnected)previous.focus({preventScroll:true})}},[])
- return createPortal(<dialog ref={ref} className="favorite-dialog" aria-labelledby="favorite-dialog-title" aria-describedby="favorite-dialog-copy" onCancel={e=>{e.preventDefault();onClose()}} onPointerDown={e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)onClose()}}>
- <div className="favorite-dialog-symbol"><FavoriteIcon kind="clip"/></div>
- <h2 id="favorite-dialog-title">{saved?'Quitar de favoritos':'Incluir en favoritos'}</h2>
- <p id="favorite-dialog-copy">{saved?'Dejá de mostrar «'+title+'» en tus favoritos de Inicio.':'Agregá «'+title+'» a tus favoritos para acceder desde Inicio.'}</p>
- <div className="favorite-dialog-actions"><button className="primary" type="button" onClick={onConfirm}><FavoriteIcon filled={!saved}/>{saved?'Quitar de favoritos':'Agregar a favoritos'}</button><button ref={closeRef} className="secondary" type="button" onClick={onClose}>Cancelar</button></div>
- </dialog>,document.body)
+ function move(e:ReactPointerEvent<HTMLButtonElement>){
+  const p=gesture.current;if(!p||p.id!==e.pointerId)return
+  const dx=e.clientX-p.x,dy=e.clientY-p.y
+  if(p.axis==='none'){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<9)return
+   p.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'
+   suppressClick.current=true
+   if(p.axis==='x'){e.currentTarget.setPointerCapture(e.pointerId);setDragging(true)}
+  }
+  if(p.axis!=='x')return
+  p.offset=Math.max(-MAX_OFFSET,Math.min(MAX_OFFSET,saved?Math.min(0,dx):Math.max(0,dx)))
+  setOffset(p.offset)
+ }
+ function finish(e:ReactPointerEvent<HTMLButtonElement>,commit:boolean){
+  const p=gesture.current;if(!p||p.id!==e.pointerId)return
+  gesture.current=null
+  if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
+  if(commit&&p.axis==='x'&&Math.abs(p.offset)>=THRESHOLD)onFavorite(p.offset>0)
+  if(p.axis!=='none'||!commit)suppressClick.current=true
+  setDragging(false);setOffset(0)
+ }
+ const filled=offset>0?offset>=THRESHOLD:offset<0?Math.abs(offset)<THRESHOLD:saved
+ return <div className={'procedure-swipe'+(dragging?' is-dragging':'')+(offset>=THRESHOLD||offset<=-THRESHOLD?' is-armed':'')} data-saved={saved} data-swipe={offset>0?'right':offset<0?'left':'none'}>
+ {!disabled&&<div className="procedure-swipe-reveal" aria-hidden="true"><div className={'procedure-swipe-star'+(offset<0?' at-right':'')}><FavoriteIcon filled={filled}/></div></div>}
+ <button {...props} type="button" className="procedure-swipe-button" disabled={disabled} aria-keyshortcuts={disabled?undefined:'Shift+ArrowRight Shift+ArrowLeft'} style={{transform:'translateX('+offset+'px)'}} onPointerDown={down} onPointerMove={move} onPointerUp={e=>finish(e,true)} onPointerCancel={e=>finish(e,false)} onLostPointerCapture={e=>{if(gesture.current?.id===e.pointerId)finish(e,false)}} onPointerLeave={e=>{if(e.pointerType==='mouse'&&gesture.current?.axis!=='x')finish(e,false)}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(!disabled&&e.shiftKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();onFavorite(e.key==='ArrowRight')}}} onClick={e=>{if(disabled)return;if(suppressClick.current&&e.detail!==0){e.preventDefault();e.stopPropagation();return}onActivate()}}>{children}</button>
+ </div>
 }

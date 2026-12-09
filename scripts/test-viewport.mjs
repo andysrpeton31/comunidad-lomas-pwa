@@ -5,7 +5,7 @@ import { resolve, extname } from 'node:path'
 import { chromium } from 'playwright'
 const base='/comunidad-lomas-pwa/'
 const root=resolve('dist')
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
 const server=createServer(async(req,res)=>{
  try{
   const path=new URL(req.url,'http://localhost').pathname
@@ -170,37 +170,46 @@ try{
   const procedures=page.locator('.home-procedures:visible')
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
   assert.equal(await procedures.locator('.procedure-item-description').count(),27)
-  async function hold(locator){
+  async function swipe(locator,distance){
    await locator.scrollIntoViewIfNeeded()
    const b=await locator.boundingBox()
    const x=b.x+b.width/2,y=b.y+b.height/2
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
-   await page.waitForTimeout(620)
+   for(let step=1;step<=8;step++){
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+distance*step/8,y}]})
+    await page.waitForTimeout(16)
+   }
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+   await page.waitForTimeout(200)
   }
   const favoriteNames=['Hospital de animales','Reserva de cancha de pádel','Cursos de oficios','Agenda de la Comunidad']
+  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),28)
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),[])
   for(const name of favoriteNames){
-   await hold(procedures.getByRole('button',{name,exact:true}))
-   const dialog=page.getByRole('dialog',{name:'Incluir en favoritos'})
-   await dialog.waitFor()
-   await dialog.getByRole('button',{name:'Agregar a favoritos',exact:true}).click()
-   await dialog.waitFor({state:'detached'})
+   await swipe(procedures.getByRole('button',{name,exact:true}),90)
+   await page.locator('.favorite-toast').getByText('Agregado a favoritos',{exact:true}).waitFor()
+   assert.equal(await procedures.getByRole('button',{name,exact:true}).locator('.procedure-favorite-mark').count(),1)
   }
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames)
   await page.locator('.home-footer').getByRole('button',{name:'Inicio',exact:true}).click()
   await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
-  const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width}))
-  assert.ok(quick.scroll>quick.client&&quick.card<quick.client/3)
+  const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width,icon:el.querySelector('.exploration-icon').getBoundingClientRect().width}))
+  assert.ok(quick.scroll>quick.client&&quick.card<quick.client/3&&quick.icon===24)
   assert.equal(await page.locator('.favorite-card').count(),4)
-  await hold(page.locator('.favorite-card').filter({hasText:'Hospital de animales'}))
-  const remove=page.getByRole('dialog',{name:'Quitar de favoritos'})
-  await remove.waitFor()
-  await remove.getByRole('button',{name:'Quitar de favoritos',exact:true}).click()
-  await remove.waitFor({state:'detached'})
-  assert.equal(await page.locator('.favorite-card').count(),3)
-  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames.slice(1))
+  assert.equal(await page.locator('.favorite-card-marker').count(),0)
+  assert.deepEqual(await page.locator('.home-content h2').filter({hasText:/^(Favoritos|Categorías|Destacados|Noticias)$/}).evaluateAll(els=>els.map(el=>getComputedStyle(el).fontSize)),['24px','24px','24px','24px'])
+  const featured=page.locator('.home-banners button')
+  assert.deepEqual(await featured.evaluateAll(els=>els.slice(0,3).map(el=>el.querySelector('img').alt)),['Agenda de la Comunidad','Recorrido del Café','Cartelera Teatral'])
+  await featured.nth(2).locator('img').evaluate(el=>el.decode())
   await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click()
   await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
+  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-90)
+  await page.locator('.favorite-toast').getByText('Eliminado de favoritos',{exact:true}).waitFor()
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames.slice(1))
+  await page.locator('.favorite-toast').getByRole('button',{name:'Deshacer',exact:true}).click()
+  assert.ok((await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites')))).includes(favoriteNames[0]))
+  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-90)
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames.slice(1))
   await procedures.getByRole('button',{name:'Documentación',exact:true}).click()
   const metrics=await procedures.evaluate(el=>{
    const title=el.querySelector('h1'),search=el.querySelector('.home-search'),filter=el.querySelector('.procedure-filters'),card=el.querySelector('.procedure-category-card'),header=card.querySelector('.procedure-category'),icon=header.querySelector('.procedure-category-icon'),cs=getComputedStyle(card)
