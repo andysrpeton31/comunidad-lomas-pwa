@@ -37,8 +37,17 @@ try{
    assert.deepEqual(result.bad,[],label+': overflow '+JSON.stringify(result.bad))
    assert.equal(result.scroll,0,label+': page scroll')
    // Simulate a horizontal touch outside intentional carousels.
-   const box=await page.locator('.home-header:visible').boundingBox().catch(()=>null)
-   const y=box?box.y+box.height/2:Math.min(100,780/2)
+   const y=await page.evaluate(()=>{
+    const region=document.querySelector('dialog[open]')||document.querySelector('[data-motion-role="current"]')||document.querySelector('.app-screen-content')
+    const r=region.getBoundingClientRect()
+    // Choose a content row that is not in a carousel or the drawer drag handle.
+    const start=Math.max(0,r.top)+Math.min(104,r.height/3)
+    for(let y=start;y<Math.min(r.bottom-20,innerHeight-20);y+=20){
+     const el=document.elementFromPoint(innerWidth/2,y)
+     if(el&&!el.closest('.home-scroll,.kit-sheet-grabber'))return y
+    }
+    return Math.max(20,Math.min(innerHeight-20,start))
+   })
    const x=width-24
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
    for(let step=1;step<=5;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-(width-48)*step/5,y}]})
@@ -57,7 +66,9 @@ try{
   await check(width+' Inicio')
   // Only the two intentional rails may scroll horizontally.
   const rail=page.locator('.home-banners')
-  const railResult=await rail.evaluate(el=>{el.scrollLeft=100;return {scroll:el.scrollLeft,max:el.scrollWidth-el.clientWidth}})
+  await rail.evaluate(el=>{el.scrollLeft=el.scrollWidth})
+  await page.waitForTimeout(100)
+  const railResult=await rail.evaluate(el=>({scroll:el.scrollLeft,max:el.scrollWidth-el.clientWidth}))
   assert.ok(railResult.max>0&&railResult.scroll>0,'Carousel must still scroll')
   await check(width+' Inicio después de carrusel')
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click()
