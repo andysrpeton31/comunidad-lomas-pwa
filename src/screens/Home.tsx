@@ -4,6 +4,7 @@ import { Brand } from '../components/Brand'
 import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
 import '../styles/home.css'
+import { Dropdown } from '../components/UIControls'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 
 const assets = import.meta.env.BASE_URL + 'home/'
@@ -231,7 +232,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
             <main className="home-procedures" data-node-id="1889:33764">
               <h1>¿Qué necesitás?</h1>
               <form className="home-search" onSubmit={e=>e.preventDefault()}><input type="search" value={procedureQuery} onChange={e=>setProcedureQuery(e.target.value)} placeholder="¿Qué estás buscando?" aria-label="Buscar trámites"/><button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt=""/></button></form>
-              <div className="procedure-filters"><label><span className="sr-only">Categorías</span><select value={categoryFilter} onChange={e=>{setCategoryFilter(e.target.value);setExpandedCategories(e.target.value?[e.target.value]:[])}}><option value="">Categorías</option>{categories.map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></label><button type="button" onClick={()=>open('Más filtros')}>Más filtros <span aria-hidden="true">☷</span></button></div>
+              <div className="procedure-filters"><Dropdown compact label="Categorías" placeholder="Categorías" value={categoryFilter} options={[{value:'',label:'Todas las categorías'},...categories.map(([value,label])=>({value,label}))]} onChange={v=>{setCategoryFilter(v);setExpandedCategories(v?[v]:[])}}/><button type="button" onClick={()=>open('Más filtros')}>Más filtros <span aria-hidden="true">☷</span></button></div>
               <div className="procedure-categories">{shownCategories.map(([key,label])=>{const expanded=expandedCategories.includes(key)||!!procedureQuery.trim();return <section key={key}><button type="button" className="procedure-category" aria-expanded={expanded} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key}/><strong>{label}</strong><ExplorationIcon name="chevron" className={expanded?'expanded':''}/></button>{expanded&&<div className="procedure-items">{procedureItems[key].map(title=><button type="button" key={title} onClick={()=>activateProcedure(title)}>{title}<ExplorationIcon name="chevron"/></button>)}</div>}</section>})}{!shownCategories.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
             </main>
           </section>
@@ -248,7 +249,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     </div>
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(10px + (100% - 20px) * '+((tab+.5)/4)+')'}}/>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<svg className="home-icon" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#358dc2"/><path d="m26 26 6 6" stroke="#b8d4e4" strokeWidth="3" strokeLinecap="round"/></svg>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>}<span>{label}</span></button>)}
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={36} height={36} alt="" aria-hidden="true"/>}<span>{label}</span></button>)}
     </nav>
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
