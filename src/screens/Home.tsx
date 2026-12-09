@@ -33,6 +33,7 @@ function Pic({name,size=24,className=''}:{name:string;size?:number;className?:st
   return <img className={'home-icon '+className} src={assets+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
 }
 function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
+  if(name==='profile'||name==='logout')return <svg className="home-menu-entry-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8V4h15v16H5v-4M2 12h12m-4-4 4 4-4 4"/></svg>
   const mask='url("'+import.meta.env.BASE_URL+'menu/'+name+'.png")'
   return <span className="home-menu-icon" style={{maskImage:mask,WebkitMaskImage:mask}} aria-hidden="true"/>
 }
@@ -181,10 +182,10 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <div className="home-push-panel-inner">
           <nav className="home-push-links" aria-label="Accesos del menú">
             <div className="home-push-links-main">
-              <button type="button" onClick={()=>showProfile()}><MenuIcon name="profile"/><span className="home-menu-label">Mi perfil</span><MenuIcon name="chevron"/></button>
-              <button type="button" className="home-menu-dev" aria-haspopup="dialog" aria-expanded={devOpen} onClick={onOpenDev}><svg className="home-menu-dev-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span className="home-menu-label">Menú DEV</span><span className="home-menu-build">{devBuild}{devUpdateAvailable&&<i aria-label="Nueva versión disponible"/>}</span><MenuIcon name="chevron"/></button>
+              <button type="button" onClick={()=>showProfile()}><span className="home-menu-icon-tile"><MenuIcon name="profile"/></span><span className="home-menu-label">Perfil</span><MenuIcon name="chevron"/></button>
+              <button type="button" className="home-menu-dev" aria-haspopup="dialog" aria-expanded={devOpen} onClick={onOpenDev}><span className="home-menu-icon-tile"><svg className="home-menu-dev-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span><span className="home-menu-label">Menú DEV</span><span className="home-menu-build">{devBuild}{devUpdateAvailable&&<i aria-label="Nueva versión disponible"/>}</span></button>
             </div>
-            <button type="button" className="home-push-logout" onClick={()=>showProfile('logout')}><MenuIcon name="logout"/><span className="home-menu-label">Cerrar sesión</span><MenuIcon name="chevron"/></button>
+            <button type="button" className="home-push-logout" onClick={()=>showProfile('logout')}><span className="home-menu-icon-tile"><MenuIcon name="logout"/></span><span className="home-menu-label">Cerrar sesión</span><MenuIcon name="chevron"/></button>
           </nav>
         </div>
       </aside>

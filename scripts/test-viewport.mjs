@@ -45,12 +45,17 @@ try{
     const dev=document.querySelector('.dev-sheet')
     if(menu){const r=menu.getBoundingClientRect();edges.push({name:'menu row',left:r.left-shell.left,right:shell.right-r.right})}
     if(dev){const r=dev.querySelector('.dev-actions').getBoundingClientRect(),d=dev.getBoundingClientRect();edges.push({name:'DEV actions',left:r.left-d.left,right:d.right-r.right})}
-    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=(vv?.height??innerHeight)+1&&s.visibility==='visible'&&s.display!=='none'}}):[];return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,labels,edges,shellBottom:shell.bottom,visibleBottom:vv?.height??innerHeight}
+    const fieldSelector='.field input:not([type=checkbox]):not([type=radio]),.profile-field input:not([type=checkbox]):not([type=radio]),.kit-control,.booking-select,.home-search,.kit-otp>span'
+    const fields=Array.from(document.querySelectorAll(fieldSelector)).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className||el.getAttribute('placeholder')||el.tagName,height:el.getBoundingClientRect().height,font:parseFloat(getComputedStyle(el.matches('.home-search')?el.querySelector('input'):el).fontSize)}))
+    const fieldIcons=Array.from(document.querySelectorAll('.home-search button img,.kit-select .kit-icon,.password-wrap .visibility .kit-icon,.profile-validated>.profile-icon,.profile-validated>.auth-validated-mark')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))
+    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=(vv?.height??innerHeight)+1&&s.visibility==='visible'&&s.display!=='none'}}):[];return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,labels,edges,fields,fieldIcons,shellBottom:shell.bottom,visibleBottom:vv?.height??innerHeight}
    })
    assert.equal(result.viewport,width,label+': viewport')
    assert.equal(result.window,width,label+': window')
    assert.deepEqual(result.bad,[],label+': overflow '+JSON.stringify(result.bad))
    assert.equal(result.scroll,0,label+': page scroll')
+   assert.deepEqual(result.fields.filter(f=>Math.abs(f.height-56)>1||f.font!==16),[],label+': field size '+JSON.stringify(result.fields))
+   assert.deepEqual(result.fieldIcons.filter(f=>Math.abs(f.width-24)>1||Math.abs(f.height-24)>1),[],label+': field icon size '+JSON.stringify(result.fieldIcons))
    assert.ok(result.shellBottom<=result.visibleBottom+1,label+': shell fits visible viewport')
    assert.deepEqual(result.edges.filter(e=>Math.abs(e.left-16)>1||Math.abs(e.right-16)>1),[],label+': measured edge distances '+JSON.stringify(result.edges))
    if(result.labels.length){assert.equal(result.labels.length,4,label+': all navbar labels');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
@@ -93,6 +98,11 @@ try{
   await page.getByRole('button',{name:'Abrir menú',exact:true}).click()
   await page.locator('#home-push-menu[data-motion-role="current"]').waitFor()
   await check(width+' Menú')
+  const menuCards=page.locator('#home-push-menu .home-push-links button')
+  assert.equal(await menuCards.count(),3)
+  const menuStyle=await menuCards.evaluateAll(els=>els.map(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.borderBottomWidth,s.borderRadius,s.paddingLeft,s.paddingRight]}))
+  assert.ok(menuStyle.every(s=>JSON.stringify(s)===JSON.stringify(['rgb(255, 255, 255)','1px','1px','16px','16px','16px'])),JSON.stringify(menuStyle))
+  assert.equal(await page.locator('#home-push-menu .home-menu-dev>.home-menu-icon').count(),0)
   await page.setViewportSize({width,height:height-70})
   await check(width+' Menú con viewport reducido')
   await page.setViewportSize({width,height})
@@ -100,7 +110,7 @@ try{
   await page.getByRole('dialog',{name:'Herramientas DEV'}).waitFor()
   await check(width+' DEV')
   await page.getByRole('dialog',{name:'Herramientas DEV'}).getByRole('button',{name:'Cerrar',exact:true}).click()
-  await page.getByRole('button',{name:'Mi perfil',exact:true}).click()
+  await page.getByRole('button',{name:'Perfil',exact:true}).click()
   await page.locator('[data-profile-view][data-motion-role="current"]').waitFor()
   await check(width+' Perfil')
   await page.getByRole('button',{name:/Gestioná tu cuenta/}).click()

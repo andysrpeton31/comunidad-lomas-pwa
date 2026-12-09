@@ -77,3 +77,34 @@ html,body{height:100%;width:100%;overflow:clip;overscroll-behavior:none}
 .app-shell .dev-overlay>.dev-sheet{width:100%;max-width:480px;max-height:90%;padding-inline:16px;overflow-x:hidden}
 .dev-layout-report{white-space:pre-wrap;font:11px/1.4 monospace;overflow-wrap:anywhere;max-width:100%;margin:0;background:#edf1f5;color:#263648;border-radius:12px;padding:12px}
 button{touch-action:manipulation}
+
+/* Global form dimensions: 56px field box, 16px text, 24px field icon.
+   Search height is measured on its outer bordered wrapper, not its inner input.
+   Checkboxes/radios are separate controls, not rectangular text fields. */
+:root{--kit-field-height:56px;--kit-field-font:16px;--kit-field-icon:24px}
+.field input:not([type=checkbox]):not([type=radio]),.profile-field input:not([type=checkbox]):not([type=radio]),.profile-field select,.kit-control,.booking-select,.home-procedures .procedure-filters .kit-dropdown .kit-control{height:var(--kit-field-height);min-height:var(--kit-field-height);font-size:var(--kit-field-font);box-sizing:border-box}
+.home-search,.home-procedures .procedure-search-controls>.home-search{height:var(--kit-field-height);min-height:var(--kit-field-height);max-height:var(--kit-field-height);flex-shrink:0;box-sizing:border-box}
+.home-search input[type=search]{height:100%;min-height:0;font-size:var(--kit-field-font)}
+.home-search button,.home-search button img{width:var(--kit-field-icon);height:var(--kit-field-icon);flex:none}
+.kit-select .kit-icon,.kit-dropdown.compact .kit-select .kit-icon,.home-procedures .procedure-filters .kit-dropdown .kit-icon,.password-wrap .visibility .kit-icon,.profile-validated>.profile-icon,.profile-validated>.auth-validated-mark,.booking-select>img,.booking-select>svg{width:var(--kit-field-icon);height:var(--kit-field-icon);flex:0 0 var(--kit-field-icon);object-fit:contain}
+.field .profile-validated input:not([type=checkbox]):not([type=radio]){padding-right:56px}
+.profile-validated>.profile-icon,.profile-validated>.auth-validated-mark{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.kit-otp>span,.profile-otp>span,.kit-otp:has(>span:nth-child(7))>span{height:var(--kit-field-height);min-height:var(--kit-field-height);font-size:var(--kit-field-font)}
+.kit-otp input,.profile-otp input{font-size:var(--kit-field-font)}
+.kit-sheet-options button{min-height:var(--kit-field-height);font-size:var(--kit-field-font)}
+.profile-cuil .kit-dropdown.compact .kit-select{padding-inline:4px;gap:2px}
+.profile-cuil .kit-dropdown.compact .kit-select>span{overflow:visible}
+.profile-cuil input:not([type=checkbox]):not([type=radio]){padding-inline:4px}
+
+/* Menu cards based on supplied MENU HAMBURGUESA reference. */
+.home-screen #home-push-menu{background:#fff}
+.home-screen #home-push-menu .home-push-panel-inner{background:#fff;padding-block:32px;min-height:0}
+.home-screen #home-push-menu .home-push-links{flex:1 0 auto;gap:32px}
+.home-screen #home-push-menu .home-push-links-main{display:flex;flex-direction:column;gap:16px}
+.home-screen #home-push-menu .home-push-links button{display:flex;align-items:center;min-height:64px;height:auto;width:100%;padding:16px;gap:8px;border:1px solid #e0edf6;border-radius:16px;background:#fff;font-size:16px;font-weight:500;color:var(--primary);box-sizing:border-box;text-align:left}
+.home-screen #home-push-menu .home-push-links .home-push-logout{border:1px solid #e0edf6}
+.home-menu-icon-tile{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:8px;background:var(--primary-50)}
+.home-menu-icon-tile .home-menu-icon,.home-menu-icon-tile svg{width:24px;height:24px;display:block;flex:none}
+.home-menu-build{font-size:14px;font-weight:400;max-width:45%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.home-menu-label{font-size:16px;line-height:24px}
+.home-push-links button>.home-menu-icon{width:24px;height:24px;flex:0 0 24px}

@@ -21,7 +21,7 @@
 .profile-bottom-actions{display:flex;flex-direction:column;gap:24px;margin-top:auto}
 .profile-fields{display:flex;flex-direction:column;gap:12px}
 .profile-field{gap:5px}
-.profile-field input,.profile-field select{height:48px;border:1px solid var(--primary);border-radius:16px;padding:0 24px;width:100%;min-width:0;background:white;color:var(--primary);font:inherit;font-size:14px}
+.profile-field input,.profile-field select{height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;padding:0 24px;width:100%;min-width:0;background:white;color:var(--primary);font:inherit;font-size:var(--kit-field-font)}
 .profile-field input:read-only{background:#f3f7fc;color:var(--primary);font-weight:600}
 .profile-field input:not(:placeholder-shown),.profile-field select{background:#f3f7fc}
 .profile-field select{padding-right:12px}
@@ -43,7 +43,7 @@
 .profile-strength li{display:flex;gap:12px;color:#3d3d3d}
 .profile-strength li.valid{color:#219653}
 .profile-otp{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 8px 0}
-.profile-otp>span{border:3px solid #5ba8d5;border-radius:16px;min-height:76px;display:grid;place-items:center;font-size:32px;color:var(--primary)}
+.profile-otp>span{border:3px solid #5ba8d5;border-radius:16px;min-height:var(--kit-field-height);display:grid;place-items:center;font-size:var(--kit-field-font);color:var(--primary)}
 .profile-otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text}
 .profile-otp:focus-within{outline:2px solid #91c9e7;outline-offset:4px;border-radius:16px}
 .profile-form .profile-timer{text-align:center;color:var(--primary)}
@@ -62,7 +62,7 @@
 .profile-row{gap:10px}
 .profile-delete-link{gap:10px}
 .profile-field select{appearance:none;background:#f3f7fc url('/profile/expand.png') no-repeat right 12px center;background-size:24px;padding-right:38px}
-.profile-cuil select{padding-left:8px;padding-right:26px;background-position:right 3px center;background-size:20px}
+.profile-cuil select{padding-left:8px;padding-right:26px;background-position:right 3px center;background-size:24px}
 .profile-validated{position:relative}
 .profile-validated input{padding-right:52px}
 .profile-validated>.profile-icon{position:absolute;right:12px;top:12px}

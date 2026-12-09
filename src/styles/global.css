@@ -43,7 +43,7 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .secondary{color:var(--primary);background:transparent;border:1px solid var(--primary)}
 .field{display:flex;flex-direction:column;gap:5px;font-size:16px;font-weight:500;color:var(--primary)}
 .field>span{line-height:26px}
-.field input{width:100%;height:48px;min-width:0;border:1px solid var(--primary);border-radius:var(--radius);padding:0 24px;background:white;color:var(--primary);font-size:14px}
+.field input{width:100%;height:var(--kit-field-height);min-width:0;border:1px solid var(--primary);border-radius:var(--radius);padding:0 24px;background:white;color:var(--primary);font-size:var(--kit-field-font)}
 .field input::placeholder{color:var(--primary-400);opacity:1}
 .field input:disabled{opacity:.5}
 .field input:read-only{background:var(--primary-50)}
