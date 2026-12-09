@@ -8,16 +8,12 @@ import '../styles/home.css'
 import { Dropdown } from '../components/UIControls'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 import { procedureItems, isProcedureEnabled } from '../services/procedureCatalog'
+import { FavoriteHoldButton, FavoriteDialog, FavoriteIcon } from '../components/FavoriteControls'
+import { readFavorites, saveFavorites, favoriteIcon } from '../services/favorites'
 
 const assets = import.meta.env.BASE_URL + 'home/'
 const categories = [
  ['doc','Documentación'],['health','Salud'],['payments','Pagos'],['sports','Actividades deportivas y recreativas'],['education','Educación y Empleo'],['community','Participación de la Comunidad'],['commerce','Comercios'],['consumer','Defensa al consumidor'],
-] as const
-const services = [
- {icon:'quick-health',title:'Turnos de salud',category:'health'},
- {icon:'quick-license',title:'Licencia de conducir',category:'doc'},
- {icon:'quick-payments',title:'Tasas',category:'payments'},
- {icon:'quick-vet',title:'Hospital de animales',category:'health'},
 ] as const
 const nav = [['inicio','Inicio'],['gestiones','Gestiones'],['tramites','Trámites'],['asistencia','Asistencia']] as const
 const banners = [
@@ -66,6 +62,10 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   },[motion,revision])
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
+  const [favorites,setFavorites]=useState(readFavorites)
+  const [favoriteTarget,setFavoriteTarget]=useState<string|null>(null)
+  useEffect(()=>saveFavorites(favorites),[favorites])
+  function toggleFavorite(){if(!favoriteTarget||!isProcedureEnabled(favoriteTarget))return;setFavorites(old=>old.includes(favoriteTarget)?old.filter(t=>t!==favoriteTarget):[...old,favoriteTarget]);setFavoriteTarget(null)}
   const [sheet,setSheet]=useState<string|null>(null)
   const [read,setRead]=useState<string[]>([])
   const [expandedNotification,setExpandedNotification]=useState<string|null>(null)
@@ -229,7 +229,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
-      <section className="home-quick-section"><h2>Accesos rápidos</h2><div className="home-quick-grid" aria-label="Accesos rápidos desplazables">{services.map(item=><button key={item.icon} type="button" className="home-quick-card" disabled={!isProcedureEnabled(item.title)} onClick={()=>activateProcedure(item.title)}><ExplorationIcon name={item.icon}/><span>{item.title}</span></button>)}</div></section>
+      <section className="home-quick-section"><h2>Favoritos</h2>{favorites.length?<div className="home-quick-grid" aria-label="Favoritos desplazables">{favorites.map(title=><FavoriteHoldButton key={title} className="home-quick-card favorite-card" aria-label={title} onActivate={()=>activateProcedure(title)} onHold={()=>setFavoriteTarget(title)}><span className="favorite-card-marker"><FavoriteIcon filled/></span><ExplorationIcon name={favoriteIcon(title)}/><span>{title}</span></FavoriteHoldButton>)}</div>:<button type="button" className="favorite-empty" onClick={()=>showProcedures()}><FavoriteIcon/><span><strong>Agregá tus favoritos</strong><small>Mantené presionado un trámite para guardarlo acá.</small></span><ExplorationIcon name="chevron"/></button>}</section>
       <section className="home-category-section"><h2>Categorías</h2><div className="home-category-grid">{categories.map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><span className="home-category-square"><ExplorationIcon name={icon}/></span><span>{label}</span></button>)}</div></section>
       <h2 className="home-news-title">Destacados</h2>
       <div className="home-banners home-scroll" aria-label="Destacados">
@@ -260,7 +260,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
                 <div className="procedure-filters"><Dropdown compact label="Tipo de trámite" placeholder="Tipo de trámite" value={typeFilter} options={['Agenda','Turnos','Cursos'].map(value=>({value,label:value}))} onChange={changeProcedureType}/></div>
               </div>
               {filtered&&<><div className="procedure-active-filters">{typeFilter&&<button type="button" onClick={()=>changeProcedureType('')} aria-label={'Quitar '+typeFilter}>× {typeFilter}</button>}{procedureQuery.trim()&&<button type="button" onClick={()=>changeProcedureQuery('')} aria-label="Quitar búsqueda">× {procedureQuery}</button>}<button type="button" className="procedure-clear" onClick={clearFilters}>Limpiar</button></div><p className="procedure-result-count">Resultados ({resultCount})</p></>}
-              <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key);return <section className="procedure-category-card" data-procedure-category={key} key={key}><button type="button" className="procedure-category" aria-expanded={expanded} aria-controls={'procedure-items-'+key} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key==='unclassified'?'info':key} className="procedure-category-icon"/><strong>{label}</strong><ExplorationIcon name="chevron" className={'procedure-chevron'+(expanded?' expanded':'')}/></button>{expanded&&<div className="procedure-items" id={'procedure-items-'+key}>{items.map(({title,description,enabled},index)=><button type="button" key={title} aria-label={title} aria-describedby={'procedure-description-'+key+'-'+index} disabled={!enabled} onClick={()=>activateProcedure(title)}><span className="procedure-item-title">{title}</span><span className="procedure-item-description" id={'procedure-description-'+key+'-'+index}>{description}</span></button>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
+              <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key);return <section className="procedure-category-card" data-procedure-category={key} key={key}><button type="button" className="procedure-category" aria-expanded={expanded} aria-controls={'procedure-items-'+key} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key==='unclassified'?'info':key} className="procedure-category-icon"/><strong>{label}</strong><ExplorationIcon name="chevron" className={'procedure-chevron'+(expanded?' expanded':'')}/></button>{expanded&&<div className="procedure-items" id={'procedure-items-'+key}>{items.map(({title,description,enabled},index)=><FavoriteHoldButton key={title} aria-label={title} aria-describedby={'procedure-description-'+key+'-'+index} disabled={!enabled} onActivate={()=>activateProcedure(title)} onHold={()=>setFavoriteTarget(title)}><span className="procedure-item-title">{title}{favorites.includes(title)&&<span className="procedure-favorite-mark" aria-label="En favoritos"><FavoriteIcon filled/></span>}</span><span className="procedure-item-description" id={'procedure-description-'+key+'-'+index}>{description}</span></FavoriteHoldButton>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
 
             </main>
           </section>
@@ -282,6 +282,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(var(--app-gutter) + (100% - 2 * var(--app-gutter)) * '+((tab+.5)/4)+')'}}/>
       {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={28} height={28} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
     </nav>
+    {favoriteTarget&&<FavoriteDialog title={favoriteTarget} saved={favorites.includes(favoriteTarget)} onClose={()=>setFavoriteTarget(null)} onConfirm={toggleFavorite}/>}
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
         <div className="home-sheet-heading"><h2>{sheet}</h2><button className="text-button" type="button" onClick={close} aria-label="Cerrar">✕</button></div>

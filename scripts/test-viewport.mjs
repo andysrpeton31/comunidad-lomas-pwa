@@ -89,8 +89,7 @@ try{
   await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click()
   await page.locator('.home-header').waitFor()
   await check(width+' Inicio')
-  const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width}))
-  assert.ok(quick.scroll>quick.client&&quick.card<quick.client/3)
+  await page.getByRole('button',{name:/Agregá tus favoritos/}).waitFor()
   await page.getByRole('button',{name:'Agenda de la Comunidad',exact:true}).click()
   await page.locator('[data-agenda-view][data-motion-role="current"]').waitFor()
   await check(width+' Agenda portada')
@@ -171,6 +170,37 @@ try{
   const procedures=page.locator('.home-procedures:visible')
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
   assert.equal(await procedures.locator('.procedure-item-description').count(),27)
+  async function hold(locator){
+   await locator.scrollIntoViewIfNeeded()
+   const b=await locator.boundingBox()
+   const x=b.x+b.width/2,y=b.y+b.height/2
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+   await page.waitForTimeout(620)
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  }
+  const favoriteNames=['Hospital de animales','Reserva de cancha de pádel','Cursos de oficios','Agenda de la Comunidad']
+  for(const name of favoriteNames){
+   await hold(procedures.getByRole('button',{name,exact:true}))
+   const dialog=page.getByRole('dialog',{name:'Incluir en favoritos'})
+   await dialog.waitFor()
+   await dialog.getByRole('button',{name:'Agregar a favoritos',exact:true}).click()
+   await dialog.waitFor({state:'detached'})
+  }
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames)
+  await page.locator('.home-footer').getByRole('button',{name:'Inicio',exact:true}).click()
+  await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
+  const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width}))
+  assert.ok(quick.scroll>quick.client&&quick.card<quick.client/3)
+  assert.equal(await page.locator('.favorite-card').count(),4)
+  await hold(page.locator('.favorite-card').filter({hasText:'Hospital de animales'}))
+  const remove=page.getByRole('dialog',{name:'Quitar de favoritos'})
+  await remove.waitFor()
+  await remove.getByRole('button',{name:'Quitar de favoritos',exact:true}).click()
+  await remove.waitFor({state:'detached'})
+  assert.equal(await page.locator('.favorite-card').count(),3)
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames.slice(1))
+  await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click()
+  await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
   await procedures.getByRole('button',{name:'Documentación',exact:true}).click()
   const metrics=await procedures.evaluate(el=>{
    const title=el.querySelector('h1'),search=el.querySelector('.home-search'),filter=el.querySelector('.procedure-filters'),card=el.querySelector('.procedure-category-card'),header=card.querySelector('.procedure-category'),icon=header.querySelector('.procedure-category-icon'),cs=getComputedStyle(card)

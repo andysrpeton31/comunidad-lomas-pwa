@@ -211,3 +211,27 @@
 .home-procedures .procedure-item-title{font-size:18px;line-height:24px;font-weight:700;max-width:100%;overflow-wrap:anywhere;color:inherit}
 .home-procedures .procedure-item-description{font-size:16px;line-height:22px;font-weight:400;max-width:100%;overflow-wrap:anywhere;color:inherit}
 .home-procedures .procedure-items>button:disabled .procedure-item-title,.home-procedures .procedure-items>button:disabled .procedure-item-description{color:#757575}
+
+/* Favorites: long-press cards, native modal and a compact horizontal rail. */
+.favorite-icon{display:block;width:24px;height:24px;flex:none}
+.home-procedures .procedure-items>button,.home-quick-section .favorite-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.home-procedures .procedure-items>button{touch-action:pan-y pinch-zoom}
+.home-procedures .procedure-items>button .procedure-item-title{display:flex;width:100%;align-items:flex-start;justify-content:space-between;gap:8px}
+.procedure-favorite-mark{display:inline-flex;color:#fff;flex:none}
+.procedure-favorite-mark .favorite-icon{width:20px;height:20px}
+.home-quick-section .favorite-card{position:relative;padding-top:20px;border-radius:16px;min-height:96px}
+.favorite-card-marker{position:absolute;right:6px;top:6px;color:var(--primary)}
+.favorite-card-marker .favorite-icon{width:14px;height:14px}
+.favorite-empty{display:flex;align-items:center;gap:12px;width:100%;min-width:0;border:1px solid #dceaf5;border-radius:16px;background:#fff;color:var(--primary);padding:16px;text-align:left}
+.favorite-empty>span{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.favorite-empty strong{font-size:16px;line-height:22px;font-weight:600}
+.favorite-empty small{font-size:14px;line-height:20px;font-weight:400}
+.favorite-empty>.exploration-icon{width:24px;height:24px;flex:none}
+.favorite-dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 32px),380px);max-width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;box-sizing:border-box;border:0;border-radius:16px;padding:24px;background:white;color:var(--primary);font-family:inherit;text-align:center;overscroll-behavior:contain}
+.favorite-dialog[open]{display:flex;flex-direction:column;align-items:center;gap:16px}
+.favorite-dialog::backdrop{background:rgba(0,0,0,.52)}
+.favorite-dialog-symbol{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#e8f2f9}
+.favorite-dialog h2{font-size:20px;line-height:28px;font-weight:700;margin:0}
+.favorite-dialog p{font-size:16px;line-height:24px;color:#555;margin:0;overflow-wrap:anywhere}
+.favorite-dialog-actions{display:flex;flex-direction:column;gap:8px;width:100%}
+.favorite-dialog-actions button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;height:auto;font-size:16px;padding:12px;white-space:normal}
