@@ -254,3 +254,6 @@
 .favorite-toast>span{min-width:0;overflow-wrap:anywhere}
 .favorite-toast>button{color:var(--primary);background:#fff;border:0;border-radius:8px;padding:8px 10px;font-size:14px;line-height:20px;font-weight:600;flex:none}
 @media(prefers-reduced-motion:reduce){.home-procedures .procedure-swipe-button,.procedure-swipe-star .favorite-icon{transition:none}}
+
+/* A transient toast must not intercept a swipe behind it. Only its action is interactive. */
+.favorite-toast{pointer-events:none}.favorite-toast>button{pointer-events:auto}

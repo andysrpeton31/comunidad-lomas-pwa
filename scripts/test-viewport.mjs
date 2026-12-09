@@ -20,7 +20,10 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.CH
 const url='http://127.0.0.1:'+server.address().port+base
 let checks=0
 try{
- for(const [width,height] of [[320,640],[360,780],[393,835],[411,873],[480,780]]){
+ const sizes=[[320,640],[360,780],[393,835],[411,873],[480,780]]
+ const selected=process.env.TEST_WIDTH? sizes.filter(([w])=>w===Number(process.env.TEST_WIDTH)):sizes
+ assert.ok(selected.length,'Invalid TEST_WIDTH')
+ for(const [width,height] of selected){
   const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'})
   await context.addInitScript(()=>{
    localStorage.setItem('lomas.demo.onboarding','1')
@@ -31,6 +34,9 @@ try{
    localStorage.setItem('lomas.demo.bookings',JSON.stringify([{id:'2000025468',court:'Cancha 2',date:future,hour:16,players:2,guests:[],status:'active'},{id:'2000025469',court:'Cancha 1',date:future,hour:12,players:4,guests:[],status:'cancelled'},{id:'2000025470',court:'Cancha 3',date:past,hour:9,players:2,guests:[],status:'active'}]))
   })
   const page=await context.newPage()
+  page.setDefaultTimeout(10000)
+  // External maps are not part of the local UI contract; avoid network stalls in CI.
+  await page.route('https://www.google.com/maps/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<html><body>Mapa de prueba</body></html>'}))
   const cdp=await context.newCDPSession(page)
   async function check(label){
    await page.waitForTimeout(360)
@@ -171,14 +177,17 @@ try{
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
   assert.equal(await procedures.locator('.procedure-item-description').count(),27)
   async function swipe(locator,distance){
-   await locator.scrollIntoViewIfNeeded()
+   await locator.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}))
+   await page.waitForTimeout(80)
    const b=await locator.boundingBox()
    const x=b.x+b.width/2,y=b.y+b.height/2
+   assert.ok(await locator.evaluate((el,p)=>el.contains(document.elementFromPoint(p.x,p.y)),{x,y}),'Swipe target obscured: '+await locator.getAttribute('aria-label'))
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
    for(let step=1;step<=8;step++){
     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+distance*step/8,y}]})
     await page.waitForTimeout(16)
    }
+   if(Math.abs(distance)>=64)assert.equal(await locator.locator('..').getAttribute('data-swipe'),distance>0?'right':'left','Gesture should move '+await locator.getAttribute('aria-label'))
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    await page.waitForTimeout(200)
   }

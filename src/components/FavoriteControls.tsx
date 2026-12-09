@@ -14,6 +14,9 @@ export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,childr
   if(disabled||!e.isPrimary||e.button!==0)return
   suppressClick.current=false
   gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,axis:'none',offset:0}
+  // Capture on the button from the start. Touch implicitly captures on a nested span;
+  // transferring later can bubble a lostpointercapture event from that span.
+  e.currentTarget.setPointerCapture(e.pointerId)
  }
  function move(e:ReactPointerEvent<HTMLButtonElement>){
   const p=gesture.current;if(!p||p.id!==e.pointerId)return
@@ -22,7 +25,7 @@ export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,childr
    if(Math.max(Math.abs(dx),Math.abs(dy))<9)return
    p.axis=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y'
    suppressClick.current=true
-   if(p.axis==='x'){e.currentTarget.setPointerCapture(e.pointerId);setDragging(true)}
+   if(p.axis==='x'){setDragging(true)}
   }
   if(p.axis!=='x')return
   p.offset=Math.max(-MAX_OFFSET,Math.min(MAX_OFFSET,saved?Math.min(0,dx):Math.max(0,dx)))
@@ -39,6 +42,6 @@ export function FavoriteSwipeButton({saved,onActivate,onFavorite,disabled,childr
  const filled=offset>0?offset>=THRESHOLD:offset<0?Math.abs(offset)<THRESHOLD:saved
  return <div className={'procedure-swipe'+(dragging?' is-dragging':'')+(offset>=THRESHOLD||offset<=-THRESHOLD?' is-armed':'')} data-saved={saved} data-swipe={offset>0?'right':offset<0?'left':'none'}>
  {!disabled&&<div className="procedure-swipe-reveal" aria-hidden="true"><div className={'procedure-swipe-star'+(offset<0?' at-right':'')}><FavoriteIcon filled={filled}/></div></div>}
- <button {...props} type="button" className="procedure-swipe-button" disabled={disabled} aria-keyshortcuts={disabled?undefined:'Shift+ArrowRight Shift+ArrowLeft'} style={{transform:'translateX('+offset+'px)'}} onPointerDown={down} onPointerMove={move} onPointerUp={e=>finish(e,true)} onPointerCancel={e=>finish(e,false)} onLostPointerCapture={e=>{if(gesture.current?.id===e.pointerId)finish(e,false)}} onPointerLeave={e=>{if(e.pointerType==='mouse'&&gesture.current?.axis!=='x')finish(e,false)}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(!disabled&&e.shiftKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();onFavorite(e.key==='ArrowRight')}}} onClick={e=>{if(disabled)return;if(suppressClick.current&&e.detail!==0){e.preventDefault();e.stopPropagation();return}onActivate()}}>{children}</button>
+ <button {...props} type="button" className="procedure-swipe-button" disabled={disabled} aria-keyshortcuts={disabled?undefined:'Shift+ArrowRight Shift+ArrowLeft'} style={{transform:'translateX('+offset+'px)'}} onPointerDown={down} onPointerMove={move} onPointerUp={e=>finish(e,true)} onPointerCancel={e=>finish(e,false)} onLostPointerCapture={e=>{if(e.target===e.currentTarget&&gesture.current?.id===e.pointerId&&!e.currentTarget.hasPointerCapture(e.pointerId))finish(e,false)}} onPointerLeave={e=>{if(e.pointerType==='mouse'&&gesture.current?.axis!=='x')finish(e,false)}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(!disabled&&e.shiftKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();onFavorite(e.key==='ArrowRight')}}} onClick={e=>{if(disabled)return;if(suppressClick.current&&e.detail!==0){e.preventDefault();e.stopPropagation();return}onActivate()}}>{children}</button>
  </div>
 }

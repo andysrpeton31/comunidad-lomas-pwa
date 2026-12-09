@@ -17,19 +17,20 @@ self.addEventListener('fetch', event => {
   // Diagnostic requests must reach the network, never the offline icon cache.
   if (url.searchParams.has('dev-icon-check')) return;
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js')) return;
-  if (request.mode === 'navigate' && url.searchParams.has('update')) { event.respondWith(fetch(request,{cache:'no-store'})); return; }
+  // The manual update is network-first with a unique URL, while offline fallback still works.
   const asset = url.pathname.startsWith(scope.pathname + 'assets/') || url.pathname.startsWith(scope.pathname + 'icons/');
   if (!asset && request.mode !== 'navigate') return;
   event.respondWith((async () => {
     try {
-      const response = await fetch(request, {cache:'no-cache'});
+      const response = await fetch(request, {cache:request.mode==='navigate'?'no-store':'no-cache'});
       if (response.ok && response.type === 'basic') {
         const cache = await caches.open(CACHE);
-        await cache.put(request, response.clone());
+        // Cache a canonical shell rather than accumulating update query variants.
+        await cache.put(request.mode==='navigate'?scope.href:request, response.clone());
       }
       return response;
     } catch (error) {
-      const cached = await caches.match(request);
+      const cached = await caches.match(request.mode==='navigate'?scope.href:request);
       if (cached) return cached;
       if (request.mode === 'navigate') return new Response('Sin conexión. Volvé a abrir el prototipo cuando tengas internet.', {headers:{'Content-Type':'text/plain; charset=utf-8'}});
       throw error;
