@@ -257,3 +257,9 @@
 
 /* A transient toast must not intercept a swipe behind it. Only its action is interactive. */
 .favorite-toast{pointer-events:none}.favorite-toast>button{pointer-events:auto}
+
+/* Native touch tracking: align the star inside the actually revealed width. */
+.procedure-swipe-star{overflow:hidden;min-width:0;max-width:100%;height:100%}
+.procedure-swipe-star .favorite-icon{width:24px;height:24px;min-width:24px;justify-self:center}
+.home-procedures .procedure-swipe,.home-procedures .procedure-swipe-button{touch-action:pan-y pinch-zoom}
+.home-procedures .procedure-swipe-button>*{pointer-events:none}

@@ -176,7 +176,7 @@ try{
   const procedures=page.locator('.home-procedures:visible')
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
   assert.equal(await procedures.locator('.procedure-item-description').count(),27)
-  async function swipe(locator,distance){
+  async function swipe(locator,distance,{vertical=0,verifyStar=false}={}){
    await locator.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}))
    await page.waitForTimeout(80)
    const b=await locator.boundingBox()
@@ -184,22 +184,29 @@ try{
    assert.ok(await locator.evaluate((el,p)=>el.contains(document.elementFromPoint(p.x,p.y)),{x,y}),'Swipe target obscured: '+await locator.getAttribute('aria-label'))
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
    for(let step=1;step<=8;step++){
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+distance*step/8,y}]})
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+distance*step/8,y:y+vertical*step/8}]})
     await page.waitForTimeout(16)
    }
-   if(Math.abs(distance)>=64)assert.equal(await locator.locator('..').getAttribute('data-swipe'),distance>0?'right':'left','Gesture should move '+await locator.getAttribute('aria-label'))
+   if(verifyStar){
+    const row=locator.locator('..')
+    assert.equal(await row.getAttribute('data-swipe'),distance>0?'right':'left','Gesture should move '+await locator.getAttribute('aria-label'))
+    assert.ok(await row.evaluate(el=>el.classList.contains('is-armed')),'Gesture should reach threshold')
+    assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Star preview must change before release')
+   }
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    await page.waitForTimeout(200)
   }
   const favoriteNames=['Hospital de animales','Reserva de cancha de pádel','Cursos de oficios','Agenda de la Comunidad']
   await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),28)
+  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),15,{vertical:-70})
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),[])
   for(const name of favoriteNames){
-   await swipe(procedures.getByRole('button',{name,exact:true}),90)
+   await swipe(procedures.getByRole('button',{name,exact:true}),60,{verifyStar:true})
    await page.locator('.favorite-toast').getByText('Agregado a favoritos',{exact:true}).waitFor()
    assert.equal(await procedures.getByRole('button',{name,exact:true}).locator('.procedure-favorite-mark').count(),1)
   }
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames)
+  assert.equal(await procedures.locator('.procedure-swipe[data-saved="true"]').count(),4)
   await page.locator('.home-footer').getByRole('button',{name:'Inicio',exact:true}).click()
   await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
   const quick=await page.locator('.home-quick-grid').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth,card:el.firstElementChild.getBoundingClientRect().width,icon:el.querySelector('.exploration-icon').getBoundingClientRect().width}))
@@ -212,12 +219,12 @@ try{
   await featured.nth(2).locator('img').evaluate(el=>el.decode())
   await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click()
   await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
-  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-90)
+  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-60,{verifyStar:true})
   await page.locator('.favorite-toast').getByText('Eliminado de favoritos',{exact:true}).waitFor()
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames.slice(1))
   await page.locator('.favorite-toast').getByRole('button',{name:'Deshacer',exact:true}).click()
   assert.ok((await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites')))).includes(favoriteNames[0]))
-  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-90)
+  await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-60,{verifyStar:true})
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.favorites'))),favoriteNames.slice(1))
   await procedures.getByRole('button',{name:'Documentación',exact:true}).click()
   const metrics=await procedures.evaluate(el=>{
