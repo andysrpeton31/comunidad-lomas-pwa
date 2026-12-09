@@ -43,9 +43,6 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .home-screen.home-tab-shell{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;max-height:100%;padding:0;overflow:hidden}
 .home-screen .home-push-stage{flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:hidden}
 .home-screen .home-push-panel-inner{padding-left:16px;padding-right:16px;width:100%;min-width:0;box-sizing:border-box}
-.home-push-links,.home-push-links-main{width:100%;min-width:0;max-width:100%;margin:0;box-sizing:border-box}
-.home-push-links button{padding-left:0;padding-right:0;min-width:0;max-width:100%;box-sizing:border-box}
-.home-push-links .home-menu-label{min-width:0;overflow-wrap:anywhere}
 .app-shell .dev-overlay .dev-sheet{width:min(100%,480px);max-width:100%;min-width:0;padding-left:16px;padding-right:16px;box-sizing:border-box}
 .dev-head,.dev-actions,.dev-credentials,.dev-icon-report{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .dev-actions button{width:100%;min-width:0}
@@ -66,9 +63,6 @@ html,body{height:100%;width:100%;overflow:clip;overscroll-behavior:none}
 .home-screen .home-push-stage{position:relative;height:100%;min-height:0;overflow:clip;contain:layout paint}
 .home-push-stage>[data-motion-role="hidden"]{display:none}
 .home-screen .home-header{padding-inline:16px;box-sizing:border-box}
-.home-screen #home-push-menu .home-push-panel-inner{padding-inline:0;overflow-x:hidden}
-.home-screen #home-push-menu .home-push-links{margin-inline:16px;width:auto;max-width:calc(100% - 32px);min-width:0;align-self:stretch}
-.home-screen #home-push-menu .home-push-links-main,.home-screen #home-push-menu .home-push-links button{width:100%;min-width:0}
 .home-screen #home-push-notifications .home-push-panel-inner{padding-inline:16px}
 .home-screen .home-footer{grid-row:3;position:relative;inset:auto;transform:none;min-height:0;height:auto;max-height:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px var(--app-gutter) calc(8px + env(safe-area-inset-bottom,0px));overflow:visible;align-content:start}
 .home-screen .home-footer>button{height:48px;min-height:48px;gap:4px}
@@ -97,17 +91,6 @@ button{touch-action:manipulation}
 .profile-cuil input:not([type=checkbox]):not([type=radio]){padding-inline:4px}
 
 /* Menu cards based on supplied MENU HAMBURGUESA reference. */
-.home-screen #home-push-menu{background:#fff}
-.home-screen #home-push-menu .home-push-panel-inner{background:#fff;padding-block:32px;min-height:0}
-.home-screen #home-push-menu .home-push-links{flex:1 0 auto;gap:32px}
-.home-screen #home-push-menu .home-push-links-main{display:flex;flex-direction:column;gap:16px}
-.home-screen #home-push-menu .home-push-links button{display:flex;align-items:center;min-height:64px;height:auto;width:100%;padding:16px;gap:8px;border:1px solid #e0edf6;border-radius:16px;background:#fff;font-size:16px;font-weight:500;color:var(--primary);box-sizing:border-box;text-align:left}
-.home-screen #home-push-menu .home-push-links .home-push-logout{border:1px solid #e0edf6}
-.home-menu-icon-tile{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:8px;background:var(--primary-50)}
-.home-menu-icon-tile .home-menu-icon,.home-menu-icon-tile svg{width:24px;height:24px;display:block;flex:none}
-.home-menu-build{font-size:14px;font-weight:400;max-width:45%;min-width:0;white-space:normal;overflow-wrap:anywhere}
-.home-menu-label{font-size:16px;line-height:24px}
-.home-push-links button>.home-menu-icon{width:24px;height:24px;flex:0 0 24px}
 
 /* Agenda uses the same safe viewport and fields; only quick access rail scrolls sideways. */
 .agenda-content{min-width:0;max-width:100%;padding-inline:var(--app-gutter)}

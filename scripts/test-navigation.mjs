@@ -7,43 +7,37 @@ const request=(s,intent)=>r(s,{type:'request',intent})
 const finish=s=>r(s,{type:'finish',revision:s.revision})
 const tab=(s,n,route={})=>request(s,{kind:'tab',tab:n,...route})
 const side=(s,name)=>request(s,{kind:'side',side:name})
-const views=[0,1,2,3,'menu','notifications','profile','agenda']
+const profile=(s,page='main')=>request(s,{kind:'profile',page})
+const views=[0,1,2,3,'notifications','profile','agenda']
 let count=0
-for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(const panel of [null,'menu','notifications']){
-  let s=finish(tab(initialNavigation,a))
-  if(panel)s=finish(side(s,panel))
-  s=tab(s,b)
-  assert.equal(s.side,null);assert.equal(s.tab,b)
-  if(a===b&&!panel){assert.equal(s.motion,null)}
-  else{
-    assert.deepEqual(s.motion,{from:panel??a,to:b,direction:b>a?'left':b<a?'right':panel==='menu'?'left':'right'})
-    assert.equal(views.filter(v=>viewRole(s,v)!=='hidden').length,2)
-    assert.equal(viewRole(s,b),'enter')
-    assert.equal(viewRole(s,panel??a),'exit')
-  }
-  s=finish(s);assert.equal(s.motion,null);assert.equal(s.pending,null);assert.equal(visibleView(s),b);count++
+for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(const overlay of [null,'notifications','profile','agenda']){
+ let s=finish(tab(initialNavigation,a))
+ if(overlay==='notifications')s=finish(side(s,'notifications'))
+ else if(overlay==='profile')s=finish(profile(s))
+ else if(overlay==='agenda')s=finish(request(s,{kind:'agenda'}))
+ s=tab(s,b)
+ assert.equal(s.side,null);assert.equal(s.tab,b);assert.equal(s.profileOpen,false);assert.equal(s.agendaOpen,false)
+ if(a===b&&!overlay)assert.equal(s.motion,null)
+ else{
+  assert.deepEqual(s.motion,{from:overlay??a,to:b,direction:b>a?'left':b<a?'right':overlay==='profile'?'left':'right'})
+  assert.equal(views.filter(v=>viewRole(s,v)!=='hidden').length,2)
+  assert.equal(viewRole(s,b),'enter');assert.equal(viewRole(s,overlay??a),'exit')
+ }
+ s=finish(s);assert.equal(s.motion,null);assert.equal(s.pending,null);assert.equal(visibleView(s),b);count++
 }
-for(let a=0;a<4;a++)for(const p of ['menu','notifications']){
- let s=finish(tab(initialNavigation,a));s=side(s,p)
- assert.deepEqual(s.motion,{from:a,to:p,direction:p==='menu'?'right':'left'})
- s=finish(s);s=side(s,null)
- assert.deepEqual(s.motion,{from:p,to:a,direction:p==='menu'?'left':'right'});count++
+for(let a=0;a<4;a++){
+ let s=finish(tab(initialNavigation,a))
+ s=profile(s);assert.deepEqual(s.motion,{from:a,to:'profile',direction:'right'});s=finish(s)
+ s=profile(s,'account');assert.equal(s.motion,null);assert.equal(s.profilePage,'account')
+ s=side(s,'notifications');assert.deepEqual(s.motion,{from:'profile',to:'notifications',direction:'left'});s=finish(s)
+ s=side(s,null);assert.deepEqual(s.motion,{from:'notifications',to:'profile',direction:'right'});s=finish(s);assert.equal(s.profilePage,'account')
+ s=profile(s,'main');s=tab(s,a);assert.deepEqual(s.motion,{from:'profile',to:a,direction:'left'});s=finish(s);assert.equal(visibleView(s),a)
+ s=finish(request(s,{kind:'agenda'}));s=finish(side(s,'notifications'));s=finish(side(s,null));assert.equal(visibleView(s),'agenda');s=finish(tab(s,a));assert.equal(visibleView(s),a)
+ count++
 }
-let s=side(initialNavigation,'menu')
-s=tab(s,1);s=tab(s,3);s=finish(s)
-assert.deepEqual(s.motion,{from:'menu',to:3,direction:'left'})
-s=side(s,'notifications');s=finish(s)
-assert.deepEqual(s.motion,{from:3,to:'notifications',direction:'left'})
-s=finish(s);s=side(s,'menu')
-assert.deepEqual(s.motion,{from:'notifications',to:'menu',direction:'right'})
-s=finish(s);s=side(s,null);s=finish(s);assert.equal(s.motion,null);assert.equal(s.tab,3)
-s=tab(s,1,{bookingPage:'rules'});s=finish(s);assert.equal(s.bookingPage,'rules')
+let s=profile(initialNavigation);s=tab(s,1);s=tab(s,3);s=finish(s)
+assert.deepEqual(s.motion,{from:'profile',to:3,direction:'left'})
+s=finish(s);s=tab(s,1,{bookingPage:'rules'});s=finish(s);assert.equal(s.bookingPage,'rules')
 s=tab(s,1,{bookingPage:'schedule'});assert.equal(s.motion,null);assert.equal(s.bookingPage,'schedule')
-const stale=r(s,{type:'finish',revision:s.revision-1});assert.equal(stale,s)
-console.log('Navigation: '+count+' direct motion combinations plus rapid-input scenarios passed.')
-
-for(let i=0;i<4;i++){let p=finish(tab(initialNavigation,i));p=finish(side(p,'menu'));p=request(p,{kind:'profile',page:'main'});assert.equal(p.tab,i);assert.equal(visibleView(p),'profile');p=finish(p);p=request(p,{kind:'profile',page:'account'});assert.equal(p.motion,null);assert.equal(p.profilePage,'account');p=finish(side(p,'notifications'));p=finish(side(p,null));assert.equal(visibleView(p),'profile');p=finish(tab(p,i));assert.equal(visibleView(p),i);assert.equal(p.profileOpen,false)}
-console.log('Profile overlay and tab return tests passed.')
-
-for(let i=0;i<4;i++){let p=finish(tab(initialNavigation,i));p=finish(request(p,{kind:'agenda'}));assert.equal(p.tab,i);assert.equal(visibleView(p),'agenda');p=finish(side(p,'notifications'));p=finish(side(p,null));assert.equal(visibleView(p),'agenda');p=finish(tab(p,i));assert.equal(visibleView(p),i);assert.equal(p.agendaOpen,false)}
-console.log('Agenda overlay and tab return tests passed.')
+assert.equal(r(s,{type:'finish',revision:s.revision-1}),s)
+console.log('Navigation: '+count+' combinations plus rapid-input scenarios passed.')

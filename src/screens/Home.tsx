@@ -31,11 +31,8 @@ const news = {category:'Deportes',title:'Jornada Deportiva y Ambiental en Llaval
 function Pic({name,size=24,className=''}:{name:string;size?:number;className?:string}) {
   return <img className={'home-icon '+className} src={assets+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
 }
-function MenuIcon({name}:{name:'profile'|'calendar'|'logout'|'chevron'}){
-  if(name==='profile'||name==='logout')return <svg className="home-menu-entry-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8V4h15v16H5v-4M2 12h12m-4-4 4 4-4 4"/></svg>
-  const mask='url("'+import.meta.env.BASE_URL+'menu/'+name+'.png")'
-  return <span className="home-menu-icon" style={{maskImage:mask,WebkitMaskImage:mask}} aria-hidden="true"/>
-}
+// Google Material Icons Outlined — person (Apache-2.0).
+function UserIcon(){return <svg className="home-user-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>}
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
@@ -77,14 +74,13 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   const [read,setRead]=useState<string[]>([])
   const [expandedNotification,setExpandedNotification]=useState<string|null>(null)
   const stageRef=useRef<HTMLDivElement>(null)
-  const menuRef=useRef<HTMLElement>(null)
   const notificationsRef=useRef<HTMLElement>(null)
   const sideTriggerRef=useRef<HTMLButtonElement|null>(null)
   const sideKeyboardRef=useRef(false)
   const unread=demoNotifications.length-read.length
   useEffect(()=>{
     if(!side)return
-    const panel=side==='menu'?menuRef.current:notificationsRef.current
+    const panel=notificationsRef.current
     if(!motion&&sideKeyboardRef.current)panel?.focus({preventScroll:true})
     const handle=(e:KeyboardEvent)=>{
       if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();closeSide()}
@@ -152,7 +148,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     setSheet(null)
     requestNavigation({kind:'tab',tab:index,...route})
   }
-  function showProfile(page:ProfilePage='main'){setSheet(null);requestNavigation({kind:'profile',page})}
+  function showProfile(page:ProfilePage='main'){const active=document.activeElement;if(active instanceof HTMLElement&&stageRef.current?.contains(active))active.blur();setSheet(null);requestNavigation({kind:'profile',page})}
   function showHome(){selectTab(0)}
   function showAgenda(){setSheet(null);setAgendaPage('landing');setAgendaReturn('landing');setAgendaSession(n=>n+1);requestNavigation({kind:'agenda'})}
   function navigateAgenda(page:AgendaPage){if(page==='detail')setAgendaReturn(agendaPage);setAgendaPage(page)}
@@ -172,9 +168,10 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       if(card)pane.scrollTop=card.getBoundingClientRect().top-pane.getBoundingClientRect().top
       procedureTarget.current=''
     }
-      if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})
-  },[tab,profileOpen,profilePage,bookingPage])
+  },[tab,bookingPage])
+  useLayoutEffect(()=>{if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[profileOpen,profilePage])
   const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Reserva de pádel':''
+  const headerBack=!!desiredSide||agendaOpen||profileOpen||(tab===1&&bookingPage!=='gestiones')
   const navNeutral=agendaOpen||profileOpen||(tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage))
   function goBack(){
     if(desiredSide){closeSide();return}
@@ -195,23 +192,12 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
-        <button className="home-icon-button" type="button" aria-label={desiredSide||internalTitle?'Volver':'Abrir menú'} aria-expanded={!!side} aria-controls={side==='notifications'?'home-push-notifications':'home-push-menu'} onClick={e=>desiredSide||internalTitle?goBack():openSide('menu',e.currentTarget)}>{side||internalTitle?<ExplorationIcon name="back"/>:<ExplorationIcon name="menu"/>}</button>
+        <button className="home-icon-button" type="button" aria-label={headerBack?'Volver':'Perfil'} aria-controls={headerBack?undefined:'home-profile'} onClick={()=>headerBack?goBack():showProfile()}>{headerBack?<ExplorationIcon name="back"/>:<UserIcon/>}</button>
         {internalTitle&&!side?<strong className="home-internal-title">{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
     </header>
     <div ref={stageRef} className="home-push-stage" data-motion-direction={motion?.direction??'left'}>
-      <aside ref={menuRef} id="home-push-menu" className="home-push-panel home-push-left" aria-label="Menú principal" {...viewProps('menu')} tabIndex={-1}>
-        <div className="home-push-panel-inner">
-          <nav className="home-push-links" aria-label="Accesos del menú">
-            <div className="home-push-links-main">
-              <button type="button" onClick={()=>showProfile()}><span className="home-menu-icon-tile"><MenuIcon name="profile"/></span><span className="home-menu-label">Perfil</span><MenuIcon name="chevron"/></button>
-              <button type="button" className="home-menu-dev" aria-haspopup="dialog" aria-expanded={devOpen} onClick={onOpenDev}><span className="home-menu-icon-tile"><svg className="home-menu-dev-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span><span className="home-menu-label">Menú DEV</span><span className="home-menu-build">{devBuild}{devUpdateAvailable&&<i aria-label="Nueva versión disponible"/>}</span></button>
-            </div>
-            <button type="button" className="home-push-logout" onClick={()=>showProfile('logout')}><span className="home-menu-icon-tile"><MenuIcon name="logout"/></span><span className="home-menu-label">Cerrar sesión</span><MenuIcon name="chevron"/></button>
-          </nav>
-        </div>
-      </aside>
       <aside ref={notificationsRef} id="home-push-notifications" className="home-push-panel home-push-right" aria-label="Notificaciones" {...viewProps('notifications')} tabIndex={-1}>
         <div className="home-push-panel-inner">
           <div className="home-push-notification-heading"><h2>Notificaciones</h2><span>{unread?unread+' sin leer':'Al día'}</span></div>
@@ -274,8 +260,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           <section className="home-tab-pane" data-agenda-view aria-label="Agenda de la Comunidad" {...viewProps('agenda')}>
             <Agenda key={agendaSession} page={agendaPage} onNavigate={navigateAgenda} visible={agendaOpen&&!side}/>
           </section>
-          <section className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
-            <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete}/>
+          <section id="home-profile" className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
+            <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete} onOpenDev={onOpenDev} devBuild={devBuild} devUpdateAvailable={devUpdateAvailable} devOpen={devOpen}/>
           </section>
           <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
             <main className="home-assistance">

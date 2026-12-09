@@ -1,7 +1,7 @@
 import type { ProfilePage } from '../screens/Profile'
 import type { BookingPage } from '../screens/Reservations'
 
-export type SidePanel='menu'|'notifications'
+export type SidePanel='notifications'
 export type View=number|SidePanel|'profile'|'agenda'
 export type NavIntent={kind:'tab';tab:number;profilePage?:ProfilePage;bookingPage?:BookingPage}|{kind:'side';side:SidePanel|null}|{kind:'profile';page:ProfilePage}|{kind:'agenda'}
 export type Motion={from:View;to:View;direction:'left'|'right'}
@@ -15,12 +15,12 @@ function apply(state:NavigationState,intent:NavIntent):NavigationState{
     if(state.side===intent.side)return {...state,pending:null,motion:null}
     const to=intent.side??(state.agendaOpen?'agenda':state.profileOpen?'profile':state.tab)
     // Opening a panel respects its physical side; closing reverses that direction.
-    const direction=intent.side?(intent.side==='menu'?'right':'left'):(state.side==='menu'?'left':'right')
+    const direction=intent.side?'left':'right'
     return {...state,side:intent.side,pending:null,motion:{from,to,direction},revision:state.revision+1}
   }
   if(intent.kind==='profile'){
     const next={...state,side:null,profileOpen:true,agendaOpen:false,profilePage:intent.page,pending:null}
-    return from==='profile'?{...next,motion:null}:{...next,motion:{from,to:'profile',direction:'left'},revision:state.revision+1}
+    return from==='profile'?{...next,motion:null}:{...next,motion:{from,to:'profile',direction:'right'},revision:state.revision+1}
   }
   if(intent.kind==='agenda'){
     const next={...state,side:null,profileOpen:false,agendaOpen:true,pending:null}
@@ -31,7 +31,7 @@ function apply(state:NavigationState,intent:NavIntent):NavigationState{
   if(from===to)return {...next,motion:null}
   // The underlying tab stays selected when a side panel is open. Its index,
   // not the panel's physical location, determines the direction of tab changes.
-  const direction=to>state.tab?'left':to<state.tab?'right':state.side==='menu'?'left':'right'
+  const direction=to>state.tab?'left':to<state.tab?'right':from==='profile'?'left':'right'
   return {...next,motion:{from,to,direction},revision:state.revision+1}
 }
 export function navigationReducer(state:NavigationState,action:Action):NavigationState{
