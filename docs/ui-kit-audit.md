@@ -98,3 +98,6 @@ Pulso de confirmación: estrella de 24 px escala a 120% (28,8 px visuales) en 14
 
 ## Perfil directo en header (2026-12-09)
 Se elimina el menú hamburguesa y su panel, estilos y estado de navegación. Icono Google Material Icons Outlined person 24×24 blanco, sin label visible, accesible como Perfil, en las cuatro pestañas raíz. Abre Perfil directamente con animación desde la izquierda; volver a la pestaña de origen invierte el movimiento. En flujos internos se conserva flecha de retorno. Menú DEV con versión real del build y estado de actualización se integra como tarjeta del perfil antes de Cerrar sesión; usa el mismo drawer. Cuenta y resto de flujos existentes sin cambios. Notificaciones mantiene su panel derecho; la navbar conserva prioridad de dirección entre pestañas. Se agregan pruebas de navegación, retorno, DEV y cancelación de cierre de sesión. Se conserva la última implementación de favoritos y no se modifica Figma.
+
+## Icono Perfil · biblioteca original
+Se sustituye Google Person por Iconly/Regular/Light/Profile, componente Figma COMPONENTES 281:7048 (24×24), exportación SVG original íntegra guardada en public/ui-kit/profile-outline.svg. Color blanco mediante filtro CSS, sin alterar geometría. Tamaño 24px igual a campana 921:8526. Se mantiene header común y navegación; Figma sin cambios.

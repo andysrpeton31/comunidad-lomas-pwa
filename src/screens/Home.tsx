@@ -31,8 +31,8 @@ const news = {category:'Deportes',title:'Jornada Deportiva y Ambiental en Llaval
 function Pic({name,size=24,className=''}:{name:string;size?:number;className?:string}) {
   return <img className={'home-icon '+className} src={assets+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
 }
-// Google Material Icons Outlined — person (Apache-2.0).
-function UserIcon(){return <svg className="home-user-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2m0 10c2.7 0 5.8 1.29 6 2H6c.23-.72 3.31-2 6-2m0-12C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 10c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>}
+// Original Iconly Regular Light Profile, COMPONENTES 281:7048.
+function UserIcon(){return <img className="home-user-icon" src={import.meta.env.BASE_URL+'ui-kit/profile-outline.svg'} width={24} height={24} alt="" aria-hidden="true"/>}
 function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)

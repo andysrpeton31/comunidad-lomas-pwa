@@ -270,4 +270,4 @@
 .procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:scale(1);transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
 @media(prefers-reduced-motion:reduce){.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon,.procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:none;transition:none}}
 
-.home-user-icon{display:block;width:24px;height:24px;flex:none;color:#fff}
+.home-user-icon{display:block;width:24px;height:24px;flex:none;object-fit:contain;filter:brightness(0) invert(1)}
