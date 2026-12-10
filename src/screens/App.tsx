@@ -69,7 +69,7 @@ export function App() {
   function register(){signOut();clean();setPurpose('register');go('terms')}
   useEffect(()=>{
     if(screen!=='splash')return
-    const timer=window.setTimeout(()=>setScreen(hasSession()?'home':readOnboarding()?'login':'onboarding'),1400)
+    const timer=window.setTimeout(()=>{try{setScreen(hasSession()?'home':readOnboarding()?'login':'onboarding')}catch{setScreen('login')}},1400)
     return ()=>window.clearTimeout(timer)
   },[screen])
   function nextSlide(){if(slide<slides.length-1)setSlide(s=>s+1);else{markOnboarding();go('login')}}
@@ -119,6 +119,7 @@ export function App() {
     case 'success':content=purpose==='register'?<section className="account-created" data-node-id="1694:30123"><div className="account-created-hero"><Brand white className="created-logo"/><h1><strong>Cuenta<br/>creada</strong><span>con<br/>éxito</span></h1><img className="created-mascot" src={import.meta.env.BASE_URL+'explorations/mascot.png'} alt="MiniMuni"/><div className="loader" aria-hidden="true"><img src={import.meta.env.BASE_URL+'brand/splash-loading.png'} alt=""/></div></div><div className="created-actions"><Primary onClick={demo}>Continuar</Primary></div></section>:<AuthFrame><div className="auth-form success"><ExplorationIcon name="success"/><h1>¡Contraseña actualizada!</h1><p>La operación de prueba finalizó correctamente.</p><Primary onClick={()=>{clean();go('login')}}>Volver al login</Primary></div></AuthFrame>;break
     case 'home':content=<Home key={homeRevision} firstName={DEMO.firstName} onLogout={profileLogout} onDelete={profileDelete} onOpenDev={openDev} onCloseDev={closeDev} devBuild={buildInfo.build} devUpdateAvailable={buildInfo.status==='available'} onUpdate={buildInfo.reload} devOpen={devOpen}/>;break
   }
-  if(buildInfo.updating)return <div className="app-shell"><div className="app-screen-content"><section className="splash" role="status" aria-label="Actualizando aplicación"><Brand white className="splash-logo"/><span className="splash-version">{buildInfo.build}</span></section></div></div>
-  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div ref={screenScrollRef} className="app-screen-content" inert={devOpen}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen} onClose={closeDev} buildInfo={buildInfo} onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}</div>
+  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div ref={screenScrollRef} className="app-screen-content" inert={devOpen||buildInfo.updating}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen&&!buildInfo.updating} onClose={closeDev} buildInfo={buildInfo} onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}
+  {buildInfo.updating&&<section className="splash update-splash" role="status" aria-label="Actualizando aplicación" style={{position:'absolute',inset:0,zIndex:100}}><Brand white className="splash-logo"/><span className="splash-version">{buildInfo.build}</span></section>}
+  {!buildInfo.updating&&buildInfo.updateError&&<div className="auth-snackbar" role="status">{buildInfo.updateError}</div>}</div>
 }

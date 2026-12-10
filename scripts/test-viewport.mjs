@@ -540,6 +540,18 @@ try{
   await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
   await page.goBack()
   await page.getByText('Presioná Atrás otra vez para salir.',{exact:true}).waitFor()
+  if(width===393){
+   await page.route('**/version.json?*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({build:'test-new-build'})}))
+   await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+   const updateButton=page.getByRole('button',{name:/Versión .*Actualizar aplicación/})
+   await updateButton.waitFor()
+   // Keep the navigation pending so the watchdog must restore the original UI.
+   await page.route('**/?*update=*',async route=>{await new Promise(resolve=>setTimeout(resolve,6500));await route.abort().catch(()=>{})})
+   await updateButton.click({noWaitAfter:true})
+   await page.locator('.update-splash').waitFor({state:'visible'})
+   await page.locator('.update-splash').waitFor({state:'hidden',timeout:8000})
+   await page.getByText('No se pudo completar la actualización. Podés volver a intentarlo.',{exact:true}).waitFor()
+  }
   await context.close()
  }
  console.log('Viewport: '+checks+' mobile screen/gesture checks passed; carousel scrolling preserved.')

@@ -7,6 +7,10 @@ const build=shortBuild(fullBuild)
 
 export function useBuild() {
   const [updating,setUpdating]=useState(false)
+  const [updateError,setUpdateError]=useState('')
+  const reloading=useRef(false)
+  const reloadTimer=useRef<number|undefined>(undefined)
+  useEffect(()=>()=>window.clearTimeout(reloadTimer.current),[])
   const [availableBuild,setAvailableBuild]=useState<string|null>(null)
   const [status, setStatus] = useState<Status>(import.meta.env.DEV ? 'local' : 'idle')
   const checking=useRef(false)
@@ -35,11 +39,24 @@ export function useBuild() {
     window.addEventListener('online',visible)
     return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', visible);window.removeEventListener('focus',visible);window.removeEventListener('online',visible) }
   }, [check])
-  const reload = useCallback(async () => {
+  const cancelReload = useCallback(() => {
+    window.clearTimeout(reloadTimer.current)
+    reloading.current=false
+    setUpdating(false)
+    setUpdateError('No se pudo completar la actualización. Podés volver a intentarlo.')
+    void check()
+  }, [check])
+  const reload = useCallback(() => {
+    if(reloading.current)return
+    reloading.current=true
+    setUpdateError('')
     setUpdating(true)
-    // Never let a slow service worker check block a manual reload.
-    try { await Promise.race([navigator.serviceWorker?.getRegistration().then(r=>r?.update()),new Promise(resolve=>window.setTimeout(resolve,800))]) } catch { /* Reload even if service worker update fails. */ }
-    const url=new URL(window.location.href);url.searchParams.set('update',String(Date.now()));window.location.replace(url.href)
-  }, [])
-  return { build, status, check, reload, updating, availableBuild }
+    // A navigation request may be delayed or intercepted. Always recover the UI.
+    reloadTimer.current=window.setTimeout(cancelReload,5000)
+    const url=new URL(window.location.href)
+    url.searchParams.set('update',String(Date.now()))
+    // version.json and navigations are already network-first. Do not wait for SW registration.
+    try { window.location.replace(url.href) } catch { cancelReload() }
+  }, [cancelReload])
+  return { build, status, check, reload, updating, availableBuild, updateError, cancelReload }
 }

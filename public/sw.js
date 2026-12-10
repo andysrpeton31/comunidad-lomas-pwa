@@ -22,7 +22,11 @@ self.addEventListener('fetch', event => {
   if (!asset && request.mode !== 'navigate') return;
   event.respondWith((async () => {
     try {
-      const response = await fetch(request, {cache:request.mode==='navigate'?'no-store':'no-cache'});
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      let response;
+      try { response = await fetch(request, {cache:request.mode==='navigate'?'no-store':'no-cache',signal:controller.signal}); }
+      finally { clearTimeout(timer); }
       if (response.ok && response.type === 'basic') {
         const cache = await caches.open(CACHE);
         // Cache a canonical shell rather than accumulating update query variants.
