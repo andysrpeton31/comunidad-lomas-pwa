@@ -22,7 +22,7 @@
 :root input.text-field::placeholder{color:var(--primary-400);opacity:1}
 :root .kit-dropdown .kit-control:not(.is-filled){color:var(--primary-400)}
 :root .kit-dropdown .kit-control.is-filled{color:var(--primary);font-weight:400;background:#fff;border-width:1px}
-:root .kit-dropdown .kit-control .kit-icon{color:inherit}
+:root .kit-dropdown .kit-control .kit-icon{color:inherit;transform-box:view-box;transform-origin:50% 50%}
 :root .kit-dropdown .kit-control.is-open .kit-icon{transform:rotate(180deg)}
 :root .kit-dropdown .kit-control.is-open:not(.is-filled){color:var(--primary)}
 :root .kit-dropdown:not(.compact) .kit-control{padding-inline:var(--field-inline);gap:8px}
@@ -43,7 +43,7 @@
 :root :is(input.text-field:not(.text-field-embedded)[aria-invalid=true],.field-error input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control[aria-invalid=true],.field-error .kit-control){
  border:1px solid var(--kit-error);box-shadow:inset 0 0 0 1px var(--kit-error);outline:none;background:#fff;color:var(--primary);font-weight:400
 }
-:root :is(input.text-field:not(.text-field-embedded):disabled,.kit-dropdown .kit-control:disabled){background:var(--field-disabled-surface);border-color:var(--field-disabled-ink);box-shadow:none;color:var(--field-disabled-ink)}
+:root :is(input.text-field:not(.text-field-embedded):disabled,.kit-dropdown .kit-control:disabled){background:var(--field-disabled-surface);border-color:var(--field-disabled-ink);box-shadow:none;color:var(--field-disabled-ink);transition:none}
 :root .field-feedback{font-size:14px;font-weight:500;line-height:20px}
 :root .password-wrap input.text-field{padding-right:64px}
 :root .password-wrap:has(input[aria-invalid=true]) .visibility{color:var(--kit-error)}
