@@ -1,3 +1,4 @@
+import {MaterialIcon} from '../components/MaterialIcon'
 import {HomeShortcuts} from '../components/HomeShortcuts'
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent, type AnimationEvent } from 'react'
 import {SheetHandle} from '../components/SheetHandle'
@@ -73,7 +74,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const [favorites,setFavorites]=useState(readFavorites)
   const [editingShortcuts,setEditingShortcuts]=useState(false)
   useEffect(()=>{if(!favorites.length)setEditingShortcuts(false)},[favorites.length])
-  const [favoriteNotice,setFavoriteNotice]=useState<{title:string;saved:boolean}|null>(null)
+  const [favoriteNotice,setFavoriteNotice]=useState<{title:string;saved:boolean;removed?:string[];previous?:string[]}|null>(null)
   useEffect(()=>saveFavorites(favorites),[favorites])
   useEffect(()=>{if(!favoriteNotice)return;const timer=window.setTimeout(()=>setFavoriteNotice(null),3500);return()=>window.clearTimeout(timer)},[favoriteNotice])
   function changeFavorite(title:string,saved:boolean,notify=true){
@@ -81,6 +82,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
     setFavorites(old=>saved?[...old.filter(t=>t!==title),title]:old.filter(t=>t!==title))
     setFavoriteNotice(notify?{title,saved}:null)
   }
+  function removeShortcuts(titles:string[]){const removed=favorites.filter(title=>titles.includes(title));if(!removed.length)return;setFavorites(old=>old.filter(title=>!removed.includes(title)));setFavoriteNotice({title:removed[0],saved:false,removed,previous:favorites})}
+  function undoFavorite(){if(!favoriteNotice)return;if(favoriteNotice.removed&&favoriteNotice.previous){const previous=favoriteNotice.previous;setFavorites(old=>[...previous,...old.filter(title=>!previous.includes(title))]);setFavoriteNotice(null)}else changeFavorite(favoriteNotice.title,!favoriteNotice.saved,false)}
   const [sheet,setSheet]=useState<string|null>(null)
   const [sheetExpanded,setSheetExpanded]=useState(false)
   useEffect(()=>{if(!sheet)setSheetExpanded(false)},[sheet])
@@ -280,7 +283,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
       {showSuggestions&&<div className="home-suggestions" id="home-search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda">{suggestions.length?suggestions.map((item,i)=><button type="button" role="option" aria-selected={suggestionIndex===i} id={'home-suggestion-'+i} key={item.kind+item.key+item.title} tabIndex={-1} onPointerDown={e=>{if(e.pointerType==='mouse')e.preventDefault()}} onMouseDown={e=>e.preventDefault()} onClick={()=>chooseSuggestion(item)}>{item.kind==='category'&&<span className="home-suggestion-icon-tile" aria-hidden="true"><ExplorationIcon name={item.key}/></span>}<span className="home-suggestion-copy"><strong>{item.title}</strong><small>{item.kind==='category'?'Categoría':'Trámite'}</small></span><ExplorationIcon name="chevron" className="home-suggestion-chevron"/></button>):<p role="status">No encontramos coincidencias.</p>}</div>}
       </div>
       </div>
-      <HomeShortcuts items={favorites} editing={editingShortcuts} onToggle={()=>setEditingShortcuts(v=>!v)} onOpen={activateProcedure} onRemove={title=>changeFavorite(title,false)} onBrowse={showProcedures}/>
+      <HomeShortcuts items={favorites} editing={editingShortcuts} onToggle={()=>setEditingShortcuts(v=>!v)} onOpen={activateProcedure} onRemove={removeShortcuts} onBrowse={showProcedures}/>
       <h2 className="home-news-title">Destacados</h2>
       <div className="home-banners home-scroll" aria-label="Destacados">
         {banners.map(item=><button key={item.file} type="button" aria-label={item.title} className={'home-banner home-banner-'+item.file} onClick={()=>item.file==='agenda'?showAgenda():open(item.title)}><span className="home-banner-fallback" aria-hidden="true"><strong>{item.title}</strong><span>{item.file==='agenda'?'Descubrí las actividades':item.file==='coffee'?'Conocé el recorrido':'Descubrí las funciones'}</span></span><img src={(item.file==='agenda'?import.meta.env.BASE_URL+'agenda/banner.png':item.file==='coffee'?import.meta.env.BASE_URL+'agenda/coffee.png':assets+'cartelera-teatral.webp')+'?v='+encodeURIComponent(devBuild)} alt={item.title} decoding="async" onError={e=>{e.currentTarget.hidden=true}}/></button>)}
@@ -306,7 +309,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
           </section>
           <section className="home-tab-pane" data-tab-index="2" aria-label="Trámites" {...viewProps(2)}>
             <main className="home-procedures" data-node-id="1889:33764">
-              <div className="procedure-heading"><h1>¿Qué necesitás?</h1><div className="procedure-help" ref={favoriteHelpRef}><button type="button" className="procedure-help-trigger" aria-label="Cómo agregar favoritos" aria-expanded={favoriteHelp} aria-controls={favoriteHelp?'procedure-favorite-help':undefined} onClick={()=>setFavoriteHelp(v=>!v)}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18v-2.5c0-1.5-3.5-3.2-3.5-7a6.5 6.5 0 0 1 13 0c0 3.8-3.5 5.5-3.5 7V18ZM9 21h6M12 1v1M2 8H1M23 8h-1M3.5 2.5 5 4M20.5 2.5 19 4"/></svg></button>{favoriteHelp&&<div className="procedure-help-popover" style={{left:favoriteHelpPosition.left,'--help-arrow-x':favoriteHelpPosition.arrow+'px'} as React.CSSProperties} id="procedure-favorite-help" role="region" aria-label="Ayuda sobre favoritos"><p>Deslizá un trámite hacia la derecha para agregarlo a favoritos.</p><div className="favorite-help-demo" aria-label="Demostración animada: deslizá DNI hacia la derecha"><div className="favorite-help-rear"><span className="favorite-help-outline"><FavoriteIcon/></span><span className="favorite-help-filled"><FavoriteIcon filled/></span></div><div className="favorite-help-card"><strong>DNI</strong><span className="favorite-help-marker"><FavoriteIcon filled/></span></div></div></div>}</div></div>
+              <div className="procedure-heading"><h1>¿Qué necesitás?</h1><div className="procedure-help" ref={favoriteHelpRef}><button type="button" className="procedure-help-trigger" aria-label="Cómo agregar favoritos" aria-expanded={favoriteHelp} aria-controls={favoriteHelp?'procedure-favorite-help':undefined} onClick={()=>setFavoriteHelp(v=>!v)}><MaterialIcon name="lightbulb"/></button>{favoriteHelp&&<div className="procedure-help-popover" style={{left:favoriteHelpPosition.left,'--help-arrow-x':favoriteHelpPosition.arrow+'px'} as React.CSSProperties} id="procedure-favorite-help" role="region" aria-label="Ayuda sobre favoritos"><p>Deslizá un trámite hacia la derecha para agregarlo a favoritos.</p><div className="favorite-help-demo" aria-label="Demostración animada: deslizá DNI hacia la derecha"><div className="favorite-help-rear"><span className="favorite-help-outline"><FavoriteIcon/></span><span className="favorite-help-filled"><FavoriteIcon filled/></span></div><div className="favorite-help-card"><strong>DNI</strong><span className="favorite-help-marker"><FavoriteIcon filled/></span></div></div></div>}</div></div>
               <div className="procedure-search-controls">
                 <form className="home-search" onSubmit={e=>e.preventDefault()}><input type="search" value={procedureQuery} onChange={e=>changeProcedureQuery(e.target.value)} placeholder="¿Qué estás buscando?" aria-label="Buscar trámites"/><button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt=""/></button></form>
                 <div className="procedure-filters"><Dropdown compact label="Tipo de trámite" placeholder="Tipo de trámite" value={typeFilter} options={['Agenda','Turnos','Cursos'].map(value=>({value,label:value}))} onChange={changeProcedureType}/></div>
@@ -335,7 +338,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
       {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={28} height={28} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
     </nav>
     {backNotice&&<div className="favorite-toast" role="status"><span>Presioná Atrás otra vez para salir.</span></div>}
-    {favoriteNotice&&!backNotice&&<div className="favorite-toast" role="status"><span>{favoriteNotice.saved?'Agregado a favoritos':'Eliminado de favoritos'}</span><button type="button" onClick={()=>changeFavorite(favoriteNotice.title,!favoriteNotice.saved,false)}>Deshacer</button></div>}
+    {favoriteNotice&&!backNotice&&<div className="favorite-toast" role="status"><span>{favoriteNotice.saved?'Agregado a favoritos':(favoriteNotice.removed?.length??0)>1?'Accesos directos eliminados':'Eliminado de favoritos'}</span><button type="button" onClick={undoFavorite}>Deshacer</button></div>}
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className={'home-sheet'+(sheetExpanded?' is-expanded':'')} role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
         <SheetHandle onClose={close} onExpand={()=>setSheetExpanded(v=>!v)}/><div className="home-sheet-heading"><h2>{sheet}</h2></div>

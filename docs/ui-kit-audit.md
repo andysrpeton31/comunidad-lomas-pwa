@@ -209,3 +209,6 @@ Causa de CC0: offsets top/right residuales en la X relativa. Se consolidan regla
 
 ## Recuperación de actualización
 844 publicó correctamente; Chrome observado en splash EDE. Actualización no espera registro SW, navega inmediatamente con URL única, watchdog 5s para recuperar pantalla original sin desmontar Home ni perder estado, mensaje de error y nueva comprobación. SW limita fetch a 4.5s para evitar navegación indefinida. Splash inicial conserva transición a los 1.4s y fallback si almacenamiento inaccesible. Test de navegación demorada y recuperación en 393px. No se borran datos ni caché manualmente. Causa exacta de la navegación bloqueada no se puede demostrar sin consola del navegador.
+
+## Accesos directos · eliminación por lotes
+Selección temporal mediante X Material Icons; tarjeta marcada con borde/texto/iconos Red600 (#dc2626, mismo fallback existente), fondo rojo suave. No se toca almacenamiento hasta confirmar con tachito rojo Material Icons; tocar X nuevamente desmarca. Deshacer restaura selección eliminada y orden anterior. Salir de edición descarta marcas. Lápiz, tachito, X y lamparita outline usan SVG Material Icons locales (sin font ni red). Prueba de selección reversible, persistencia diferida, borrado múltiple, deshacer y color/centrado.

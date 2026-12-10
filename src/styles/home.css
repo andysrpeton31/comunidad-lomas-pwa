@@ -412,4 +412,8 @@
 .shortcut-remove:before{content:'';position:absolute;inset:-12px -8px}
 .shortcut-edit:focus-visible,.shortcut-remove:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
 
-.shortcut-remove svg,.shortcut-check-icon{display:block;flex:none;margin:0}
+.material-icon{display:block;flex:none;margin:0}
+.shortcut-edit.shortcut-delete-confirm{color:var(--red-600)}
+.home-content .home-quick-section .favorite-card.shortcut-marked{border-color:var(--red-600);color:var(--red-600);background:#fff0f0}
+.home-content .favorite-card.shortcut-marked .shortcut-remove{color:var(--red-600)}
+.home-content .favorite-card.shortcut-marked>.exploration-icon{filter:brightness(0) saturate(100%) invert(21%) sepia(93%) saturate(2859%) hue-rotate(348deg) brightness(87%) contrast(101%)}

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 /* Figma design tokens. Montserrat Variable is the approved provisional substitute for Gotham. */
-:root{--font-family:'Montserrat Variable',Montserrat,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:16px}
+:root{--font-family:'Montserrat Variable',Montserrat,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--red-600:#dc2626;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:16px}
 /* Suppress the browser's native rectangular touch flash; keep keyboard focus indicators. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body,#root{margin:0;width:100%;max-width:100%;min-width:0;overflow-x:clip;overscroll-behavior-x:none}
