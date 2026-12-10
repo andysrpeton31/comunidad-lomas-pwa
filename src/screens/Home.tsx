@@ -34,7 +34,7 @@ function Pic({name,size=24,className=''}:{name:string;size?:number;className?:st
 // Original Iconly Regular Light Profile, COMPONENTES 281:7048.
 function UserIcon(){return <img className="home-user-icon" src={import.meta.env.BASE_URL+'ui-kit/profile-outline.svg'} width={24} height={24} alt="" aria-hidden="true"/>}
 
-export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
+export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;onCloseDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
   const {tab,side,profileOpen,agendaOpen,profilePage,bookingPage,motion,revision,pending}=navigation
   const [agendaPage,setAgendaPage]=useState<AgendaPage>('landing')
@@ -186,6 +186,33 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     if(tab===1&&bookingPage!=='gestiones'){if(bookingPage==='reportIdentity'||bookingPage==='reportConfirmed'){showHome();return}const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',reportCategory:'reportIdentity',reportLocation:'reportCategory',reportDetails:'reportLocation',cancel:'detail'};if(['rules','categories','sports','health'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
+  const [backNotice,setBackNotice]=useState(false)
+  const backAction=useRef<()=>boolean>(()=>false)
+  const lastRootBack=useRef(0)
+  backAction.current=()=>{
+    const dialog=document.querySelector<HTMLDialogElement>('dialog[open]')
+    if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return true}
+    if(devOpen){onCloseDev();return true}
+    if(sheet){close();return true}
+    if(showSuggestions){setSearchFocused(false);setSuggestionIndex(-1);homeSearchRef.current?.blur();return true}
+    if(tab!==0||profileOpen||agendaOpen||desiredSide){goBack();return true}
+    return false
+  }
+  useEffect(()=>{
+    const marker='lomasBackGuard'
+    const base={...history.state,[marker]:'base'}
+    if(history.state?.[marker]!=='guard'){history.replaceState(base,'');history.pushState({...base,[marker]:'guard'},'')}
+    function onPop(){
+      if(history.state?.[marker]!=='base')return
+      const handled=backAction.current()
+      if(!handled&&Date.now()-lastRootBack.current<2000&&lastRootBack.current>0){lastRootBack.current=0;setBackNotice(false);history.back();return}
+      history.pushState({...history.state,[marker]:'guard'},'')
+      if(handled){lastRootBack.current=0;setBackNotice(false)}else{lastRootBack.current=Date.now();setBackNotice(true)}
+    }
+    window.addEventListener('popstate',onPop)
+    return()=>window.removeEventListener('popstate',onPop)
+  },[])
+  useEffect(()=>{if(!backNotice)return;const timeout=window.setTimeout(()=>setBackNotice(false),2000);return()=>window.clearTimeout(timeout)},[backNotice])
   function submitSearch(value:string){setSearchFocused(false);setSuggestionIndex(-1);showProcedures();setProcedureQuery(value.trim())}
   function chooseSuggestion(item:SearchSuggestion){setSearchFocused(false);setSuggestionIndex(-1);setQuery(item.title);if(item.kind==='category')showCategory(item.key);else submitSearch(item.title)}
   function search(e:{preventDefault:()=>void}){e.preventDefault();if(showSuggestions&&suggestionIndex>=0&&suggestions[suggestionIndex])chooseSuggestion(suggestions[suggestionIndex]);else submitSearch(query)}
@@ -287,7 +314,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(var(--app-gutter) + (100% - 2 * var(--app-gutter)) * '+((tab+.5)/4)+')'}}/>
       {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={28} height={28} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
     </nav>
-    {favoriteNotice&&<div className="favorite-toast" role="status"><span>{favoriteNotice.saved?'Agregado a favoritos':'Eliminado de favoritos'}</span><button type="button" onClick={()=>changeFavorite(favoriteNotice.title,!favoriteNotice.saved,false)}>Deshacer</button></div>}
+    {backNotice&&<div className="favorite-toast" role="status"><span>Presioná Atrás otra vez para salir.</span></div>}
+    {favoriteNotice&&!backNotice&&<div className="favorite-toast" role="status"><span>{favoriteNotice.saved?'Agregado a favoritos':'Eliminado de favoritos'}</span><button type="button" onClick={()=>changeFavorite(favoriteNotice.title,!favoriteNotice.saved,false)}>Deshacer</button></div>}
     {sheet&&<div className="home-overlay" onClick={close}>
       <section ref={sheetRef} tabIndex={-1} className="home-sheet" role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
         <div className="home-sheet-heading"><h2>{sheet}</h2><button className="text-button" type="button" onClick={close} aria-label="Cerrar">✕</button></div>

@@ -65,11 +65,8 @@ export function Reservations({page,onNavigate,onHome,onBrowse}:{page:BookingPage
   const [bookings,setBookings]=useState(load)
   const [reports,setReports]=useState(loadReports)
   const [reportId,setReportId]=useState('')
-  const [reportSession,setReportSession]=useState(0)
   const reportFlowPages=['reportIdentity','reportCategory','reportLocation','reportDetails','reportConfirmed']
   const inReportFlow=reportFlowPages.includes(page)
-  const wasReportFlow=useRef(false)
-  useEffect(()=>{if(inReportFlow&&!wasReportFlow.current)setReportSession(n=>n+1);wasReportFlow.current=inReportFlow},[inReportFlow])
   const [managementTab,setManagementTab]=useState<'active'|'history'>('active')
   const [now,setNow]=useState(Date.now)
   useEffect(()=>{const t=window.setInterval(()=>setNow(Date.now()),30000);const refresh=()=>setNow(Date.now());window.addEventListener('focus',refresh);return()=>{window.clearInterval(t);window.removeEventListener('focus',refresh)}},[])
@@ -117,7 +114,7 @@ export function Reservations({page,onNavigate,onHome,onBrowse}:{page:BookingPage
   }
   function showDetail(b:Booking){setDetailId(b.id);onNavigate('detail')}
   function cancelBooking(){if(!active||bookingStatus(active)!=='active')return;save(bookings.map(b=>b.id===active.id?{...b,status:'cancelled'}:b));localStorage.setItem(LOCK,String(Date.now()+72*3600000));setToast('Cancelaste tu reserva.');setManagementTab('history');onNavigate('gestiones')}
-  if(inReportFlow)return <ReportFlow key={reportSession} page={page as ReportPage} onNavigate={onNavigate} onHome={onHome} onComplete={(report:LocalReport)=>{setReports(loadReports());setReportId(report.id);setManagementTab('active')}} onDetail={()=>onNavigate('reportDetail')}/>
+  if(inReportFlow)return <ReportFlow page={page as ReportPage} onNavigate={onNavigate} onHome={onHome} onComplete={(report:LocalReport)=>{setReports(loadReports());setReportId(report.id);setManagementTab('active')}} onDetail={()=>onNavigate('reportDetail')}/>
   const name=page==='gestiones'?'Mis gestiones':page==='detail'?'Resumen de gestión':page==='reportDetail'?'Detalle de la gestión':page==='cancel'?'Cancelar reserva':title
   return <main className="booking-content" data-node-id={page==='guests'?(players===4?(validGuests?'1694:28119':'1694:28091'):(validGuests?'1694:28073':'1694:28056')):page==='schedule'?(!dayAvailable?'1694:28025':court?'1694:28006':selected?(availableCourts.length===1?'1694:27988':'1694:27972'):'1694:27960'):nodeIds[page]}>
     {page!=='confirmed'&&page!=='gestiones'&&<h1>{name}</h1>}

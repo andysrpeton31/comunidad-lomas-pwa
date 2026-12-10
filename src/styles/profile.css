@@ -135,7 +135,11 @@
 .account-new .account-identity{min-height:116px;align-items:flex-start}
 .account-new .account-identity>div{flex:1;gap:8px}
 .account-new .account-email{color:var(--primary)}
-.account-new .account-card-icon{background:none}
+.account-new .account-card-icon,.profile-main .account-card-icon,.account-manage .account-card-icon{background:var(--primary-50);width:40px;height:40px;border-radius:8px}
+.profile-main .account-card-icon>.exploration-icon,.account-manage .account-card-icon>.exploration-icon{width:24px;height:24px;object-fit:contain}
+.account-manage .account-delete .account-card-icon{background:#fff0f0}
+.profile-app-version>strong{min-width:0;flex:1}
+.profile-app-version>span{font-size:14px;overflow-wrap:anywhere;max-width:42%;text-align:right}
 .account-new .account-shortcuts{border:0;gap:12px}
 .account-new .account-shortcuts .account-card{border:1px solid #dceafa;min-height:156px;gap:8px}
 .account-new .account-card strong,.account-manage .account-card strong{font-weight:500;line-height:20px}
