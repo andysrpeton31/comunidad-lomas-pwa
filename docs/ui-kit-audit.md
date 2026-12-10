@@ -251,3 +251,6 @@ Referencia exacta: https://santiagom96.github.io/mlz-muni/ui-kit-andy/componente
 
 ## Corrección de publicación e iconografía de búsqueda
 A90 compiló pero falló en test de viewport por sombra interpolada prácticamente invisible (0.00121342px inset) al medir durante transición a disabled. Disabled no anima; fixture comprueba estados finales sin transición. Se mantienen todas las pruebas. Lupa search y lightbulb_circle oficiales de Google Material Symbols Outlined 400, SVG locales de google/material-design-icons. Chevron DEV 24×24, transform-box view-box y origen 50% 50%, abajo/cerrado arriba/abierto, prueba posición y ángulo. Notas acumuladas desde última versión publicada 6CC para evitar omitir cambios pendientes.
+
+## Corrección de regresiones de iconografía
+Se restauran los activos originales public/explorations/back.png y public/castration/dog.png y cat.png. Se conservan los 48 px y el estado seleccionado blanco de los pictogramas de especie; resumen, ticket y detalle muestran la especie correspondiente, no la huella genérica. Sexo y demás iconos UI mantienen Material Symbols Outlined wght 400. Navbar y campana no cambian. Se conservan los cambios de búsqueda, tooltip, inputs y chevron DEV.
