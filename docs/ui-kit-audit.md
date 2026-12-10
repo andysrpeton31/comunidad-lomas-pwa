@@ -134,3 +134,6 @@ Las sugerencias de trámites usan el icono de documento (doc.png) del kit existe
 
 ## Home · margen superior
 Margen superior de bienvenida igual al gutter lateral de 16 px, mediante --home-gutter. Se conservan separación vertical de 24 px entre secciones y padding inferior de 32 px. Prueba de geometría agregada.
+
+## Home · sugerencias y limpieza de búsqueda
+Trámites sin icono inicial; categorías conservan icono propio y ambos conservan chevrón. Input Home: lupa solo vacío, Material Close SVG 24 px rojo (--red-600 con respaldo #dc2626) al escribir; oculta cancelación nativa del navegador, limpia consulta y sugerencias y devuelve foco. Enter sigue ejecutando búsqueda, respetando sugerencia activa y composición de texto. No se cambia el buscador de Trámites ni favoritos. Pruebas de iconografía, limpieza y Enter actualizadas.

@@ -332,3 +332,9 @@
 .home-suggestions small{font-size:12px;line-height:16px;color:#555}
 .home-suggestions>button>.home-suggestion-chevron{width:16px;height:16px;flex:0 0 16px}
 .home-suggestions>p{margin:0;padding:8px;font-size:14px;color:#555}
+
+/* Home search: only one trailing action; suppress browser-native cancel glyph. */
+.home-welcome-module .home-search input::-webkit-search-cancel-button,.home-welcome-module .home-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.home-welcome-module .home-search input{appearance:none;-webkit-appearance:none}
+.home-welcome-module .home-search .home-search-clear{color:var(--red-600,#dc2626)}
+.home-search-clear svg{display:block;width:24px;height:24px;flex:none}
