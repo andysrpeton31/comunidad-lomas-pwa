@@ -61,6 +61,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   },[motion,revision])
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
+  const [homeCategoriesExpanded,setHomeCategoriesExpanded]=useState(false)
   const [favorites,setFavorites]=useState(readFavorites)
   const [favoriteNotice,setFavoriteNotice]=useState<{title:string;saved:boolean}|null>(null)
   useEffect(()=>saveFavorites(favorites),[favorites])
@@ -217,14 +218,16 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
 
           <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" {...viewProps(0)}>
             <main className="home-content">
-      <h1 className="home-welcome">¡Hola, {firstName}!</h1>
+      <div className="home-welcome-module">
+      <div className="home-welcome-copy"><h1 className="home-welcome">¡Hola, {firstName}!</h1><p>¿En qué podemos ayudarte?</p></div>
       <form className={'home-search'+(query.trim()?' is-filled':'')} onSubmit={search}>
         <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
+      </div>
       <section className="home-quick-section"><div className="home-section-heading"><h2>Favoritos</h2><p>Accedé rápido a tus trámites favoritos.</p></div>{favorites.length?<div className="home-quick-grid" aria-label="Favoritos desplazables">{favorites.map(title=><button key={title} type="button" className="home-quick-card favorite-card" aria-label={title} onClick={()=>activateProcedure(title)}><ExplorationIcon name={favoriteIcon(title)}/><span className="favorite-card-label">{title}</span><span className="favorite-card-marker" aria-hidden="true"><FavoriteIcon filled/></span></button>)}</div>:<button type="button" className="favorite-empty" onClick={()=>showProcedures()}><FavoriteIcon/><span><strong>Agregá tus favoritos</strong><small>Deslizá un trámite hacia la derecha para guardarlo acá.</small></span><ExplorationIcon name="chevron"/></button>}</section>
       <button type="button" className="home-report-card" onClick={()=>open('Reporte vecinal')}><span className="home-report-icon"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M26 13c0 7-10 15-10 15S6 20 6 13a10 10 0 0 1 20 0Z"/><path d="M16 8v6"/><circle cx="16" cy="17.5" r=".9" fill="currentColor" stroke="none"/></svg></span><span className="home-report-copy"><strong>Reporte vecinal</strong><span>Informá problemas en tu barrio.</span></span><ExplorationIcon name="chevron" className="home-report-chevron"/></button>
-      <section className="home-category-section"><div className="home-section-heading"><h2>Categorías</h2></div><div className="home-category-grid">{categories.map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><ExplorationIcon name={icon} className="home-category-icon"/><span className="home-category-label">{label}</span><ExplorationIcon name="chevron" className="home-category-chevron"/></button>)}</div></section>
+      <section className="home-category-section"><div className="home-section-heading"><h2>Categorías</h2></div><div className="home-category-grid">{categories.slice(0,4).map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><ExplorationIcon name={icon} className="home-category-icon"/><span className="home-category-label">{label}</span><ExplorationIcon name="chevron" className="home-category-chevron"/></button>)}<div id="home-extra-categories" className={'home-category-expansion'+(homeCategoriesExpanded?' is-expanded':'')} inert={!homeCategoriesExpanded} aria-hidden={!homeCategoriesExpanded}><div className="home-category-extra-list">{categories.slice(4).map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><ExplorationIcon name={icon} className="home-category-icon"/><span className="home-category-label">{label}</span><ExplorationIcon name="chevron" className="home-category-chevron"/></button>)}</div></div></div><button type="button" className="home-category-toggle" aria-expanded={homeCategoriesExpanded} aria-controls="home-extra-categories" onClick={()=>setHomeCategoriesExpanded(v=>!v)}>{homeCategoriesExpanded?'Ver menos':'Ver todas las categorías'}<ExplorationIcon name="chevron" className={'home-category-toggle-chevron'+(homeCategoriesExpanded?' is-expanded':'')}/></button></section>
       <h2 className="home-news-title">Destacados</h2>
       <div className="home-banners home-scroll" aria-label="Destacados">
         {banners.map(item=><button key={item.file} type="button" className="home-banner" onClick={()=>item.file==='agenda'?showAgenda():open(item.title)}><img src={item.file==='agenda'?import.meta.env.BASE_URL+'agenda/banner.png':item.file==='coffee'?import.meta.env.BASE_URL+'agenda/coffee.png':item.file==='theater'?assets+'cartelera-teatral.webp':assets+item.file+'.png'} alt={item.title}/></button>)}

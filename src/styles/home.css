@@ -290,3 +290,20 @@
 .home-report-copy>span{font-size:14px;line-height:20px;font-weight:400}
 .home-report-chevron{width:24px;height:24px;flex:0 0 24px;filter:brightness(0) invert(1)}
 @media(max-width:350px){.home-content .home-category-grid button{font-size:12px;line-height:16px;padding:8px 6px;gap:4px}}
+
+/* Home welcome and expandable full-width category list. */
+.home-content .home-welcome-module{box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:16px;background:var(--primary-100,#dcebf5);border-radius:16px;min-width:0}
+.home-welcome-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.home-welcome-copy p{margin:0;font-size:14px;line-height:20px;color:var(--primary)}
+.home-welcome-module .home-search{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0 16px;background:#fff;border:1px solid #d1dfe9;border-radius:16px}
+.home-content .home-category-section{gap:8px}
+.home-content .home-category-section .home-section-heading{margin-bottom:8px}
+.home-content .home-category-grid{display:flex;flex-direction:column;gap:8px;min-width:0}
+.home-content .home-category-grid button{width:100%;min-height:56px;padding:12px;gap:8px;font-size:14px;line-height:18px}
+.home-category-expansion{display:grid;grid-template-rows:0fr;transition:grid-template-rows 240ms ease;margin-top:-8px;min-width:0}
+.home-category-expansion.is-expanded{grid-template-rows:1fr;margin-top:0}
+.home-category-extra-list{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.home-content .home-category-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:8px 16px;background:transparent;border:0;color:var(--primary);font-size:14px;line-height:20px;font-weight:500}
+.home-category-toggle-chevron{width:16px;height:16px;flex:0 0 16px;transform:rotate(90deg);transition:transform 240ms ease}
+.home-category-toggle-chevron.is-expanded{transform:rotate(-90deg)}
+@media(prefers-reduced-motion:reduce){.home-category-expansion,.home-category-toggle-chevron{transition:none}}
