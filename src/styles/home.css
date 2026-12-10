@@ -346,3 +346,13 @@
 .home-content .home-category-grid button{padding:12px;gap:8px}
 .home-sheet{padding-top:0;max-height:92%;overflow-y:auto;gap:16px}
 .home-sheet.is-expanded{min-height:min(85dvh,100%)}
+
+/* Favorite swipe: permanent title slot and gesture-linked scale. */
+.procedure-item-title-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.procedure-favorite-slot{display:flex;flex:0 0 24px;width:24px;height:24px;align-items:center;justify-content:center}
+.procedure-swipe .procedure-swipe-star .favorite-icon,.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon{transform:scale(var(--swipe-star-scale,1));transition:transform 640ms cubic-bezier(.42,0,.22,1)}
+.procedure-swipe.is-dragging .procedure-swipe-star .favorite-icon{transition:none}
+.home-procedures .procedure-category-card .procedure-swipe-button,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:transform 640ms cubic-bezier(.42,0,.22,1)}
+.home-procedures .procedure-swipe.is-dragging .procedure-swipe-button{transition:none}
+.procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:scale(1);transition:transform 640ms cubic-bezier(.42,0,.22,1)}
+@media(prefers-reduced-motion:reduce){.procedure-swipe .procedure-swipe-star .favorite-icon,.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon,.procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:none;transition:none}.home-procedures .procedure-category-card .procedure-swipe-button,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}

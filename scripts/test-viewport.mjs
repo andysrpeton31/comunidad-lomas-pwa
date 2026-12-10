@@ -83,6 +83,7 @@ try{
     return Math.max(20,Math.min(innerHeight-20,start))
    })
    const x=width-24
+   const beforeTitle=await locator.locator('.procedure-item-title-text').evaluate(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height])
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
    for(let step=1;step<=5;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-(width-48)*step/5,y}]})
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
@@ -312,13 +313,14 @@ try{
    for(let step=1;step<=8;step++){
     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+distance*step/8,y:y+vertical*step/8}]})
     await page.waitForTimeout(16)
+    if(verifyStar&&step===4){const scale=await locator.locator('..').locator('.procedure-swipe-reveal svg').evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a);assert.ok(scale>1&&scale<1.12,'Star grows before threshold: '+scale)}
    }
    if(verifyStar){
     const row=locator.locator('..')
     assert.equal(await row.getAttribute('data-swipe'),distance>0?'right':'left','Gesture should move '+await locator.getAttribute('aria-label'))
     assert.ok(await row.evaluate(el=>el.classList.contains('is-armed')),'Gesture should reach threshold')
     assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Star preview must change before release')
-    await page.waitForFunction(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.abs(m.a-1.2)<.025},await row.locator('.procedure-swipe-reveal svg').elementHandle(),{timeout:1500})
+    await page.waitForFunction(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.abs(m.a-1.125)<.025},await row.locator('.procedure-swipe-reveal svg').elementHandle(),{timeout:1500})
    }
    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
    if(verifyStar){
@@ -326,13 +328,14 @@ try{
     assert.ok(await row.evaluate(el=>el.classList.contains('is-confirming')),'Confirmation remains visible after release')
     assert.equal(await row.locator('.procedure-swipe-reveal svg').getAttribute('fill'),distance>0?'currentColor':'none','Confirmation keeps final star')
     assert.equal(await row.locator('.procedure-swipe-reveal').evaluate(el=>el.classList.contains('is-filled')),distance>0)
-    assert.equal(await locator.evaluate(el=>getComputedStyle(el).transitionDuration),'0.42s')
+    assert.equal(await locator.evaluate(el=>getComputedStyle(el).transitionDuration),'0.64s')
     await page.waitForFunction(el=>el.classList.contains('is-returning'),await row.elementHandle(),{timeout:2000})
-    assert.equal(await row.locator('.procedure-swipe-reveal svg').evaluate(el=>getComputedStyle(el).transitionDuration),'0.42s')
+    assert.equal(await row.locator('.procedure-swipe-reveal svg').evaluate(el=>getComputedStyle(el).transitionDuration),'0.64s')
     await page.waitForFunction(el=>!el.classList.contains('is-confirming'),await row.elementHandle(),{timeout:2000})
     assert.ok(await row.locator('.procedure-swipe-reveal svg').evaluate(el=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).a-1)<.025),'Star settles to 100%')
     assert.equal(await locator.locator('..').getAttribute('data-swipe'),'none')
-   }else await page.waitForTimeout(450)
+    assert.deepEqual(await locator.locator('.procedure-item-title-text').evaluate(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height]),beforeTitle)
+   }else await page.waitForTimeout(680)
   }
   const favoriteNames=['Hospital de animales','Reserva de cancha de pádel','Cursos de oficios','Agenda de la Comunidad']
   await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),28)

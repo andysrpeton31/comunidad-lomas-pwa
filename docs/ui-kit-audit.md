@@ -167,3 +167,6 @@ Se elimina el contenedor blanco general. Cada resultado es una tarjeta blanca in
 
 ## Reporte vecinal · refinamientos
 Dropdown calcula altura natural desde filas reales, separaciones, grabber, header y safe area; tres opciones sin scroll cuando caben, listas extensas limitadas al viewport y ampliables. Paso 3: título Ubicación verificada fuera de tarjeta, dirección izquierda, Cambiar como enlace visual, mapa al 40% a derecha y sin márgenes internos; Albarracín usa imagen ilustrativa local identificada como referencia, Las Heras usa tiles del CGM. No hay geocodificación real. Paso 4: grip propio dentro del textarea, separado de curva, arrastre vertical y flechas de teclado. Pruebas agregadas. Versión anterior publicada con éxito.
+
+## Favoritos · gesto continuo
+Reserva permanente de 24 px para indicador junto al título, incluso sin favorito, sin reflujo al cambiar. Escala del icono posterior interpolada linealmente de 100% a 120% entre 0 y 96 px de arrastre; relleno y fondo cambian a 48 px (50%). Confirmación 140 ms y retorno 640 ms con curva cubic-bezier(.42,0,.22,1), aceleración y desaceleración; vuelve a 100%. Pruebas de escala antes del umbral y estabilidad de ancho/alto del título. Versión anterior 34cf0a4 publicada con éxito.
