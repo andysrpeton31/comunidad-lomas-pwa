@@ -155,3 +155,6 @@ Favoritos de 64 px de alto, texto máximo 152 px, hasta dos líneas balanceadas,
 
 ## Reportes vecinales · identificación de prueba
 Paso 1 comienza con los cinco campos vacíos. Botón DEV · Completar datos de ejemplo reutiliza estilo de invitados de pádel y carga nombre, apellido, DNI demo, teléfono ficticio de diez dígitos y correo .invalid. Continuar se habilita con datos válidos; también admite completar manualmente. Prueba comprueba campos iniciales, estado disabled, autocompletado y avance. No se persiste identidad. Versión anterior 844e3e4 publicada exitosamente; el teléfono obligatorio estaba vacío de inicio.
+
+## Herramientas DEV · drawer fijo
+IBM Plex Mono (Google Fonts, fallback monospace) exclusivamente dentro de dev-sheet. Header y panel de actualización siempre visibles, estado centrado, botón 56 px. Solo .dev-scroll desplaza credenciales, acciones y diagnósticos. Drawer 90% hasta 760 px, 16 px márgenes y gaps, botones envueltos con borde primario/radio16, alto mínimo56, texto14. Se mantiene funcionalidad y accesibilidad existentes. Prueba de scroll y posición del panel agregada. Versión anterior 328672b publicada correctamente.

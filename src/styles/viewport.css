@@ -97,3 +97,6 @@ button{touch-action:manipulation}
 .agenda-filter-sheet.kit-sheet{padding-inline:var(--app-gutter)}
 .agenda-search-controls .home-search button>.agenda-icon,.agenda-filter-trigger .agenda-icon{width:24px;height:24px}
 .home-quick-section .home-quick-grid{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+
+/* Keep DEV header and update controls outside the only scrolling region. */
+.app-shell .dev-overlay>.dev-sheet{height:min(90%,760px);max-height:90%;overflow:hidden;padding-top:16px;padding-bottom:0;gap:16px}

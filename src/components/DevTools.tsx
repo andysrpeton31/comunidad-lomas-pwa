@@ -50,6 +50,11 @@ export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLog
     {open && <div className="dev-overlay" onClick={()=>onClose()}>
       <section ref={dialogRef} tabIndex={-1} className="dev-sheet" role="dialog" aria-modal="true" aria-label="Herramientas DEV" onClick={e=>e.stopPropagation()}>
         <div className="dev-head"><div><strong>Herramientas DEV</strong><small>Entorno de prueba · {build}</small></div><button className="text-button" onClick={()=>onClose()} aria-label="Cerrar">✕</button></div>
+        <div className="dev-update-panel">
+        <button className="primary" disabled={status==='checking'} onClick={status==='available'?reload:check}>{status==='available'?'Actualizar aplicación':'Buscar actualización'}</button>
+        <small role="status">{{idle:'Comprobación automática activa.',checking:'Comprobando…',current:'Estás en la última versión.',available:'Nueva versión disponible.',error:'No se pudo comprobar la versión.',local:'Desarrollo local.'}[status]}</small>
+        </div>
+        <div className="dev-scroll">
         <p className="dev-notice">Solo datos ficticios. Esta aplicación no valida identidades ni envía correos reales.</p>
         <div className="dev-credentials"><span>DNI <b>{DEMO.dni}</b></span><span>Contraseña <b>{DEMO.password}</b></span><span>Código <b>{DEMO.code}</b></span></div>
         <div className="dev-actions">
@@ -76,8 +81,7 @@ export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLog
           <small>Después de recargar, cerrá la app y volvé a abrirla desde el icono. No hace falta borrar datos.</small>
         </section>}
         {notificationStatus&&<p className="dev-notification-status" role="status">{notificationStatus}</p>}
-        <button className="primary" disabled={status==='checking'} onClick={status==='available'?reload:check}>{status==='available'?'Actualizar aplicación':'Buscar actualización'}</button>
-        <small role="status">{{idle:'Comprobación automática activa.',checking:'Comprobando…',current:'Estás en la última versión.',available:'Nueva versión disponible.',error:'No se pudo comprobar la versión.',local:'Desarrollo local.'}[status]}</small>
+        </div>
       </section>
     </div>}
   </>

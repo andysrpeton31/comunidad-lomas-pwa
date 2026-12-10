@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 /* Figma design tokens. Montserrat Variable is the approved provisional substitute for Gotham. */
 :root{--font-family:'Montserrat Variable',Montserrat,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:16px}
 /* Suppress the browser's native rectangular touch flash; keep keyboard focus indicators. */
@@ -178,3 +179,24 @@ img{max-width:100%}
 .profile-cuil input{min-width:0}
 @media(max-width:320px){.auth-frame,.profile-content,.booking-content,.home-content,.home-procedures{padding-inline:16px}.home-scroll{margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}.booking-hour-grid button{font-size:11px}.profile-cuil .kit-select{padding-inline:4px}.profile-cuil input{padding-inline:4px}.account-link{gap:6px}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* DEV-only typography and fixed update panel. */
+.dev-sheet{font-family:'IBM Plex Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace;display:flex;flex-direction:column;gap:16px;overflow:hidden;min-height:0;padding-top:16px;padding-bottom:0}
+.dev-sheet *{font-family:inherit}
+.dev-head{flex:0 0 auto;gap:16px;min-width:0;font-size:20px;line-height:28px}
+.dev-head small{font-size:12px;line-height:16px;margin-top:4px}
+.dev-head .text-button{font-size:24px;min-width:40px;min-height:40px}
+.dev-update-panel{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #dceafa;border-radius:16px;background:var(--primary-50);min-width:0}
+.dev-update-panel>.primary{width:100%;min-height:56px;font-size:16px;line-height:24px;font-weight:500;border-radius:16px}
+.dev-update-panel>small{display:block;text-align:center;font-size:12px;line-height:18px;color:var(--primary);overflow-wrap:anywhere}
+.dev-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));scrollbar-width:none}
+.dev-scroll::-webkit-scrollbar{display:none}
+.dev-scroll>*{flex-shrink:0;min-width:0}
+.dev-notice{font-size:14px;line-height:20px;margin:0}
+.dev-credentials{gap:8px;padding:16px;border-radius:16px;font-size:14px;line-height:20px;background:var(--primary-50)}
+.dev-credentials span{gap:8px;flex-wrap:wrap}
+.dev-actions{display:grid;gap:16px}
+.dev-actions button{min-height:56px;padding:16px;border:1px solid var(--primary);border-radius:16px;color:var(--primary);background:#fff;font-size:14px;line-height:20px;gap:8px;font-weight:500}
+.dev-actions button>span{font-size:24px;line-height:24px;flex:none}
+.dev-scroll .dev-icon-report,.dev-scroll .dev-notification-status{padding:16px;border-radius:16px;gap:16px}
+.dev-scroll .dev-layout-report{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
