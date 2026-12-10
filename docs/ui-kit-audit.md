@@ -227,3 +227,6 @@ Se sustituye la lamparita anterior por SVG oficial Google Material Symbols Outli
 
 ## Navegación global · orden
 Inicio / Trámites / Gestiones / Asistencia. TAB centralizado en navigationMotion.ts; índices de pane, CTA, títulos, retorno, scroll de trámites, estado activo y neutral alineados con orden físico. Pruebas viewport actualizadas y orden de labels explícito; prueba reducer con TAB.gestiones. CEF publicada correctamente.
+
+## Mis gestiones y ubicación de castración
+Se retira CTA Ver trámites. Tabs En trámite/Historial sin relleno, texto activo Primary600 bold, subrayado 2px. Hospital de Animales, 12 de Octubre 1100, Lomas de Zamora, sede única compartida entre entrada (después de apertura), ticket previo/final y detalle sin ticket; listado incluye sede. Fuente oficial https://lomasdezamora.gov.ar/hospital-animales. Horarios/turnos simulados. El mapa usa preview ilustrativa compartida, con enlace de dirección real. BookingTicket respeta etiqueta de trámite y no fuerza TIPO DE JUEGO. D31 publicada correctamente.

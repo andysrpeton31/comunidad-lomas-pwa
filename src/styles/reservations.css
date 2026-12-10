@@ -117,9 +117,10 @@
 .booking-rules-intro{display:flex;flex-direction:column;gap:4px}.booking-rules-intro h2{font-size:18px}.booking-rules-intro p{font-size:14px;line-height:1.15}.booking-copy{gap:8px}.booking-copy p{line-height:1.1}
 
 /* Mis Gestiones · cards and detail components shared across procedure types. */
-.management-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:4px;background:#f0f0f0;border-radius:24px}
-.management-tabs button{border:0;background:transparent;color:#777;min-height:42px;border-radius:24px;font-size:14px;font-weight:500}
-.management-tabs button[aria-pressed=true]{background:var(--primary);color:white}
+.management-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #dedede;gap:0;background:transparent}
+.management-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:#777;min-height:44px;border-radius:0;font-size:16px;font-weight:500;margin-bottom:-1px;padding:8px 4px;transition:color 160ms ease,border-color 160ms ease}
+.management-tabs button[aria-pressed=true]{border-bottom-color:var(--primary);color:var(--primary);font-weight:700}
+.management-tabs button:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
 .management-list{display:flex;flex-direction:column;gap:12px;min-width:0}
 .management-card{border:1px solid #dedede;background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0;width:100%;text-align:left;color:#3d3d3d}
 .management-card h2{font-size:18px;line-height:1.25;font-weight:700;color:#3d3d3d}
