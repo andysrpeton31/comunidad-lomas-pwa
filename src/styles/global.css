@@ -46,8 +46,8 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .field>span{line-height:26px}
 .field input{width:100%;height:var(--kit-field-height);min-width:0;border:1px solid var(--primary);border-radius:var(--radius);padding:0 24px;background:white;color:var(--primary);font-size:var(--kit-field-font)}
 .field input::placeholder{color:var(--primary-400);opacity:1}
-.field input:disabled{opacity:.5}
-.field input:read-only{background:var(--primary-50)}
+
+
 .password-wrap{display:flex;position:relative;align-items:center}
 .password-wrap input{padding-right:68px}
 .password-wrap .visibility{position:absolute;right:12px;padding:8px;font-size:12px;min-height:40px}

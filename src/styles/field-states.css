@@ -46,6 +46,8 @@
 :root :is(input.text-field:not(.text-field-embedded):disabled,.kit-dropdown .kit-control:disabled){background:var(--field-disabled-surface);border-color:var(--field-disabled-ink);box-shadow:none;color:var(--field-disabled-ink)}
 :root .field-feedback{font-size:14px;font-weight:500;line-height:20px}
 :root .password-wrap input.text-field{padding-right:64px}
+:root .password-wrap:has(input[aria-invalid=true]) .visibility{color:var(--kit-error)}
+:root .field:has(input[aria-invalid=true]) .visibility .kit-icon{filter:none}
 :root .profile-validated input.text-field{padding-right:56px}
 :root .profile-cuil input.text-field{padding-inline:6px;text-align:center}
 :root .profile-cuil .kit-dropdown.compact .kit-control{padding-inline:4px;gap:2px;font-weight:400}
