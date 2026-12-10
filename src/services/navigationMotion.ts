@@ -1,12 +1,14 @@
 import type { ProfilePage } from '../screens/Profile'
 import type { BookingPage } from '../screens/Reservations'
 
+// Tab indexes follow the visual order of the global bottom navigation.
+export const TAB={inicio:0,tramites:1,gestiones:2,asistencia:3} as const
 export type SidePanel='notifications'
 export type View=number|SidePanel|'profile'|'agenda'
 export type NavIntent={kind:'tab';tab:number;profilePage?:ProfilePage;bookingPage?:BookingPage}|{kind:'side';side:SidePanel|null}|{kind:'profile';page:ProfilePage}|{kind:'agenda'}
 export type Motion={from:View;to:View;direction:'left'|'right'}
 export type NavigationState={tab:number;side:SidePanel|null;profileOpen:boolean;agendaOpen:boolean;profilePage:ProfilePage;bookingPage:BookingPage;motion:Motion|null;pending:NavIntent|null;revision:number}
-export const initialNavigation:NavigationState={tab:0,side:null,profileOpen:false,agendaOpen:false,profilePage:'main',bookingPage:'gestiones',motion:null,pending:null,revision:0}
+export const initialNavigation:NavigationState={tab:TAB.inicio,side:null,profileOpen:false,agendaOpen:false,profilePage:'main',bookingPage:'gestiones',motion:null,pending:null,revision:0}
 type Action={type:'request';intent:NavIntent}|{type:'finish';revision:number}
 export function visibleView(state:NavigationState):View{return state.side??(state.agendaOpen?'agenda':state.profileOpen?'profile':state.tab)}
 function apply(state:NavigationState,intent:NavIntent):NavigationState{

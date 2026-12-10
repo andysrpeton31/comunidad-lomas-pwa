@@ -224,3 +224,6 @@ Se reutiliza exactamente ExplorationIcon profile-edit de la tarjeta ¡Hola, Veci
 
 ## Tooltip de trámites · Emoji Objects
 Se sustituye la lamparita anterior por SVG oficial Google Material Symbols Outlined emoji_objects, FILL=0, wght=400, opsz=24. Fuente https://github.com/google/material-design-icons/blob/master/symbols/web/emoji_objects/materialsymbolsoutlined/emoji_objects_24px.svg. Mantiene Primary600 y botón de 40px con icono de 24px. Test actualizado al nuevo nombre. 7E6 publicada correctamente.
+
+## Navegación global · orden
+Inicio / Trámites / Gestiones / Asistencia. TAB centralizado en navigationMotion.ts; índices de pane, CTA, títulos, retorno, scroll de trámites, estado activo y neutral alineados con orden físico. Pruebas viewport actualizadas y orden de labels explícito; prueba reducer con TAB.gestiones. CEF publicada correctamente.

@@ -2,7 +2,7 @@ import {MaterialIcon} from '../components/MaterialIcon'
 import {HomeShortcuts} from '../components/HomeShortcuts'
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent, type AnimationEvent } from 'react'
 import {SheetHandle} from '../components/SheetHandle'
-import { initialNavigation, navigationReducer, viewRole, type View, type NavIntent, type SidePanel } from '../services/navigationMotion'
+import { TAB, initialNavigation, navigationReducer, viewRole, type View, type NavIntent, type SidePanel } from '../services/navigationMotion'
 import { Brand } from '../components/Brand'
 import { Profile, type ProfilePage } from './Profile'
 import { Reservations, type BookingPage } from './Reservations'
@@ -19,7 +19,7 @@ const assets = import.meta.env.BASE_URL + 'home/'
 const categories = [
  ['doc','Documentación'],['health','Salud'],['payments','Pagos'],['sports','Actividades deportivas y recreativas'],['education','Educación y Empleo'],['community','Participación de la Comunidad'],['commerce','Comercios'],['consumer','Defensa al consumidor'],
 ] as const
-const nav = [['inicio','Inicio'],['gestiones','Gestiones'],['tramites','Trámites'],['asistencia','Asistencia']] as const
+const nav = [['inicio','Inicio'],['tramites','Trámites'],['gestiones','Gestiones'],['asistencia','Asistencia']] as const
 const banners = [
   {file:'agenda',title:'Agenda de la Comunidad'},
   {file:'coffee',title:'Recorrido del Café'},
@@ -40,7 +40,7 @@ function UserIcon(){return <img className="home-user-icon" src={import.meta.env.
 export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,devUpdateAvailable,onUpdate,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;onCloseDev:()=>void;devBuild:string;devUpdateAvailable:boolean;onUpdate:()=>void;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
   const {tab,side,profileOpen,agendaOpen,profilePage,bookingPage,motion,revision,pending}=navigation
-  useEffect(()=>{if(tab!==0||side||profileOpen||agendaOpen)setEditingShortcuts(false)},[tab,side,profileOpen,agendaOpen])
+  useEffect(()=>{if(tab!==TAB.inicio||side||profileOpen||agendaOpen)setEditingShortcuts(false)},[tab,side,profileOpen,agendaOpen])
   const [agendaPage,setAgendaPage]=useState<AgendaPage>('landing')
   const [agendaReturn,setAgendaReturn]=useState<AgendaPage>('landing')
   const [agendaSession,setAgendaSession]=useState(0)
@@ -167,35 +167,35 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
     requestNavigation({kind:'tab',tab:index,...route})
   }
   function showProfile(page:ProfilePage='main'){const active=document.activeElement;if(active instanceof HTMLElement&&stageRef.current?.contains(active))active.blur();setSheet(null);requestNavigation({kind:'profile',page})}
-  function showHome(){selectTab(0)}
+  function showHome(){selectTab(TAB.inicio)}
   function showAgenda(){setSheet(null);setAgendaPage('landing');setAgendaReturn('landing');setAgendaSession(n=>n+1);requestNavigation({kind:'agenda'})}
   function navigateAgenda(page:AgendaPage){if(page==='detail')setAgendaReturn(agendaPage);setAgendaPage(page)}
   function backAgenda(){if(agendaPage==='detail')setAgendaPage(agendaReturn);else if(agendaPage==='list')setAgendaPage('landing');else selectTab(tab)}
   useLayoutEffect(()=>{if(agendaOpen)stageRef.current?.querySelector<HTMLElement>('[data-agenda-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[agendaOpen,agendaPage])
-  function showProcedures(category=''){procedureTarget.current=category;setCategoryFilter('');setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(2)}
+  function showProcedures(category=''){procedureTarget.current=category;setCategoryFilter('');setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(TAB.tramites)}
   function showCategory(category:string){showProcedures(category)}
-  function showBooking(page:BookingPage='gestiones'){selectTab(1,{bookingPage:page})}
-  function returnToProcedures(){selectTab(2)}
+  function showBooking(page:BookingPage='gestiones'){selectTab(TAB.gestiones,{bookingPage:page})}
+  function returnToProcedures(){selectTab(TAB.tramites)}
   useEffect(()=>{const handler=()=>showBooking('gestiones');window.addEventListener('lomas:demo-report',handler);return()=>window.removeEventListener('lomas:demo-report',handler)},[])
-  function showAssistance(){selectTab(3)}
+  function showAssistance(){selectTab(TAB.asistencia)}
   useLayoutEffect(()=>{
     const pane=stageRef.current?.querySelector<HTMLElement>('[data-tab-index="'+tab+'"]')
     pane?.scrollTo({top:0,left:0,behavior:'instant'})
-    if(tab===2&&procedureTarget.current&&pane){
+    if(tab===TAB.tramites&&procedureTarget.current&&pane){
       const card=pane.querySelector<HTMLElement>('[data-procedure-category="'+procedureTarget.current+'"]')
       if(card)pane.scrollTop=Math.max(0,pane.scrollTop+card.getBoundingClientRect().top-pane.getBoundingClientRect().top-16)
       procedureTarget.current=''
     }
   },[tab,bookingPage])
   useLayoutEffect(()=>{if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[profileOpen,profilePage])
-  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===3?'Asistencia':tab===1?(['gestiones','detail','reportDetail','castrationDetail','castrationCancel','cancel'].includes(bookingPage)?'Mis gestiones':bookingPage.startsWith('report')?'Reportes vecinales':bookingPage.startsWith('castration')?'Castración animal':'Reserva de pádel'):''
-  const headerBack=!!desiredSide||agendaOpen||profileOpen||tab!==0
-  const navNeutral=agendaOpen||profileOpen||(tab===1&&!['gestiones','detail','reportDetail','castrationDetail','castrationCancel','cancel'].includes(bookingPage))
+  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===TAB.tramites?'Trámites':tab===TAB.asistencia?'Asistencia':tab===TAB.gestiones?(['gestiones','detail','reportDetail','castrationDetail','castrationCancel','cancel'].includes(bookingPage)?'Mis gestiones':bookingPage.startsWith('report')?'Reportes vecinales':bookingPage.startsWith('castration')?'Castración animal':'Reserva de pádel'):''
+  const headerBack=!!desiredSide||agendaOpen||profileOpen||tab!==TAB.inicio
+  const navNeutral=agendaOpen||profileOpen||(tab===TAB.gestiones&&!['gestiones','detail','reportDetail','castrationDetail','castrationCancel','cancel'].includes(bookingPage))
   function goBack(){
     if(desiredSide){closeSide();return}
     if(agendaOpen){backAgenda();return}
     if(profileOpen){const previous:Partial<Record<ProfilePage,ProfilePage>>={edit:'account',password:'account',email:'account',verify:'email',delete:'account','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main',cgm:'main'};if(profilePage==='main')selectTab(tab);else showProfile(previous[profilePage]??'main');return}
-    if(tab===1&&bookingPage!=='gestiones'){if(bookingPage==='reportIdentity'||bookingPage==='reportConfirmed'){showHome();return}const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',reportCategory:'reportIdentity',reportLocation:'reportCategory',reportDetails:'reportLocation',castrationAnimal:'castrationEntry',castrationSex:'castrationAnimal',castrationSchedule:'castrationSex',castrationReview:'castrationSchedule',castrationConfirmed:'gestiones',castrationDetail:'gestiones',castrationCancel:'castrationDetail',cancel:'detail'};if(['rules','categories','sports','health','castrationEntry'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
+    if(tab===TAB.gestiones&&bookingPage!=='gestiones'){if(bookingPage==='reportIdentity'||bookingPage==='reportConfirmed'){showHome();return}const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',reportCategory:'reportIdentity',reportLocation:'reportCategory',reportDetails:'reportLocation',castrationAnimal:'castrationEntry',castrationSex:'castrationAnimal',castrationSchedule:'castrationSex',castrationReview:'castrationSchedule',castrationConfirmed:'gestiones',castrationDetail:'gestiones',castrationCancel:'castrationDetail',cancel:'detail'};if(['rules','categories','sports','health','castrationEntry'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
   const [backNotice,setBackNotice]=useState(false)
@@ -207,7 +207,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
     if(devOpen){onCloseDev();return true}
     if(sheet){close();return true}
     if(showSuggestions){setSearchFocused(false);setSuggestionIndex(-1);homeSearchRef.current?.blur();return true}
-    if(tab!==0||profileOpen||agendaOpen||desiredSide){goBack();return true}
+    if(tab!==TAB.inicio||profileOpen||agendaOpen||desiredSide){goBack();return true}
     return false
   }
   useEffect(()=>{
@@ -243,9 +243,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(Object.keys(procedureItems))}
   const clearFilters=()=>{setCategoryFilter('');setTypeFilter('');setProcedureQuery('');setExpandedCategories(Object.keys(procedureItems))}
 
-  useEffect(()=>{const pane=stageRef.current?.querySelector<HTMLElement>('[data-tab-index="2"]');const controls=pane?.querySelector<HTMLElement>('.procedure-search-controls');if(!pane||!controls)return;const update=()=>setShowProcedureTop(controls.getBoundingClientRect().bottom<=pane.getBoundingClientRect().top+1);pane.addEventListener('scroll',update,{passive:true});const observer=new ResizeObserver(update);observer.observe(pane);observer.observe(controls);update();return()=>{pane.removeEventListener('scroll',update);observer.disconnect()}},[])
+  useEffect(()=>{const pane=stageRef.current?.querySelector<HTMLElement>(`[data-tab-index="${TAB.tramites}"]`);const controls=pane?.querySelector<HTMLElement>('.procedure-search-controls');if(!pane||!controls)return;const update=()=>setShowProcedureTop(controls.getBoundingClientRect().bottom<=pane.getBoundingClientRect().top+1);pane.addEventListener('scroll',update,{passive:true});const observer=new ResizeObserver(update);observer.observe(pane);observer.observe(controls);update();return()=>{pane.removeEventListener('scroll',update);observer.disconnect()}},[])
   function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reporte Vecinal'){showBooking('reportIdentity');return}if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else if(title==='Hospital de animales')showBooking('castrationEntry');else open(title)}
-  return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
+  return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===TAB.inicio?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className={'home-topbar'+(!internalTitle?' home-topbar-root':'')}>
         <button className="home-icon-button" type="button" aria-label={headerBack?'Volver':'Perfil'} aria-controls={headerBack?undefined:'home-profile'} onClick={()=>headerBack?goBack():showProfile()}>{headerBack?<ExplorationIcon name="back"/>:<UserIcon/>}</button>
@@ -271,7 +271,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
         </div>
       </aside>
 
-          <section className="home-tab-pane" data-tab-index="0" aria-label="Inicio" {...viewProps(0)}>
+          <section className="home-tab-pane" data-tab-index={TAB.inicio} aria-label="Inicio" {...viewProps(TAB.inicio)}>
             <main className="home-content">
       <div className="home-welcome-module">
       <div className="home-welcome-copy"><h1 className="home-welcome">¡Hola, {firstName}!</h1><p>¿En qué podemos ayudarte?</p></div>
@@ -304,10 +304,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
       </div>
             </main>
           </section>
-          <section className="home-tab-pane" data-tab-index="1" aria-label="Gestiones" {...viewProps(1)}>
-            <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome} onBrowse={returnToProcedures}/>
-          </section>
-          <section className="home-tab-pane" data-tab-index="2" aria-label="Trámites" {...viewProps(2)}>
+          <section className="home-tab-pane" data-tab-index={TAB.tramites} aria-label="Trámites" {...viewProps(TAB.tramites)}>
             <main className="home-procedures" data-node-id="1889:33764">
               <div className="procedure-heading"><h1>¿Qué necesitás?</h1><div className="procedure-help" ref={favoriteHelpRef}><button type="button" className="procedure-help-trigger" aria-label="Cómo agregar favoritos" aria-expanded={favoriteHelp} aria-controls={favoriteHelp?'procedure-favorite-help':undefined} onClick={()=>setFavoriteHelp(v=>!v)}><MaterialIcon name="emoji_objects"/></button>{favoriteHelp&&<div className="procedure-help-popover" style={{left:favoriteHelpPosition.left,'--help-arrow-x':favoriteHelpPosition.arrow+'px'} as React.CSSProperties} id="procedure-favorite-help" role="region" aria-label="Ayuda sobre favoritos"><p>Deslizá un trámite hacia la derecha para agregarlo a favoritos.</p><div className="favorite-help-demo" aria-label="Demostración animada: deslizá DNI hacia la derecha"><div className="favorite-help-rear"><span className="favorite-help-outline"><FavoriteIcon/></span><span className="favorite-help-filled"><FavoriteIcon filled/></span></div><div className="favorite-help-card"><strong>DNI</strong><span className="favorite-help-marker"><FavoriteIcon filled/></span></div></div></div>}</div></div>
               <div className="procedure-search-controls">
@@ -320,22 +317,25 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
 
             </main>
           </section>
+          <section className="home-tab-pane" data-tab-index={TAB.gestiones} aria-label="Gestiones" {...viewProps(TAB.gestiones)}>
+            <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome} onBrowse={returnToProcedures}/>
+          </section>
           <section className="home-tab-pane" data-agenda-view aria-label="Agenda de la Comunidad" {...viewProps('agenda')}>
             <Agenda key={agendaSession} page={agendaPage} onNavigate={navigateAgenda} visible={agendaOpen&&!side}/>
           </section>
           <section id="home-profile" className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
             <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete} onOpenDev={onOpenDev} devBuild={devBuild} devUpdateAvailable={devUpdateAvailable} devOpen={devOpen}/>
           </section>
-          <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
+          <section className="home-tab-pane" data-tab-index={TAB.asistencia} aria-label="Asistencia" {...viewProps(TAB.asistencia)}>
             <main className="home-assistance">
               <div className="message"><ExplorationIcon name="info"/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
             </main>
           </section>
     </div>
-    {tab===2&&!side&&!profileOpen&&!agendaOpen&&!motion&&!sheet&&showProcedureTop&&<button className="procedure-scroll-top" type="button" aria-label="Volver arriba" onClick={()=>stageRef.current?.querySelector<HTMLElement>('[data-tab-index="2"]')?.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>}
+    {tab===TAB.tramites&&!side&&!profileOpen&&!agendaOpen&&!motion&&!sheet&&showProcedureTop&&<button className="procedure-scroll-top" type="button" aria-label="Volver arriba" onClick={()=>stageRef.current?.querySelector<HTMLElement>(`[data-tab-index="${TAB.tramites}"]`)?.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>}
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(var(--app-gutter) + (100% - 2 * var(--app-gutter)) * '+((tab+.5)/4)+')'}}/>
-      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={28} height={28} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
+      {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===TAB.inicio)showHome();else if(index===TAB.tramites)showProcedures();else if(index===TAB.gestiones)showBooking('gestiones');else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={28} height={28} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
     </nav>
     {backNotice&&<div className="favorite-toast" role="status"><span>Presioná Atrás otra vez para salir.</span></div>}
     {favoriteNotice&&!backNotice&&<div className="favorite-toast" role="status"><span>{favoriteNotice.saved?'Agregado a favoritos':(favoriteNotice.removed?.length??0)>1?'Accesos directos eliminados':'Eliminado de favoritos'}</span><button type="button" onClick={undoFavorite}>Deshacer</button></div>}
