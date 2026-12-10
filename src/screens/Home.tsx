@@ -176,8 +176,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     }
   },[tab,bookingPage])
   useLayoutEffect(()=>{if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[profileOpen,profilePage])
-  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Reserva de pádel':''
-  const headerBack=!!desiredSide||agendaOpen||profileOpen||(tab===1&&bookingPage!=='gestiones')
+  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===3?'Asistencia':tab===1?(['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Mis gestiones':'Reserva de pádel'):''
+  const headerBack=!!desiredSide||agendaOpen||profileOpen||tab!==0
   const navNeutral=agendaOpen||profileOpen||(tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage))
   function goBack(){
     if(desiredSide){closeSide();return}
@@ -201,7 +201,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
         <button className="home-icon-button" type="button" aria-label={headerBack?'Volver':'Perfil'} aria-controls={headerBack?undefined:'home-profile'} onClick={()=>headerBack?goBack():showProfile()}>{headerBack?<ExplorationIcon name="back"/>:<UserIcon/>}</button>
-        {internalTitle&&!side?<strong className="home-internal-title" title={internalTitle}>{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
+        {internalTitle?<strong className="home-internal-title" title={internalTitle}>{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
     </header>
@@ -279,9 +279,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
           </section>
           <section className="home-tab-pane" data-tab-index="3" aria-label="Asistencia" {...viewProps(3)}>
             <main className="home-assistance">
-              <h1>Asistencia</h1>
               <div className="message"><ExplorationIcon name="info"/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
-              <button className="secondary" type="button" onClick={showHome}>Volver al inicio</button>
             </main>
           </section>
     </div>

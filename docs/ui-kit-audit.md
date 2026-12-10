@@ -137,3 +137,6 @@ Margen superior de bienvenida igual al gutter lateral de 16 px, mediante --home-
 
 ## Home · sugerencias y limpieza de búsqueda
 Trámites sin icono inicial; categorías conservan icono propio y ambos conservan chevrón. Input Home: lupa solo vacío, Material Close SVG 24 px rojo (--red-600 con respaldo #dc2626) al escribir; oculta cancelación nativa del navegador, limpia consulta y sugerencias y devuelve foco. Enter sigue ejecutando búsqueda, respetando sugerencia activa y composición de texto. No se cambia el buscador de Trámites ni favoritos. Pruebas de iconografía, limpieza y Enter actualizadas.
+
+## Navegación · cabeceras principales
+Inicio conserva logo y usuario; Gestiones (Mis gestiones), Trámites y Asistencia muestran título y flecha a Inicio, campana intacta. Mis gestiones y Asistencia pierden título duplicado en contenido; Asistencia pierde botón redundante Volver al inicio. Selector En trámite/Historial activo Primary 600. Flujos internos de reservas, agenda, perfil y notificaciones conservan regreso contextual. Detalles de gestión mantienen título descriptivo en contenido y Mis gestiones en header. Pruebas de regreso a Home y encabezados actualizadas. Sin cambios Figma.
