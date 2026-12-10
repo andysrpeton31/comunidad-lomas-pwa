@@ -107,3 +107,6 @@ La fila del header mantiene 52 px tanto con logo como con flecha y título (84 p
 
 ## Acceso a categorías desde Home (2026-12-09)
 El salto a la categoría seleccionada en Trámites deja 16 px de separación vertical entre el inicio del área de contenido (debajo del header) y el borde superior de la caja. Se mantiene el desplazamiento directo, los acordeones abiertos y el padding interno. Se valida en viewport el acceso a Documentación desde Home.
+
+## Home · Reporte vecinal y accesos compactos (2026-12-09)
+Favoritos con icono de la categoría según catálogo, título íntegro en una línea, ancho intrínseco, altura 56 px, borde 1 px y radio 16, estrella 16 px en flujo con separación de 16 px. Carrusel horizontal sin barra, no scroll global. Categorías en dos columnas, fondo Primary 50, altura mínima 56 px y natural para nombres largos, icono 24 px, chevrón 16 px; se conserva el nombre completo y se elimina subtítulo redundante. Reporte vecinal entre Favoritos y Categorías, Primary 600, icono propio de pin con exclamación en trazo redondeado (no se verificó equivalente de Figma), acceso al aviso existente de módulo en preparación, sin habilitar envío ni cambiar inventario. Pruebas de geometría, orden, iconos y ancho intrínseco actualizadas. No se modifica Figma.

@@ -271,3 +271,22 @@
 @media(prefers-reduced-motion:reduce){.procedure-swipe.is-armed .procedure-swipe-star .favorite-icon,.procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:none;transition:none}}
 
 .home-user-icon{display:block;width:24px;height:24px;flex:none;object-fit:contain;filter:brightness(0) invert(1)}
+
+/* Home: inline favorites, compact category shortcuts and functional report CTA. */
+.home-content .home-quick-section .home-quick-grid{align-items:center;min-width:0;scroll-snap-type:x proximity}
+.home-content .home-quick-section .favorite-card{box-sizing:border-box;display:flex;flex:0 0 auto;width:max-content;max-width:none;min-width:0;height:56px;min-height:56px;padding:12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;background:#fff;border:1px solid #d5e3ed;border-radius:16px;text-align:left;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500}
+.home-content .favorite-card>.favorite-card-label{flex:none;max-width:none;white-space:nowrap;overflow-wrap:normal}
+.home-content .favorite-card-marker{position:static;display:flex;flex:0 0 16px;width:16px;height:16px;margin-left:8px}
+.home-content .favorite-card-marker .favorite-icon{width:16px;height:16px}
+.home-content .home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-content .home-category-grid button{box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;min-height:56px;padding:10px 8px;background:var(--primary-50);border:0;border-radius:16px;text-align:left;font-size:14px;line-height:18px;font-weight:500;overflow-wrap:normal}
+.home-content .home-category-grid .home-category-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.home-content .home-category-icon{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
+.home-content .home-category-chevron{width:16px;height:16px;flex:0 0 16px;object-fit:contain}
+.home-content .home-report-card{box-sizing:border-box;width:100%;min-width:0;display:flex;align-items:center;gap:12px;padding:16px;background:var(--primary);border:0;border-radius:16px;color:#fff;text-align:left;min-height:80px}
+.home-report-icon{display:grid;place-items:center;background:#fff;color:var(--primary);border-radius:12px;width:44px;height:44px;flex:0 0 44px}
+.home-report-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.home-report-copy strong{font-size:18px;line-height:24px;font-weight:700}
+.home-report-copy>span{font-size:14px;line-height:20px;font-weight:400}
+.home-report-chevron{width:24px;height:24px;flex:0 0 24px;filter:brightness(0) invert(1)}
+@media(max-width:350px){.home-content .home-category-grid button{font-size:12px;line-height:16px;padding:8px 6px;gap:4px}}
