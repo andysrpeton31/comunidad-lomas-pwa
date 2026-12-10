@@ -55,7 +55,7 @@
 .home-push-stage{--push-width:100%;--push-panel-height:calc(100dvh - 240px);position:relative;overflow-x:clip;isolation:isolate;min-width:0}
 .home-push-panel{position:absolute;inset:0;width:100%;height:100%;background:var(--primary-50);color:var(--primary);overflow:hidden}
 .home-push-panel:focus{outline:none}
-.home-push-panel-inner{height:var(--push-panel-height);min-height:100px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:20px;padding:32px 24px}
+.home-push-panel-inner{height:var(--push-panel-height);min-height:100px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:20px;padding:var(--screen-top) 24px 32px}
 .home-push-panel h2{font-size:20px;line-height:1.25;margin:0;color:var(--primary)}
 .home-push-icon{display:block;object-fit:contain;flex:none}
 .home-push-notification-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;justify-content:space-between}
@@ -90,7 +90,7 @@
 .home-tab-pane .profile-content,.home-tab-pane .booking-content{min-height:100%}
 .home-tab-pane .profile-fill{min-height:0}
 .home-tab-pane .profile-snack{position:sticky;bottom:12px;left:auto;transform:none;width:100%;align-self:center;flex:none}
-.home-assistance{min-height:100%;display:flex;flex-direction:column;gap:24px;padding:32px 24px;color:var(--primary)}
+.home-assistance{min-height:100%;display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary)}
 .home-assistance h1{font-size:24px;line-height:1.2;font-weight:700}
 .home-assistance>.secondary{margin-top:auto}
 .home-footer .home-nav-current{filter:brightness(0) saturate(100%) invert(35%) sepia(47%) saturate(1055%) hue-rotate(161deg) brightness(94%) contrast(91%)}
@@ -126,7 +126,7 @@
 .home-category-grid button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;min-width:0;color:var(--primary);text-align:center;font-size:12px;line-height:13px;font-weight:500;overflow-wrap:anywhere}
 .home-category-grid button>span:last-child{width:100%;min-width:0}
 .home-category-square{display:grid;place-items:center;width:52px;max-width:100%;height:52px;border-radius:16px;background:#e8f2f8}
-.home-procedures{display:flex;flex-direction:column;gap:24px;padding:32px 24px;color:var(--primary);min-width:0}
+.home-procedures{display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary);min-width:0}
 .home-procedures h1{font-size:20px}
 .home-procedures .home-search{border-color:var(--primary)}
 .procedure-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -425,3 +425,6 @@
 
 /* Enabled catalogue entries without an implemented flow retain interaction and a distinct blue surface. */
 .home-procedures .procedure-items .procedure-swipe-button[data-flow="pending"]:not(:disabled){background:var(--primary-100);color:var(--primary)}
+
+/* A subtle fade indicates that the shortcuts carousel continues off-screen. */
+.home-content .home-quick-grid[data-more-right="true"]{mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),rgba(0,0,0,.25) 100%)}

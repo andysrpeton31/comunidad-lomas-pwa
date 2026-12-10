@@ -44,6 +44,7 @@ try{
    const result=await page.evaluate(()=>{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
     const bad=els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>({name:el.className||el.tagName,scroll:el.scrollWidth,client:el.clientWidth}))
+    const topInsets=Array.from(document.querySelectorAll('.home-content,.home-procedures,.home-assistance,.home-placeholder,.profile-content,.booking-content,.agenda-content,.home-push-panel-inner')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,top:parseFloat(getComputedStyle(el).paddingTop)}))
     const gutters=Array.from(document.querySelectorAll('.auth-frame,.home-header,.home-footer,.home-content>.home-scroll,.home-procedures,.home-assistance,.profile-content,.booking-content,.agenda-content,.home-push-panel-inner,.kit-sheet[open],.dev-sheet')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,left:parseFloat(getComputedStyle(el).paddingLeft),right:parseFloat(getComputedStyle(el).paddingRight)}))
     const shell=document.querySelector('.app-shell').getBoundingClientRect()
     const vv=window.visualViewport
@@ -55,7 +56,7 @@ try{
     const fieldSelector='.field input:not([type=checkbox]):not([type=radio]),.profile-field input:not([type=checkbox]):not([type=radio]),.kit-control,.booking-select,.home-search,.kit-otp>span'
     const fields=Array.from(document.querySelectorAll(fieldSelector)).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className||el.getAttribute('placeholder')||el.tagName,height:el.getBoundingClientRect().height,font:parseFloat(getComputedStyle(el.matches('.home-search')?el.querySelector('input'):el).fontSize)}))
     const fieldIcons=Array.from(document.querySelectorAll('.home-search button img,.kit-select .kit-icon,.password-wrap .visibility .kit-icon,.profile-validated>.profile-icon,.profile-validated>.auth-validated-mark')).filter(el=>el.getBoundingClientRect().width>0&&getComputedStyle(el).visibility==='visible').map(el=>({name:el.className,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))
-    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=(vv?.height??innerHeight)+1&&s.visibility==='visible'&&s.display!=='none'}}):[];const navbar=footer?{height:footer.getBoundingClientRect().height,paddingTop:parseFloat(getComputedStyle(footer).paddingTop),paddingBottom:parseFloat(getComputedStyle(footer).paddingBottom),icons:Array.from(footer.querySelectorAll('button>img')).map(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height]),targets:Array.from(footer.querySelectorAll('button')).map(el=>el.getBoundingClientRect().height)}:null;return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,labels,navbar,edges,fields,fieldIcons,shellBottom:shell.bottom,visibleBottom:vv?.height??innerHeight}
+    const footer=document.querySelector('.home-footer');const labels=footer?Array.from(footer.querySelectorAll('.home-nav-label')).map(el=>{const r=el.getBoundingClientRect(),f=footer.getBoundingClientRect(),s=getComputedStyle(el);return {text:el.textContent,visible:r.height>=14&&r.bottom<=f.bottom&&r.bottom<=(vv?.height??innerHeight)+1&&s.visibility==='visible'&&s.display!=='none'}}):[];const navbar=footer?{height:footer.getBoundingClientRect().height,paddingTop:parseFloat(getComputedStyle(footer).paddingTop),paddingBottom:parseFloat(getComputedStyle(footer).paddingBottom),icons:Array.from(footer.querySelectorAll('button>img')).map(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height]),targets:Array.from(footer.querySelectorAll('button')).map(el=>el.getBoundingClientRect().height)}:null;return {viewport:document.documentElement.clientWidth,window:innerWidth,bad,scroll:scrollX,gutters,topInsets,labels,navbar,edges,fields,fieldIcons,shellBottom:shell.bottom,visibleBottom:vv?.height??innerHeight}
    })
    const header=await page.locator('.home-header').evaluateAll(els=>els.map(el=>{const top=el.querySelector('.home-topbar'),title=el.querySelector('.home-internal-title'),cs=getComputedStyle(el),ts=title?getComputedStyle(title):null;return {height:el.getBoundingClientRect().height,padding:parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),topbar:top.getBoundingClientRect().height,title:ts?{size:ts.fontSize,line:ts.lineHeight,wrap:ts.whiteSpace,overflow:ts.overflowX,ellipsis:ts.textOverflow,width:title.getBoundingClientRect().width,available:top.getBoundingClientRect().width-80}:null}}))
    for(const h of header){assert.equal(h.topbar,52,label+': same header row height');assert.ok(Math.abs(h.height-h.padding-52)<=1,label+': fixed header height');if(h.title){assert.deepEqual([h.title.size,h.title.line,h.title.wrap,h.title.overflow,h.title.ellipsis],['18px','24px','nowrap','hidden','ellipsis'],label+': section title');assert.ok(h.title.width<=h.title.available+1,label+': title fits between icons')}}
@@ -69,6 +70,7 @@ try{
    assert.deepEqual(result.edges.filter(e=>Math.abs(e.left-16)>1||Math.abs(e.right-16)>1),[],label+': measured edge distances '+JSON.stringify(result.edges))
    if(result.navbar){const n=result.navbar;assert.equal(n.icons.length,4);assert.ok(n.icons.every(([w,h])=>Math.abs(w-28)<=1&&Math.abs(h-28)<=1),label+': navbar icons');assert.ok(n.targets.every(h=>h>=48),label+': navbar touch targets');assert.ok(Math.abs(n.height-n.paddingBottom-56)<=1,label+': compact navbar '+JSON.stringify(n))}
    if(result.labels.length){assert.deepEqual(result.labels.map(l=>l.text),['Inicio','Trámites','Gestiones','Asistencia'],label+': global navbar order');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
+   assert.deepEqual(result.topInsets.filter(el=>el.top!==16),[],label+': 16px top inset matching Inicio')
    assert.deepEqual(result.gutters.filter(g=>(g.name.includes('home-push-panel-inner')&&g.left===0&&g.right===0)?false:g.left!==16||g.right!==16),[],label+': 16px screen gutters')
    // Simulate a horizontal touch outside intentional carousels.
    const y=await page.evaluate(()=>{
@@ -393,6 +395,16 @@ try{
   assert.ok(favoriteCards.every(c=>c.height===66&&c.position==='static'&&c.marker[0]===16&&c.marker[1]===16&&c.fill==='currentColor'&&c.nowrap==='normal'&&c.gap===16),JSON.stringify(favoriteCards))
   assert.deepEqual(favoriteCards.map(c=>c.icon),['health.png','sports.png','education.png','community.png'])
   assert.ok(new Set(favoriteCards.map(c=>c.width)).size>1)
+  const shortcutsGrid=page.locator('.home-quick-grid')
+  if(await shortcutsGrid.evaluate(el=>el.scrollWidth>el.clientWidth+1)){
+   await shortcutsGrid.evaluate(el=>el.scrollLeft=0)
+   await page.waitForFunction(()=>document.querySelector('.home-quick-grid').dataset.moreRight==='true')
+   assert.ok(await shortcutsGrid.evaluate(el=>getComputedStyle(el).maskImage.includes('linear-gradient')))
+   await shortcutsGrid.evaluate(el=>el.scrollLeft=el.scrollWidth)
+   await page.waitForFunction(()=>document.querySelector('.home-quick-grid').dataset.moreRight==='false')
+   assert.equal(await shortcutsGrid.evaluate(el=>getComputedStyle(el).maskImage),'none')
+   await shortcutsGrid.evaluate(el=>el.scrollLeft=0)
+  }
   const editShortcuts=page.getByRole('button',{name:'Editar accesos directos',exact:true})
   assert.equal(await editShortcuts.locator('img[src$="/profile-edit.png"]').count(),1)
   const shortcutSubtitle=page.locator('.home-quick-section .home-section-heading p')

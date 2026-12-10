@@ -1,6 +1,6 @@
 /* Etapa 2: shared Home header/footer; system status bar remains native. */
 .profile-screen-main{background:#f3f7fc}
-.profile-content{display:flex;flex-direction:column;gap:24px;padding:32px 24px;color:var(--primary);min-height:calc(100dvh - var(--home-footer) - 130px)}
+.profile-content{display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary);min-height:calc(100dvh - var(--home-footer) - 130px)}
 .profile-content>h1{font-size:24px;line-height:1.2;font-weight:700}
 .profile-main{min-height:calc(100dvh - var(--home-footer) - 160px)}
 .profile-section{display:flex;flex-direction:column;gap:16px}
@@ -131,7 +131,7 @@
 .profile-form .profile-copy p{line-height:1.15}.profile-form .profile-copy{gap:20px}.profile-form .profile-fields .field{gap:5px}
 
 /* Perfil 1942:38009 and Cuenta 1942:37756 */
-.profile-main{min-height:100%;padding:32px 24px;gap:24px}
+.profile-main{min-height:100%;gap:24px}
 .account-new .account-identity{min-height:116px;align-items:flex-start}
 .account-new .account-identity>div{flex:1;gap:8px}
 .account-new .account-email{color:var(--primary)}

@@ -236,3 +236,6 @@ Gestiones: títulos conservan 18px (última indicación), peso 700, detalle inta
 
 ## Trámites · chevrons y chips de filtros
 Chevron original orientado abajo al cerrar (+90°) y arriba al abrir (-90°). FilterChip reutilizable para categoría, tipo y búsqueda con Material close 20px a la derecha, gap 8px, tipografía 16px regular (antes 14px), altura mínima 40px; Limpiar 16px regular. Se conservan color, acciones, wrap y filtros. Pruebas de orientación y geometría. 109 publicada correctamente.
+
+## Espaciado superior y carrusel
+Inicio define 16px exterior. Token --screen-top vinculado a --app-gutter; vistas con header compartido (Trámites, Gestiones, Perfil/cuenta, Agenda, Asistencia, Notificaciones, reservas, castración, reportes y detalles) usan 16px de padding superior. Se eliminan overrides de 24/32px y safe-area duplicado del placeholder; se mantienen padding inferior, spacing entre módulos, autenticación/splash. Carrusel HomeShortcuts: máscara de 16px en borde derecho, opacidad final 25%, únicamente cuando queda contenido a la derecha. ResizeObserver + scroll pasivo, sin alterar toque, posición, geometría ni edición. Tests de inset y máscara. 8DB publicada correctamente.

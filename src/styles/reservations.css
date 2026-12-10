@@ -1,5 +1,5 @@
 /* Stage 3: Figma 1498:8164. Reuses existing application shell, buttons, labels, icons and tokens. */
-.booking-content{min-height:calc(100dvh - var(--home-footer) - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;padding:32px 24px;color:var(--primary)}
+.booking-content{min-height:calc(100dvh - var(--home-footer) - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary)}
 .booking-content h1{font-size:24px;line-height:1.2;font-weight:700}
 .booking-content h2{font-size:20px;line-height:1.25;color:#3d3d3d;margin:0;font-weight:700}
 .booking-content h3{font-size:16px;line-height:1.4;color:var(--primary);margin:0;font-weight:500}
@@ -110,7 +110,7 @@
 .booking-ticket-data>div>span{font-size:12px;line-height:16px;font-weight:500;flex:0 1 92px;min-width:0}
 .booking-ticket-data>div>strong{font-size:16px;line-height:21px;font-weight:500;text-align:right;margin-left:auto;flex:1;min-width:0;overflow-wrap:anywhere}
 .booking-ticket-data>div:last-child{min-height:32px}
-.booking-content:has(.booking-success){padding-block:24px}
+.booking-content:has(.booking-success){padding-bottom:24px}
 .booking-success{min-height:196px}
 @media(max-width:350px){.booking-categories button{min-height:152px;padding:10px}.booking-ticket-data>div>strong{font-size:14px}.booking-ticket-title strong{font-size:24px}}
 
@@ -153,7 +153,7 @@
 @media(max-width:350px){.management-card{padding:12px}.management-rows>div>strong{font-size:14px}.management-rows>div{font-size:12px}}
 
 /* Report flow uses existing field, sheet and action components. */
-.report-flow{padding-top:16px;gap:24px}
+.report-flow{gap:24px}
 .report-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .report-progress span{height:4px;border-radius:2px;background:#dee3e5}
 .report-progress span.filled{background:var(--primary)}
@@ -204,7 +204,7 @@
 .management-location-section .report-map-label{font-size:9px;color:#444;line-height:12px;text-decoration:none}
 
 /* Castration: Agenda entry and visual choice flow B. */
-.castration-flow{gap:24px;padding-block:24px}
+.castration-flow{gap:24px;padding-bottom:24px}
 .castration-banner{display:block;width:100%;height:auto;aspect-ratio:352/148;object-fit:contain;border-radius:12px}
 .castration-intro,.castration-info,.castration-selection{display:flex;flex-direction:column;gap:12px}
 .castration-intro h1{line-height:32px;margin:0}

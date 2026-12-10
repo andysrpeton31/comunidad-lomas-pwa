@@ -67,7 +67,7 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .password-rules .valid{color:#217a4b}
 .success{text-align:center;align-items:center}
 .success-mark{display:grid;place-items:center;background:#e3f4e8;color:#217a4b;border-radius:100%;width:64px;height:64px;font-size:36px}
-.home-placeholder{padding:calc(40px + env(safe-area-inset-top)) var(--space) 90px;display:flex;flex-direction:column;gap:24px}
+.home-placeholder{padding:var(--screen-top) var(--space) 90px;display:flex;flex-direction:column;gap:24px}
 .home-logo{width:180px}
 .dev-overlay{position:fixed;inset:0;background:#172d4466;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .dev-sheet{width:min(100%,480px);max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:24px 24px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:14px;color:#263648}
