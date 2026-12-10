@@ -158,3 +158,6 @@ Paso 1 comienza con los cinco campos vacíos. Botón DEV · Completar datos de e
 
 ## Herramientas DEV · drawer fijo
 IBM Plex Mono (Google Fonts, fallback monospace) exclusivamente dentro de dev-sheet. Header y panel de actualización siempre visibles, estado centrado, botón 56 px. Solo .dev-scroll desplaza credenciales, acciones y diagnósticos. Drawer 90% hasta 760 px, 16 px márgenes y gaps, botones envueltos con borde primario/radio16, alto mínimo56, texto14. Se mantiene funcionalidad y accesibilidad existentes. Prueba de scroll y posición del panel agregada. Versión anterior 328672b publicada correctamente.
+
+## Ajustes de drawers y espaciados
+Reporte paso 3: DEV completa Albarracín 2042 y activa verificación simulada. DEV conserva X según solicitud específica, suma manejador, header fijo y actualización fija al pie blanco, contenido central desplazable. Selectores compartidos y filtros Agenda sin X, con handle, Escape/Back y toque exterior; sin divisores de opciones, selección Primary 50, padding 12 y scroll cerca del borde. Drawer genérico Home sin X, handle para cerrar o expandir. Favoritos padding 12 uniforme, alto66 para dos líneas de20 y borde; categorías padding12. Se actualizan pruebas de navegación, altura y autocompletado. No modifica drawers laterales ni diálogos de confirmación. Publicación anterior exitosa.

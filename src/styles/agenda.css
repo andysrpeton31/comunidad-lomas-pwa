@@ -90,3 +90,8 @@
 .agenda-registration .primary{border-radius:16px;min-height:56px}
 .agenda-sort{border:1px solid #d9d9d9;border-radius:16px;min-height:48px;padding:8px 12px;font-weight:500}
 .agenda-coffee p{font-size:16px;line-height:24px;margin:8px 0;color:#666}
+
+.agenda-filter-scroll{margin-right:-12px;padding-right:12px;scrollbar-width:thin;scrollbar-color:#c7c7c7 transparent}
+.agenda-filter-group+.agenda-filter-group{border-top:0}
+.agenda-filter-options label{padding:12px;border-radius:12px}
+.agenda-filter-options label:has(input:checked){background:var(--primary-50)}

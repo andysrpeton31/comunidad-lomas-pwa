@@ -100,3 +100,6 @@ button{touch-action:manipulation}
 
 /* Keep DEV header and update controls outside the only scrolling region. */
 .app-shell .dev-overlay>.dev-sheet{height:min(90%,760px);max-height:90%;overflow:hidden;padding-top:16px;padding-bottom:0;gap:16px}
+
+.app-shell .dev-overlay>.dev-sheet{gap:0}
+.app-shell .dev-overlay>.dev-sheet.is-compact{height:min(65%,560px)}

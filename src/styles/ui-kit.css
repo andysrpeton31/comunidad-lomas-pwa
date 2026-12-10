@@ -119,3 +119,10 @@
 
 /* Keep the viewport fixed horizontally even during transforms; only inner rails scroll. */
 .home-tab-pane{overflow-x:hidden;max-width:100%}.home-push-panel-inner{height:100%;min-width:0;overflow-x:hidden}.home-banners,.home-news{max-width:none}.home-footer{width:min(100%,480px);max-width:100%}.home-procedures,.account-new,.account-manage{min-width:0;max-width:100%}
+
+/* Shared selector: 16px content gutters, scrollbar near outer edge, no dividers. */
+.kit-sheet-options{margin-right:-12px;padding-right:12px;scrollbar-width:thin;scrollbar-color:#c7c7c7 transparent;gap:4px}
+.kit-sheet-options::-webkit-scrollbar,.agenda-filter-scroll::-webkit-scrollbar{width:4px}
+.kit-sheet-options::-webkit-scrollbar-thumb,.agenda-filter-scroll::-webkit-scrollbar-thumb{background:#c7c7c7;border-radius:4px}
+.kit-sheet-options button,.kit-sheet-options button:last-child{border:0;padding:12px;border-radius:12px}
+.kit-sheet-options button[aria-checked=true]{background:var(--primary-50);padding:12px}
