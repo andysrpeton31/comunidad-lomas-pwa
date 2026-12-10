@@ -559,12 +559,24 @@ try{
    await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
    const updateButton=page.getByRole('button',{name:/Versión .*Actualizar aplicación/})
    await updateButton.waitFor()
-   // Keep the navigation pending so the watchdog must restore the original UI.
-   await page.route('**/?*update=*',async route=>{await new Promise(resolve=>setTimeout(resolve,6500));await route.abort().catch(()=>{})})
-   await updateButton.click({noWaitAfter:true})
+   // Stall the preflight fetch, not a document navigation: locator operations
+   // remain available and the watchdog must restore the original screen.
+   const updateRoute='**/?*update=*'
+   const stall=async route=>{
+    if(route.request().isNavigationRequest())return route.continue()
+    await new Promise(resolve=>setTimeout(resolve,6500))
+    await route.abort().catch(()=>{})
+   }
+   await page.route(updateRoute,stall)
+   await updateButton.click()
    await page.locator('.update-splash').waitFor({state:'visible'})
    await page.locator('.update-splash').waitFor({state:'hidden',timeout:8000})
    await page.getByText('No se pudo completar la actualización. Podés volver a intentarlo.',{exact:true}).waitFor()
+   await page.unroute(updateRoute,stall)
+   // A normal retry must actually reload the document and leave the splash.
+   await Promise.all([page.waitForURL(url=>url.searchParams.has('update'),{waitUntil:'domcontentloaded',timeout:10000}),updateButton.click()])
+   await page.locator('.home-header').waitFor({state:'visible'})
+   assert.equal(await page.locator('.update-splash').count(),0)
   }
   await context.close()
  }

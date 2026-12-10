@@ -10,7 +10,8 @@ export function useBuild() {
   const [updateError,setUpdateError]=useState('')
   const reloading=useRef(false)
   const reloadTimer=useRef<number|undefined>(undefined)
-  useEffect(()=>()=>window.clearTimeout(reloadTimer.current),[])
+  const reloadRequest=useRef<AbortController|null>(null)
+  useEffect(()=>()=>{window.clearTimeout(reloadTimer.current);reloadRequest.current?.abort()},[])
   const [availableBuild,setAvailableBuild]=useState<string|null>(null)
   const [status, setStatus] = useState<Status>(import.meta.env.DEV ? 'local' : 'idle')
   const checking=useRef(false)
@@ -41,22 +42,35 @@ export function useBuild() {
   }, [check])
   const cancelReload = useCallback(() => {
     window.clearTimeout(reloadTimer.current)
+    reloadRequest.current?.abort()
+    reloadRequest.current=null
     reloading.current=false
     setUpdating(false)
     setUpdateError('No se pudo completar la actualización. Podés volver a intentarlo.')
     void check()
   }, [check])
-  const reload = useCallback(() => {
+  const reload = useCallback(async () => {
     if(reloading.current)return
     reloading.current=true
     setUpdateError('')
     setUpdating(true)
-    // A navigation request may be delayed or intercepted. Always recover the UI.
+    const request=new AbortController()
+    reloadRequest.current=request
+    // Check the published HTML before leaving the working page. If the network
+    // hangs, abort the request and restore the UI instead of navigating away.
     reloadTimer.current=window.setTimeout(cancelReload,5000)
     const url=new URL(window.location.href)
     url.searchParams.set('update',String(Date.now()))
-    // version.json and navigations are already network-first. Do not wait for SW registration.
-    try { window.location.replace(url.href) } catch { cancelReload() }
+    try {
+      const response=await fetch(url.href,{cache:'no-store',signal:request.signal})
+      if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))throw new Error('Update unavailable')
+      if(reloadRequest.current!==request||request.signal.aborted)return
+      window.clearTimeout(reloadTimer.current)
+      reloadTimer.current=window.setTimeout(cancelReload,5000)
+      window.location.replace(url.href)
+    } catch {
+      if(reloadRequest.current===request)cancelReload()
+    }
   }, [cancelReload])
   return { build, status, check, reload, updating, availableBuild, updateError, cancelReload }
 }

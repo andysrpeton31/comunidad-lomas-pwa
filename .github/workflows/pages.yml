@@ -13,6 +13,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 360, 393, 411, 480]
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -33,14 +37,16 @@ jobs:
         run: |
           export VITE_BUILD_ID="${GITHUB_SHA:0:7}"
           npm run build
-      - name: Test all mobile viewports in parallel
+      - name: Test viewport in Chromium
+        env:
+          TEST_WIDTH: ${{ matrix.width }}
         run: |
           npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
           CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
           if [ -z "$CHROMIUM_PATH" ]; then npx playwright install chromium --with-deps; fi
-          export CHROMIUM_PATH
-          node scripts/test-all-viewports.mjs
+          CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-viewport.mjs
       - uses: actions/upload-pages-artifact@v3
+        if: matrix.width == 393
         with:
           path: dist
   deploy:
