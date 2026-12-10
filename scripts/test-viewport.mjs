@@ -575,7 +575,7 @@ try{
   assert.equal(await sex.getByRole('button',{name:'Hembra',exact:true}).getAttribute('aria-pressed'),'true')
   assert.equal(await page.getByPlaceholder('Ingresá su nombre').inputValue(),'Luna de prueba')
   await page.getByRole('button',{name:'Continuar',exact:true}).click()
-  assert.ok(await page.locator('.castration-pet-icon img').evaluate(async el=>{await el.decode();return el.src.endsWith('/castration/cat.png')&&getComputedStyle(el).filter==='brightness(0)'}))
+  assert.ok(await page.locator('.castration-pet-icon img').evaluate(async el=>{await el.decode();return el.src.endsWith('/castration/cat.png')&&getComputedStyle(el).filter==='none'&&getComputedStyle(el).opacity==='1'}))
   await page.locator('[data-castration-page="castrationSchedule"]').getByRole('button',{name:'DEV · Autocompletar',exact:true}).click()
   assert.equal(await page.locator('[data-castration-page="castrationSchedule"]').getByRole('button',{name:'Continuar',exact:true}).isEnabled(),true)
   await page.locator('[data-castration-page="castrationSchedule"]').getByRole('button',{name:'Continuar',exact:true}).click()
