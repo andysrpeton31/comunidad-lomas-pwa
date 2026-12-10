@@ -149,3 +149,14 @@
 .account-delete .account-card-icon{background:#fff0f0}
 
 .profile-dev{min-height:64px;gap:8px}.profile-dev>strong{min-width:0;flex:1;overflow-wrap:anywhere}.profile-dev-build{font-size:14px;line-height:20px;font-weight:400;display:flex;align-items:center;gap:6px;max-width:45%;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.profile-dev-build i{display:block;width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}.profile-dev .account-card-icon svg{width:24px;height:24px;display:block}
+
+/* Profile CGM: real address and clickable Google Maps preview. */
+.account-new .account-cgm-map,.profile-content .account-cgm-map{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%);align-items:center;gap:16px;padding:16px;border-radius:16px;background:#fff}
+.account-cgm-copy{display:flex;flex-direction:column;gap:8px;min-width:0}
+.account-cgm-copy h2{font-size:18px;line-height:24px;font-weight:700;color:var(--primary);margin:0}
+.profile-content .account-cgm-copy strong{font-size:16px;line-height:20px;font-weight:600}
+.profile-content .account-cgm-copy p{font-size:14px;line-height:20px;margin:0;color:#555;overflow-wrap:normal}
+.account-cgm-map-link{position:relative;display:block;min-width:0;height:112px;border-radius:12px;overflow:hidden;background:var(--primary-100);color:var(--primary);text-decoration:none}
+.account-cgm-map-link iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+.account-cgm-map-link>span{position:absolute;bottom:0;left:0;right:0;background:#fff;color:var(--primary);padding:4px;font-size:12px;line-height:16px;font-weight:600;text-align:center}
+.account-cgm-map-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
