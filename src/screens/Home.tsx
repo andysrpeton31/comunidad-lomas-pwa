@@ -35,7 +35,7 @@ function Pic({name,size=24,className=''}:{name:string;size?:number;className?:st
 // Original Iconly Regular Light Profile, COMPONENTES 281:7048.
 function UserIcon(){return <img className="home-user-icon" src={import.meta.env.BASE_URL+'ui-kit/profile-outline.svg'} width={24} height={24} alt="" aria-hidden="true"/>}
 
-export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;onCloseDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
+export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,devUpdateAvailable,onUpdate,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;onCloseDev:()=>void;devBuild:string;devUpdateAvailable:boolean;onUpdate:()=>void;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
   const {tab,side,profileOpen,agendaOpen,profilePage,bookingPage,motion,revision,pending}=navigation
   const [agendaPage,setAgendaPage]=useState<AgendaPage>('landing')
@@ -240,9 +240,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reporte Vecinal'){showBooking('reportIdentity');return}if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else if(title==='Hospital de animales')showBooking('castrationEntry');else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
-      <div className="home-topbar">
+      <div className={'home-topbar'+(!internalTitle?' home-topbar-root':'')}>
         <button className="home-icon-button" type="button" aria-label={headerBack?'Volver':'Perfil'} aria-controls={headerBack?undefined:'home-profile'} onClick={()=>headerBack?goBack():showProfile()}>{headerBack?<ExplorationIcon name="back"/>:<UserIcon/>}</button>
-        {internalTitle?<strong className="home-internal-title" title={internalTitle}>{internalTitle}</strong>:<Brand white className="home-header-logo"/>}
+        {internalTitle?<strong className="home-internal-title" title={internalTitle}>{internalTitle}</strong>:<><Brand white className="home-header-logo"/>{devUpdateAvailable?<button type="button" className="home-build home-build-update" aria-label={'Versión '+devBuild+'. Actualizar aplicación'} onClick={onUpdate}>{devBuild}</button>:<span className="home-build" aria-label={'Versión '+devBuild}>{devBuild}</span>}</>}
         <button className="home-icon-button" type="button" aria-label={desiredSide==='notifications'?'Cerrar notificaciones':'Notificaciones'+(unread?' ('+unread+' sin leer)':'')} aria-expanded={side==='notifications'} aria-controls="home-push-notifications" onClick={e=>openSide('notifications',e.currentTarget)}><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/bell-'+(unread?'on':'off')+'.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </div>
     </header>

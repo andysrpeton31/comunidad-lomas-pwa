@@ -98,6 +98,10 @@ try{
   await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click()
   await page.locator('.home-header').waitFor()
   await check(width+' Inicio')
+  const buildLabel=page.locator('.home-topbar-root .home-build')
+  assert.match(await buildLabel.innerText(),/^[A-Z0-9]{3}$/)
+  const headerBuildGeometry=await page.locator('.home-topbar-root').evaluate(el=>{const logo=el.querySelector('.home-header-logo').getBoundingClientRect(),build=el.querySelector('.home-build').getBoundingClientRect(),bell=el.lastElementChild.getBoundingClientRect();return build.left>=logo.right-1&&build.right<=bell.left+8})
+  assert.ok(headerBuildGeometry,'Build label fits between brand and bell')
   // Category shortcuts leave the standard gutter above the target card.
   await page.locator('.home-category-grid').getByRole('button',{name:'Documentación',exact:true}).click()
   const categoryPane=page.locator('[data-tab-index="2"][data-motion-role="current"]')

@@ -397,3 +397,12 @@
 @keyframes favorite-demo-scale{0%,14%{transform:scale(1)}36%,40%{transform:scale(1.2)}58%,100%{transform:scale(1)}}
 @keyframes favorite-demo-mark{0%,24.99%,100%{visibility:hidden}25%,99.99%{visibility:visible}}
 @media(prefers-reduced-motion:reduce){.favorite-help-demo *{animation:none!important}.favorite-help-card{transform:translateX(64px)}.favorite-help-rear{background:var(--primary)}.favorite-help-outline{visibility:hidden}.favorite-help-filled{visibility:visible;transform:translate(-50%,-50%)}.favorite-help-marker{visibility:visible}}
+
+/* Version remains in the gap between the centered home brand and bell. */
+.home-topbar-root{position:relative}
+.home-topbar-root .home-header-logo{grid-column:2;grid-row:1}
+.home-topbar-root .home-icon-button:last-child{grid-column:3;grid-row:1}
+.home-build{position:absolute;left:calc(75% + 25px);top:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:600;line-height:16px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;background:none;border:0;padding:0;white-space:nowrap}
+.home-build-update{text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-width:36px;min-height:40px}
+.home-build-update:focus-visible{outline:2px solid white;outline-offset:2px;border-radius:4px}
+@media(max-width:360px){.home-build{left:calc(75% + 18px);font-size:10px}.home-topbar-root .home-header-logo{width:132px}}
