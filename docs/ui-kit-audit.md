@@ -122,3 +122,6 @@ Se reemplaza la tarjeta de acceso anterior por nombre y domicilio a la izquierda
 
 ## Home · contraste de favoritos y megáfono
 Borde de 1 px en Primary 600 (var(--primary)) para favoritos guardados y estado vacío. Reporte vecinal reemplaza el pin por un SVG local de megáfono, diseño Campaign de estilo Material Icons, 32 px, sin dependencia de fuentes remotas; referencia https://github.com/google/material-design-icons (Apache-2.0). No se pudo cotejar el archivo SVG original exacto en esta sesión. Se mantienen dimensiones, navegación y colores del resto de la tarjeta. Pruebas agregadas para icono y contraste de borde. Sin cambios en Figma.
+
+## Home · búsqueda tolerante a errores
+Motor compartido de normalización, coincidencias parciales y distancia Damerau (1 edición para palabras de 3–6 caracteres, 2 desde 7). Sugerencias únicamente en Home desde tres caracteres, hasta ocho, ordenadas por relevancia, con etiquetas Categoría/Trámite, teclado y cierre al perder foco. Categoría navega al grupo, trámite filtra por título sin iniciar trámite, Enter/lupa envía consulta original a Trámites; allí no se replica el dropdown y se mantienen resultados agrupados. Catálogo completo incluyendo no habilitados, sin alterar estados. Sin dependencias externas. Pruebas de umbral, transposición, selección y resultados agregadas. No es corrector lingüístico universal.

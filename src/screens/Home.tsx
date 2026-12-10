@@ -8,6 +8,7 @@ import '../styles/home.css'
 import { Dropdown } from '../components/UIControls'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 import { procedureItems, isProcedureEnabled } from '../services/procedureCatalog'
+import { getSuggestions, matchesSearch, normalizeSearch, type SearchSuggestion } from '../services/procedureSearch'
 import { FavoriteSwipeButton, FavoriteIcon } from '../components/FavoriteControls'
 import { readFavorites, saveFavorites, favoriteIcon } from '../services/favorites'
 
@@ -32,7 +33,7 @@ function Pic({name,size=24,className=''}:{name:string;size?:number;className?:st
 }
 // Original Iconly Regular Light Profile, COMPONENTES 281:7048.
 function UserIcon(){return <img className="home-user-icon" src={import.meta.env.BASE_URL+'ui-kit/profile-outline.svg'} width={24} height={24} alt="" aria-hidden="true"/>}
-function norm(s:string){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+
 export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAvailable,devOpen}:{firstName:string;onLogout:()=>void;onDelete:()=>void;onOpenDev:()=>void;devBuild:string;devUpdateAvailable:boolean;devOpen:boolean}){
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
   const {tab,side,profileOpen,agendaOpen,profilePage,bookingPage,motion,revision,pending}=navigation
@@ -60,6 +61,10 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
   },[motion,revision])
   const navActive=nav[tab][1]
   const [query,setQuery]=useState('')
+  const [searchFocused,setSearchFocused]=useState(false)
+  const [suggestionIndex,setSuggestionIndex]=useState(-1)
+  const suggestions=getSuggestions(query,categories)
+  const showSuggestions=searchFocused&&normalizeSearch(query).replace(/ /g,'').length>=3
   const [homeCategoriesExpanded,setHomeCategoriesExpanded]=useState(false)
   const [favorites,setFavorites]=useState(readFavorites)
   const [favoriteNotice,setFavoriteNotice]=useState<{title:string;saved:boolean}|null>(null)
@@ -180,9 +185,11 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
     if(tab===1&&bookingPage!=='gestiones'){const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',cancel:'detail'};if(['rules','categories','sports','health'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
-  function search(e:FormEvent){e.preventDefault();showProcedures();setProcedureQuery(query.trim());setExpandedCategories(Object.keys(procedureItems))}
+  function submitSearch(value:string){setSearchFocused(false);setSuggestionIndex(-1);showProcedures();setProcedureQuery(value.trim())}
+  function chooseSuggestion(item:SearchSuggestion){setSearchFocused(false);setSuggestionIndex(-1);setQuery(item.title);if(item.kind==='category')showCategory(item.key);else submitSearch(item.title)}
+  function search(e:FormEvent){e.preventDefault();if(showSuggestions&&suggestionIndex>=0&&suggestions[suggestionIndex])chooseSuggestion(suggestions[suggestionIndex]);else submitSearch(query)}
   const filtered=!!(typeFilter||procedureQuery.trim())
-  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||norm(label+' '+item.title).includes(norm(procedureQuery.trim()))))})).filter(group=>group.items.length>0)
+  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||(matchesSearch(procedureQuery,item.title)||matchesSearch(procedureQuery,label))))})).filter(group=>group.items.length>0)
   const resultCount=results.reduce((n,g)=>n+g.items.length,0)
   const changeProcedureQuery=(value:string)=>{setProcedureQuery(value);setExpandedCategories(Object.keys(procedureItems))}
   const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(Object.keys(procedureItems))}
@@ -219,10 +226,13 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,devBuild,devUpdateAv
             <main className="home-content">
       <div className="home-welcome-module">
       <div className="home-welcome-copy"><h1 className="home-welcome">¡Hola, {firstName}!</h1><p>¿En qué podemos ayudarte?</p></div>
+      <div className="home-search-wrapper" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)){setSearchFocused(false);setSuggestionIndex(-1)}}}>
       <form className={'home-search'+(query.trim()?' is-filled':'')} onSubmit={search}>
-        <input type="search" placeholder="Buscar" aria-label="Buscar servicios" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <input type="search" role="combobox" placeholder="Buscar" aria-label="Buscar servicios" aria-autocomplete="list" aria-expanded={showSuggestions} aria-controls={showSuggestions?'home-search-suggestions':undefined} aria-activedescendant={showSuggestions&&suggestionIndex>=0?'home-suggestion-'+suggestionIndex:undefined} value={query} onFocus={()=>setSearchFocused(true)} onChange={e=>{setQuery(e.target.value);setSearchFocused(true);setSuggestionIndex(-1)}} onKeyDown={e=>{if(e.key==='Escape'){setSearchFocused(false);setSuggestionIndex(-1);e.preventDefault()}else if(e.key==='ArrowDown'&&suggestions.length){e.preventDefault();setSearchFocused(true);setSuggestionIndex(i=>Math.min(i+1,suggestions.length-1))}else if(e.key==='ArrowUp'&&showSuggestions){e.preventDefault();setSuggestionIndex(i=>Math.max(-1,i-1))}}}/>
         <button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt="" aria-hidden="true"/></button>
       </form>
+      {showSuggestions&&<div className="home-suggestions" id="home-search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda">{suggestions.length?suggestions.map((item,i)=><button type="button" role="option" aria-selected={suggestionIndex===i} id={'home-suggestion-'+i} key={item.kind+item.key+item.title} tabIndex={-1} onPointerDown={e=>e.preventDefault()} onClick={()=>chooseSuggestion(item)}><ExplorationIcon name={item.key==='unclassified'?'info':item.key}/><span><strong>{item.title}</strong><small>{item.kind==='category'?'Categoría':'Trámite'}</small></span><ExplorationIcon name="chevron" className="home-suggestion-chevron"/></button>):<p role="status">No encontramos coincidencias.</p>}</div>}
+      </div>
       </div>
       <section className="home-quick-section"><div className="home-section-heading"><h2>Favoritos</h2><p>Accedé rápido a tus trámites favoritos.</p></div>{favorites.length?<div className="home-quick-grid" aria-label="Favoritos desplazables">{favorites.map(title=><button key={title} type="button" className="home-quick-card favorite-card" aria-label={title} onClick={()=>activateProcedure(title)}><ExplorationIcon name={favoriteIcon(title)}/><span className="favorite-card-label">{title}</span><span className="favorite-card-marker" aria-hidden="true"><FavoriteIcon filled/></span></button>)}</div>:<button type="button" className="favorite-empty" onClick={()=>showProcedures()}><FavoriteIcon/><span><strong>Agregá tus favoritos</strong><small>Deslizá un trámite hacia la derecha para guardarlo acá.</small></span><ExplorationIcon name="chevron"/></button>}</section>
       <h2 className="home-news-title">Destacados</h2>
