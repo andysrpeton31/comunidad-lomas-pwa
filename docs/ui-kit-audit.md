@@ -215,3 +215,6 @@ Selección temporal mediante X Material Icons; tarjeta marcada con borde/texto/i
 
 ## Estabilización de publicaciones · diagnóstico runs 95–102
 Run 95 TS (Home), 96 locator copy, 97 EDE éxito 109s, 98 X descentrada, 99 lockfile ausente, 100 844 éxito 150s, 101/102 actualización: timeout en waitFor(.update-splash) con navegación pendiente. Se restablece el workflow matriz de cinco runners de la publicación EDE, que resultó más rápido en las ejecuciones observadas que tres Chromium en un único runner. No se reduce cobertura. Actualización verifica HTML publicado mediante fetch abortable antes de navegar, recuperación de pantalla si falla/red cuelga. Test de watchdog intercepta fetch no navegación, luego prueba recarga real. La versión visible es últimos tres caracteres del SHA abreviado de siete. Pendiente validar publicación y duración del nuevo run.
+
+## Accesos directos · confirmar o descartar
+Se reemplaza el tachito de cabecera por dos Material Icons de 24px, check primero (Green500 existente #2ABB5B) y X después (Red500 existente #FF344F). Check ejecuta selección temporal; X sale sin persistir cambios, elimina marcas. Se mantienen X individuales, selección Red600 y deshacer. Pruebas de orden, colores, descarte sin modificar almacenamiento y confirmación múltiple. 2A4 publicada con éxito.
