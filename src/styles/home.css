@@ -414,8 +414,7 @@
 
 .material-icon{display:block;flex:none;margin:0}
 .shortcut-edit-actions{display:flex;align-items:center;gap:0;flex:none}
-.shortcut-edit-actions .shortcut-confirm{color:var(--kit-success)}
-.shortcut-edit-actions .shortcut-cancel{color:var(--kit-error)}
+.shortcut-edit-actions .shortcut-confirm,.shortcut-edit-actions .shortcut-cancel{color:var(--primary)}
 .home-content .home-quick-section .favorite-card.shortcut-marked{border-color:var(--red-600);color:var(--red-600);background:#fff0f0}
 .home-content .favorite-card.shortcut-marked .shortcut-remove{color:var(--red-600)}
 .home-content .favorite-card.shortcut-marked>.exploration-icon{filter:brightness(0) saturate(100%) invert(21%) sepia(93%) saturate(2859%) hue-rotate(348deg) brightness(87%) contrast(101%)}

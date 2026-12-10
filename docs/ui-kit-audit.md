@@ -218,3 +218,6 @@ Run 95 TS (Home), 96 locator copy, 97 EDE éxito 109s, 98 X descentrada, 99 lock
 
 ## Accesos directos · confirmar o descartar
 Se reemplaza el tachito de cabecera por dos Material Icons de 24px, check primero (Green500 existente #2ABB5B) y X después (Red500 existente #FF344F). Check ejecuta selección temporal; X sale sin persistir cambios, elimina marcas. Se mantienen X individuales, selección Red600 y deshacer. Pruebas de orden, colores, descarte sin modificar almacenamiento y confirmación múltiple. 2A4 publicada con éxito.
+
+## Accesos directos · edición contextual
+Se reutiliza exactamente ExplorationIcon profile-edit de la tarjeta ¡Hola, Vecino! (mismo PNG existente); no lápiz Material relleno. Check aparece solamente con selección pendiente y desaparece al desmarcar todos; X siempre visible en edición. Ambos Primary600 #236999. Subtítulo constante. Se conserva selección Red600, cancelación y confirmación múltiple. Pruebas ajustadas para asset, orden, visibilidad y color. 302 publicada correctamente.

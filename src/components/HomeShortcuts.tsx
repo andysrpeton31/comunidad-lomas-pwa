@@ -13,8 +13,8 @@ export function HomeShortcuts({items,editing,onToggle,onOpen,onRemove,onBrowse}:
  function discard(){setPending([]);onToggle()}
  return <section className="home-quick-section">
   <div className="home-section-heading">
-   <div className="shortcut-heading"><h2>Accesos directos</h2>{items.length>0&&(editing?<div className="shortcut-edit-actions"><button className="shortcut-edit shortcut-confirm" type="button" aria-label="Confirmar eliminación de accesos directos" onClick={finish}><MaterialIcon name="check"/></button><button className="shortcut-edit shortcut-cancel" type="button" aria-label="Cancelar edición de accesos directos" onClick={discard}><MaterialIcon name="close"/></button></div>:<button className="shortcut-edit" type="button" aria-label="Editar accesos directos" aria-pressed={false} onClick={()=>{setPending([]);onToggle()}}><MaterialIcon name="edit"/></button>)}</div>
-   <p>{editing?'Marcá los accesos que querés quitar y confirmá los cambios.':'Accedé rápido a tus trámites favoritos.'}</p>
+   <div className="shortcut-heading"><h2>Accesos directos</h2>{items.length>0&&(editing?<div className="shortcut-edit-actions">{pending.length>0&&<button className="shortcut-edit shortcut-confirm" type="button" aria-label="Confirmar eliminación de accesos directos" onClick={finish}><MaterialIcon name="check"/></button>}<button className="shortcut-edit shortcut-cancel" type="button" aria-label="Cancelar edición de accesos directos" onClick={discard}><MaterialIcon name="close"/></button></div>:<button className="shortcut-edit" type="button" aria-label="Editar accesos directos" aria-pressed={false} onClick={()=>{setPending([]);onToggle()}}><ExplorationIcon name="profile-edit"/></button>)}</div>
+   <p>Accedé rápido a tus trámites favoritos.</p>
   </div>
   {items.length?<div className="home-quick-grid" aria-label="Accesos directos desplazables">{items.map(title=>{
    const Tag=editing?'div':'button'
