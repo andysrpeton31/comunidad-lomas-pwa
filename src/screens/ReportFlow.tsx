@@ -39,7 +39,7 @@ export function ReportFlow({page,onNavigate,onHome,onComplete,onDetail}:{page:Re
  async function addPhotos(files:FileList|null){if(!files)return;setPhotoError('');const selected=Array.from(files);if(selected.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024)){setPhotoError('Elegí fotos JPG, PNG o WEBP de hasta 5 MB.');return}if(photos.length+selected.length>3){setPhotoError('Podés agregar hasta 3 fotos.');return}try{const images=await Promise.all(selected.map(f=>new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,960/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);const ctx=canvas.getContext('2d');if(!ctx){reject(Error('canvas'));return}ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.65))};img.onerror=reject;img.src=String(reader.result)};reader.onerror=reject;reader.readAsDataURL(f)})));setPhotos(old=>[...old,...images].slice(0,3))}catch{setPhotoError('No pudimos cargar una de las fotos.')}} 
  function fillDetails(){setDescription(category==='Alumbrado Público'&&subtype==='Luminaria no enciende'?'Luminaria de prueba no enciende.':'Reporte de prueba: '+category+' · '+subtype+'.');setPhotoError('');setSubmitError('');setPhotos(old=>old.length?old:[demoPhoto])}
  function finish(){
-  if(submitted.current)return;
+  if(submitted.current||completed)return;
   setSubmitError('');
   if(!validIdentity){setSubmitError('Revisá tus datos personales antes de enviar.');return}
   if(!category||!reportCategories[category]?.includes(subtype)){setSubmitError('Revisá la categoría y el subtipo del reporte.');return}
@@ -49,7 +49,7 @@ export function ReportFlow({page,onNavigate,onHome,onComplete,onDetail}:{page:Re
   const now=Date.now(),report:LocalReport={id:String(now),status:'registered',category,subtype,address,description:description.trim(),createdAt:now,photos};
   try{saveReport(report)}catch{setSubmitError('No se pudo guardar el reporte en este dispositivo. Quitá alguna foto o liberá espacio y volvé a intentar.');submitted.current=false;setSaving(false);return}
   setCompleted(report);onComplete(report);onNavigate('reportConfirmed');
-  submitted.current=false;setSaving(false);
+  setSaving(false);
  }
  const back=()=>{setSubmitError('');if(index>0)onNavigate(pages[index-1]);else onHome()}
  const next=()=>onNavigate(pages[index+1])
