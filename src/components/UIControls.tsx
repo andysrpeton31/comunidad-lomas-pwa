@@ -35,3 +35,6 @@ export function PasswordStrength({checks,requirements}:{checks:boolean[];require
   const complete=checks.every(Boolean)
   return <div className={'kit-strength'+(complete?' complete':'')}><div className="kit-strength-bars">{checks.map((ok,i)=><span key={i} className={ok?'valid':''}/>)}</div><strong>{complete?'Tu contraseña cumple los requisitos':'Requisitos para una contraseña segura'}</strong><ul>{requirements.map((t,i)=><li key={t} className={checks[i]?'valid':''}><MaterialIcon name={checks[i]?'check':'close'} style={{color:checks[i]?'var(--kit-success)':'var(--kit-error)'}}/>{t}</li>)}</ul></div>
 }
+
+/** Local-only helper: fills the current step, never submits or navigates. */
+export function DevAutofill({onFill,disabled=false}:{onFill:()=>void;disabled?:boolean}){return <button type="button" className="dev-autofill" onClick={onFill} disabled={disabled}><MaterialIcon name="code" size={16}/>DEV · Autocompletar</button>}
