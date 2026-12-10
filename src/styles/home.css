@@ -418,3 +418,6 @@
 .home-content .home-quick-section .favorite-card.shortcut-marked{border-color:var(--red-600);color:var(--red-600);background:#fff0f0}
 .home-content .favorite-card.shortcut-marked .shortcut-remove{color:var(--red-600)}
 .home-content .favorite-card.shortcut-marked>.exploration-icon{filter:brightness(0) saturate(100%) invert(21%) sepia(93%) saturate(2859%) hue-rotate(348deg) brightness(87%) contrast(101%)}
+
+/* Enabled catalogue entries without an implemented flow retain interaction and a distinct blue surface. */
+.home-procedures .procedure-items .procedure-swipe-button[data-flow="pending"]:not(:disabled){background:var(--primary-100);color:var(--primary)}

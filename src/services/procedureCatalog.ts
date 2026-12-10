@@ -211,3 +211,11 @@ export const procedureItems:Record<string,Procedure[]>={
   ]
 }
 export function isProcedureEnabled(title:string){return Object.values(procedureItems).flat().some(item=>item.title===title&&item.enabled)}
+
+// Availability in the catalogue is distinct from an implemented prototype route.
+export const procedureFlows: Readonly<Record<string,'reportIdentity'|'rules'|'agenda'|'castrationEntry'|undefined>>={
+  'Reporte Vecinal':'reportIdentity',
+  'Reserva de cancha de pádel':'rules',
+  'Agenda de la Comunidad':'agenda',
+  'Hospital de animales':'castrationEntry',
+}

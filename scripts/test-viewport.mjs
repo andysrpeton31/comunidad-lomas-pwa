@@ -308,6 +308,8 @@ try{
   const procedures=page.locator('.home-procedures:visible')
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
   assert.equal(await procedures.locator('.procedure-item-description').count(),27)
+  assert.equal(await procedures.getByRole('button',{name:'Reserva de cancha de pádel',exact:true}).getAttribute('data-flow'),'implemented')
+  for(const title of ['Cartelera teatral','Inscripciones deportivas anuales','Cursos de oficios','Propuestas de la Comunidad']){const item=procedures.getByRole('button',{name:title,exact:true});assert.equal(await item.getAttribute('data-flow'),'pending');assert.equal(await item.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(229, 240, 249)');assert.equal(await item.isEnabled(),true)}
   const collapseAll=procedures.getByRole('button',{name:'Contraer todos',exact:true})
   await collapseAll.click()
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),0)
@@ -508,6 +510,7 @@ try{
   await page.locator('.home-footer').getByRole('button',{name:'Gestiones',exact:true}).click()
   await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
   assert.equal(await page.locator('.management-list-card:visible').count(),1)
+  assert.deepEqual(await page.locator('.management-list-title strong:visible').first().evaluate(el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight]),['18px','700'])
   await page.getByRole('button',{name:'Historial',exact:true}).click()
   assert.equal(await page.locator('.management-list-card:visible').count(),2)
   await page.getByRole('button',{name:'En trámite',exact:true}).click()

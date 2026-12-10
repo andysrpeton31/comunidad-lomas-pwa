@@ -230,3 +230,6 @@ Inicio / Trámites / Gestiones / Asistencia. TAB centralizado en navigationMotio
 
 ## Mis gestiones y ubicación de castración
 Se retira CTA Ver trámites. Tabs En trámite/Historial sin relleno, texto activo Primary600 bold, subrayado 2px. Hospital de Animales, 12 de Octubre 1100, Lomas de Zamora, sede única compartida entre entrada (después de apertura), ticket previo/final y detalle sin ticket; listado incluye sede. Fuente oficial https://lomasdezamora.gov.ar/hospital-animales. Horarios/turnos simulados. El mapa usa preview ilustrativa compartida, con enlace de dirección real. BookingTicket respeta etiqueta de trámite y no fuerza TIPO DE JUEGO. D31 publicada correctamente.
+
+## Jerarquía de gestiones y trámites
+Gestiones: títulos conservan 18px (última indicación), peso 700, detalle intacto; CTA Ver trámites ya retirado en ambos estados por F5A. Trámites: catálogo habilitado sin ruta implementada usa Primary100 #E5F0F9 y texto Primary600; deshabilitados conservan gris, implementados conservan azul existente. Registro procedureFlows único para navegación y estilo. Castración: encabezados Turnos disponibles/Próxima apertura, Ubicación, Antes de solicitar 18px/24px bold; nombre del hospital en tarjeta inicial 16px bold. F5A publicada correctamente.

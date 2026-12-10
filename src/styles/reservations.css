@@ -146,7 +146,7 @@
 .management-location a .management-icon{width:16px;height:16px}
 .management-list-card{gap:12px}
 .management-list-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.management-list-title strong{font-size:18px;font-weight:600;min-width:0}
+.management-list-title strong{font-size:18px;font-weight:700;min-width:0}
 .management-list-card p{font-size:14px}
 .management-list-status{display:flex;align-items:center;border-top:1px solid #e5e5e5;padding-top:12px;font-size:14px;color:#777}
 .management-empty{padding:24px 16px;border:1px solid #e5e5e5;border-radius:16px;text-align:center}
@@ -211,7 +211,8 @@
 .castration-flow p{line-height:24px;color:#3d3d3d;margin:0}
 .castration-status,.castration-type{align-self:flex-start;border-radius:20px;padding:6px 12px;font-size:14px;line-height:20px;font-weight:500;background:#e2edff;color:#066fff}
 .castration-status.closed{background:#fff9df;color:#d48700}
-.castration-flow .castration-info h2{color:var(--primary);font-size:18px;font-weight:600}
+.castration-flow .castration-info h2,.castration-flow .management-location-section h2{color:var(--primary);font-size:18px;line-height:24px;font-weight:700}
+.castration-flow .management-location-section .report-location-copy strong{font-weight:700}
 .castration-opening{border:1px solid #dedede;border-radius:12px;display:flex;align-items:center;gap:12px;padding:16px;color:#3d3d3d}
 .castration-opening .exploration-icon{width:24px;height:24px;flex:none}
 .castration-opening p,.castration-notify p{font-size:14px;line-height:20px}
