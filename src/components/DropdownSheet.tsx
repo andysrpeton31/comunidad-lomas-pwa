@@ -16,7 +16,8 @@ export function DropdownSheet({id,label,value,options,onDismiss,onPick}:Props){
   const result=useRef<{value?:string}|null>(null)
   const callback=useRef({onDismiss,onPick})
   callback.current={onDismiss,onPick}
-  const {compact,max}=sheetBounds(viewport,options.length)
+  const [naturalHeight,setNaturalHeight]=useState<number|undefined>(undefined)
+  const {compact,max}=sheetBounds(viewport,options.length,naturalHeight)
   const height=dragHeight??(snap==='expanded'?max:compact)
   useLayoutEffect(()=>{
     const el=dialog.current
@@ -36,6 +37,23 @@ export function DropdownSheet({id,label,value,options,onDismiss,onPick}:Props){
     window.visualViewport?.addEventListener('resize',update)
     return()=>{window.removeEventListener('resize',update);window.visualViewport?.removeEventListener('resize',update)}
   },[])
+  useLayoutEffect(()=>{
+    const el=dialog.current,rows=list.current
+    if(!el||!rows)return
+    const measure=()=>{
+      const style=getComputedStyle(el),header=el.querySelector<HTMLElement>('.kit-sheet-header'),grabber=el.querySelector<HTMLElement>('.kit-sheet-grabber')
+      if(!header||!grabber)return
+      const gap=parseFloat(getComputedStyle(rows).rowGap)||0
+      const children=Array.from(rows.children) as HTMLElement[]
+      const content=children.reduce((sum,child)=>sum+child.getBoundingClientRect().height,0)+Math.max(0,children.length-1)*gap
+      const total=Math.ceil(content+grabber.getBoundingClientRect().height+header.getBoundingClientRect().height+(parseFloat(getComputedStyle(header).marginBottom)||0)+(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0))
+      if(total>0)setNaturalHeight(old=>old===total?old:total)
+    }
+    measure()
+    const observer=new ResizeObserver(measure)
+    observer.observe(el);Array.from(rows.children).forEach(child=>observer.observe(child))
+    return()=>observer.disconnect()
+  },[options,viewport])
   function dismiss(picked?:string){
     if(result.current)return
     result.current=picked===undefined?{}:{value:picked}
@@ -94,6 +112,6 @@ export function DropdownSheet({id,label,value,options,onDismiss,onPick}:Props){
   }}>
     <button type="button" className="kit-sheet-grabber" aria-label={snap==='compact'?'Expandir selector':'Reducir selector'} aria-expanded={snap==='expanded'} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerCancel} onLostPointerCapture={pointerCancel} onKeyDown={e=>{if(e.key==='ArrowDown'){e.stopPropagation();e.preventDefault();if(snap==='expanded')setSnap('compact');else dismiss()}else if(e.key==='ArrowUp'){e.stopPropagation();e.preventDefault();setSnap('expanded')}}} onClick={e=>{if(e.detail===0&&!closing)setSnap(s=>s==='compact'?'expanded':'compact')}}><span aria-hidden="true"/></button>
     <header className="kit-sheet-header"><h2 id={id+'-title'}>{label}</h2></header>
-    <div className="kit-sheet-options" ref={list} role="radiogroup" aria-label={label}>{options.length?options.map(o=><button key={o.value} type="button" role="radio" aria-checked={o.value===value} disabled={o.disabled||closing} onClick={()=>dismiss(o.value)}><span>{o.label}</span>{o.value===value&&<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>}</button>):<p>No hay opciones disponibles.</p>}</div>
+    <div className="kit-sheet-options" style={{overflowY:naturalHeight!==undefined&&height>=naturalHeight?'hidden':'auto'}} ref={list} role="radiogroup" aria-label={label}>{options.length?options.map(o=><button key={o.value} type="button" role="radio" aria-checked={o.value===value} disabled={o.disabled||closing} onClick={()=>dismiss(o.value)}><span>{o.label}</span>{o.value===value&&<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>}</button>):<p>No hay opciones disponibles.</p>}</div>
   </dialog>,document.body)
 }

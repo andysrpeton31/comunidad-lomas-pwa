@@ -164,3 +164,6 @@ Reporte paso 3: DEV completa Albarracín 2042 y activa verificación simulada. D
 
 ## Home · sugerencias independientes
 Se elimina el contenedor blanco general. Cada resultado es una tarjeta blanca independiente, radio16, padding12, min-height64 y gap8 visible del fondo Primary100. Lista transparente sin borde ni padding, altura máxima min(320px,38dvh), scroll táctil vertical nativo sin barra visible, sin encoger filas. Mantenemos icono de categoría en tile40, trámites sin icono, chevrón, cruz roja y búsqueda. Navegación por teclado desplaza opción activa; pruebas de geometría y scroll agregadas. Versión anterior f449e9e publicada correctamente.
+
+## Reporte vecinal · refinamientos
+Dropdown calcula altura natural desde filas reales, separaciones, grabber, header y safe area; tres opciones sin scroll cuando caben, listas extensas limitadas al viewport y ampliables. Paso 3: título Ubicación verificada fuera de tarjeta, dirección izquierda, Cambiar como enlace visual, mapa al 40% a derecha y sin márgenes internos; Albarracín usa imagen ilustrativa local identificada como referencia, Las Heras usa tiles del CGM. No hay geocodificación real. Paso 4: grip propio dentro del textarea, separado de curva, arrastre vertical y flechas de teclado. Pruebas agregadas. Versión anterior publicada con éxito.
