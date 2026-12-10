@@ -39,7 +39,6 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const [navigation,dispatchNavigation]=useReducer(navigationReducer,initialNavigation)
   const {tab,side,profileOpen,agendaOpen,profilePage,bookingPage,motion,revision,pending}=navigation
   useEffect(()=>{if(tab!==0||side||profileOpen||agendaOpen)setEditingShortcuts(false)},[tab,side,profileOpen,agendaOpen])
-  useEffect(()=>{if(!favorites.length)setEditingShortcuts(false)},[favorites.length])
   const [agendaPage,setAgendaPage]=useState<AgendaPage>('landing')
   const [agendaReturn,setAgendaReturn]=useState<AgendaPage>('landing')
   const [agendaSession,setAgendaSession]=useState(0)
@@ -72,6 +71,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const [homeCategoriesExpanded,setHomeCategoriesExpanded]=useState(false)
   const [favorites,setFavorites]=useState(readFavorites)
   const [editingShortcuts,setEditingShortcuts]=useState(false)
+  useEffect(()=>{if(!favorites.length)setEditingShortcuts(false)},[favorites.length])
   const [favoriteNotice,setFavoriteNotice]=useState<{title:string;saved:boolean}|null>(null)
   useEffect(()=>saveFavorites(favorites),[favorites])
   useEffect(()=>{if(!favoriteNotice)return;const timer=window.setTimeout(()=>setFavoriteNotice(null),3500);return()=>window.clearTimeout(timer)},[favoriteNotice])
