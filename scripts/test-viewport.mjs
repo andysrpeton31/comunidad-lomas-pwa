@@ -142,6 +142,7 @@ try{
   assert.equal(await clearHomeSearch.count(),1)
   assert.equal(await page.locator('.home-welcome-module .home-search').getByRole('button',{name:'Buscar',exact:true}).count(),0)
   await clearHomeSearch.click()
+  await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
   assert.equal(await homeSearch.inputValue(),'')
   assert.equal(await page.locator('#home-search-suggestions').count(),0)
   assert.equal(await page.locator('.home-welcome-module .home-search').getByRole('button',{name:'Buscar',exact:true}).count(),1)

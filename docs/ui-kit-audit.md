@@ -140,3 +140,6 @@ Trámites sin icono inicial; categorías conservan icono propio y ambos conserva
 
 ## Navegación · cabeceras principales
 Inicio conserva logo y usuario; Gestiones (Mis gestiones), Trámites y Asistencia muestran título y flecha a Inicio, campana intacta. Mis gestiones y Asistencia pierden título duplicado en contenido; Asistencia pierde botón redundante Volver al inicio. Selector En trámite/Historial activo Primary 600. Flujos internos de reservas, agenda, perfil y notificaciones conservan regreso contextual. Detalles de gestión mantienen título descriptivo en contenido y Mis gestiones en header. Pruebas de regreso a Home y encabezados actualizadas. Sin cambios Figma.
+
+## Corrección de publicación
+La ejecución 74 compiló pero falló en los cinco viewports al borrar la búsqueda: el botón cambiaba de tipo button a submit durante el click. Se previene la acción por defecto y se mantiene type=button en ambos estados, con envío explícito por teclado o acción de búsqueda. Se conserva la prueba de limpieza y se comprueba permanencia en Home. Incluye cabeceras principales del commit anterior.
