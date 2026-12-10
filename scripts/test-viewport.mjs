@@ -37,6 +37,7 @@ try{
   page.setDefaultTimeout(10000)
   // External maps are not part of the local UI contract; avoid network stalls in CI.
   await page.route('https://www.google.com/maps/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<html><body>Mapa de prueba</body></html>'}))
+  await page.route('https://tile.openstreetmap.org/**',route=>route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e5e5e5"/></svg>'}))
   const cdp=await context.newCDPSession(page)
   async function check(label){
    await page.waitForTimeout(360)
@@ -225,8 +226,12 @@ try{
   assert.ok((await cgmCard.innerText()).includes('Las Heras 2299'))
   const cgmLink=cgmCard.getByRole('link',{name:'Ver CGM Lomas en Google Maps'})
   assert.ok(decodeURIComponent(await cgmLink.getAttribute('href')).includes('Las Heras 2299'))
-  assert.ok(decodeURIComponent(await cgmLink.locator('iframe').getAttribute('src')).includes('Las Heras 2299'))
-  assert.ok(await cgmCard.evaluate(el=>el.querySelector('.account-cgm-copy').getBoundingClientRect().right<=el.querySelector('.account-cgm-map-link').getBoundingClientRect().left))
+  assert.equal(await cgmLink.locator('iframe').count(),0)
+  assert.equal(await cgmLink.locator('.account-cgm-tiles img').count(),4)
+  assert.equal(await cgmCard.getByText('Ver mapa',{exact:true}).count(),0)
+  assert.equal(await cgmCard.getByRole('link',{name:'© OpenStreetMap'}).count(),1)
+  const cgmGeometry=await cgmCard.evaluate(el=>{const card=el.getBoundingClientRect(),map=el.querySelector('.account-cgm-preview').getBoundingClientRect(),copy=el.querySelector('.account-cgm-copy').getBoundingClientRect();return {top:Math.round(map.top-card.top),right:Math.round(card.right-map.right),bottom:Math.round(card.bottom-map.bottom),separate:copy.right<=map.left}})
+  assert.deepEqual(cgmGeometry,{top:1,right:1,bottom:1,separate:true})
   assert.equal(await profilePane.getByRole('button',{name:/Menú DEV/}).count(),1)
   assert.equal(await profilePane.getByRole('button',{name:'Cerrar sesión',exact:true}).count(),1)
   await page.setViewportSize({width,height:height-70})
