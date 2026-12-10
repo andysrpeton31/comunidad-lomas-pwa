@@ -165,5 +165,7 @@
 .account-cgm-tiles{position:absolute;left:calc(50% - 155.72px);top:calc(50% - 238.03px);display:grid;grid-template-columns:256px 256px;grid-template-rows:256px 256px;width:512px;height:512px;pointer-events:none}
 .account-cgm-tiles img{display:block;width:256px;height:256px;max-width:none;object-fit:fill}
 .account-cgm-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);pointer-events:none}
+.account-cgm-building{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--primary);filter:drop-shadow(0 1px 2px #0003)}
+.account-cgm-building>.material-icon{width:20px;height:20px}
 .account-cgm-attribution{position:absolute;right:0;bottom:0;padding:1px 3px;background:rgba(255,255,255,.88);color:#444;font-size:9px;line-height:12px;text-decoration:none;white-space:nowrap}
 .account-cgm-map-link:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
