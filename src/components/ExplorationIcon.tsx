@@ -3,7 +3,7 @@ const sizes:Record<string,[number,number]>={doc:[26,26],health:[26,26],payments:
 export function ExplorationIcon({name,className=''}:{name:string;className?:string}){
  const [width,height]=sizes[name]??[24,24]
  // Original navigation, back arrow, species pictograms and Google brand mark are intentional exceptions.
- if(name==='dog'||name==='cat')return <img className={'exploration-icon '+className} width={width} height={height} src={import.meta.env.BASE_URL+'castration/'+name+'.png'} alt="" aria-hidden="true"/>
+ if(name==='dog'||name==='cat')return <img className={'exploration-icon pet-species-icon '+className} width={width} height={height} src={import.meta.env.BASE_URL+'castration/'+name+'.png'} alt="" aria-hidden="true"/>
  if(['tramites-on','tramites-off','google','back'].includes(name))return <img className={'exploration-icon '+className} width={width} height={height} src={import.meta.env.BASE_URL+'explorations/'+name+'.png'} alt="" aria-hidden="true"/>
  return <MaterialIcon name={name} className={'exploration-icon '+className} width={width} height={height} style={name==='delete-red'||name==='chevron-red'?{color:'var(--kit-error)'}:name==='success'?{color:'var(--kit-success)'}:undefined}/>
 }
