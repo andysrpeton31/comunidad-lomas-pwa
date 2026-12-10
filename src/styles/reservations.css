@@ -192,3 +192,12 @@
 .report-textarea-wrap .report-textarea{display:block;resize:none;padding:16px 16px 36px}
 .report-textarea-grip{position:absolute;right:8px;bottom:8px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:#fff;color:var(--primary);cursor:ns-resize;touch-action:none;padding:0}
 .report-textarea-grip:focus-visible{outline:2px solid var(--primary)}
+
+/* Shared location: same two-column geometry in every management summary. */
+.management-location-section{width:100%;box-sizing:border-box}
+.management-location-section>.report-location{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);align-items:stretch;box-sizing:border-box;padding:0;gap:0;overflow:hidden;min-height:144px;border-radius:16px;background:#fff}
+.management-location-map-link{position:absolute;inset:0;display:block;overflow:hidden}
+.management-location-section .report-location-change{display:inline-flex;align-items:center;text-decoration:underline;font-size:14px;line-height:20px;min-height:32px}
+.management-location-section .report-location-copy p{overflow-wrap:anywhere}
+.management-location-section .report-location-preview{min-width:0;min-height:0}
+.management-location-section .report-map-label{font-size:9px;color:#444;line-height:12px;text-decoration:none}

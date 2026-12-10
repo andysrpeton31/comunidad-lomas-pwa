@@ -182,3 +182,6 @@ Icono junto al título (gap 8 px + padding interno 8 px = 16 px visuales), no al
 
 ## Tooltip · mini animación DNI
 Miniatura HTML/CSS de 56px, ciclo 3.6s con swipe 96px, crecimiento 100–120%, cambio visual al 50%, confirmación y retorno suave, estrella persistente hasta reinicio del loop. Sin GIF ni dependencia externa; no altera favoritos. Reduced motion muestra estado estático. Se añade prueba del loop y tolerancia subpíxel de 1px en prueba de geometría de título.
+
+## Gestión · ubicación compartida
+ManagementLocation unifica paso de verificación, confirmación y detalle de reportes, revisión/confirmación/detalle de pádel. Label fuera, textos a izquierda, enlace Cambiar o Ver en Google Maps, mapa derecho 40% a ras del borde interior (1px), radio16 y mínimo144. Se elimina ubicación como fila duplicada del ticket y confirmación. Se mantienen estado, categoría/subtipo, detalle del reporte separado y fecha/horario/cancha/tipo de juego. Mapas locales ilustrativos identificados como referencia; Las Heras usa tiles existentes. No geocodificación real. Prueba geométrica agregada. Versión previa 86324ec publicada correctamente.
