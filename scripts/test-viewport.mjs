@@ -126,6 +126,8 @@ try{
   assert.equal(await categoryList.getByRole('button').count(),4)
   const welcomeLayout=await page.locator('.home-welcome-module').evaluate(el=>({padding:getComputedStyle(el).padding,gap:getComputedStyle(el).gap,search:el.querySelector('.home-search').getBoundingClientRect().height}))
   assert.deepEqual(welcomeLayout,{padding:'16px',gap:'16px',search:56})
+  const welcomeGutters=await page.locator('.home-welcome-module').evaluate(el=>{const r=el.getBoundingClientRect(),p=el.closest('.home-content').getBoundingClientRect();return [Math.round(r.top-p.top),Math.round(r.left-p.left),Math.round(p.right-r.right)]})
+  assert.deepEqual(welcomeGutters,[16,16,16])
   const homeSearch=page.getByRole('combobox',{name:'Buscar servicios'})
   await homeSearch.fill('sa')
   assert.equal(await page.locator('#home-search-suggestions').count(),0)

@@ -131,3 +131,6 @@ Mapa sustituido por cuatro teselas OpenStreetMap z16, centradas en coordenadas a
 
 ## Home · iconografía de sugerencias
 Las sugerencias de trámites usan el icono de documento (doc.png) del kit existente, independientemente de su categoría. Las sugerencias de categoría conservan su icono específico. No cambia la iconografía de favoritos ni la lógica de búsqueda. Pruebas de ambos tipos agregadas.
+
+## Home · margen superior
+Margen superior de bienvenida igual al gutter lateral de 16 px, mediante --home-gutter. Se conservan separación vertical de 24 px entre secciones y padding inferior de 32 px. Prueba de geometría agregada.
