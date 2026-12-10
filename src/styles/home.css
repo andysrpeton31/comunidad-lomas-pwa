@@ -373,3 +373,9 @@
 .procedure-help-popover:before{content:'';position:absolute;right:13px;top:-7px;width:12px;height:12px;transform:rotate(45deg);background:white;border-left:1px solid #d5e3ed;border-top:1px solid #d5e3ed}
 .procedure-help-popover p{font-size:14px;line-height:20px;color:var(--primary);margin:0}
 .procedure-help-popover svg{display:block;border-radius:12px}
+
+/* Keep help next to heading, with callout pointer aligned to trigger center. */
+.procedure-heading{justify-content:flex-start;gap:8px}
+.procedure-help-trigger{width:40px;height:40px;padding:8px}
+.procedure-help-popover{right:auto;top:calc(100% + 8px);width:min(300px,calc(100vw - 32px))}
+.procedure-help-popover:before{right:auto;left:clamp(22px,var(--help-arrow-x,50%),calc(100% - 22px));transform:translateX(-50%) rotate(45deg)}

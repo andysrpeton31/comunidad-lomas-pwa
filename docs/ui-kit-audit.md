@@ -176,3 +176,6 @@ Sugerencia de trámite habilitado abre flujo existente; no habilitado muestra dr
 
 ## Trámites · acciones globales y ayuda
 Resultados visibles siempre; enlace Contraer todos si alguna categoría visible está abierta, Ampliar todos solo cuando todas están cerradas. Actúa sobre categorías visibles y conserva filtros. Tooltip junto a ¿Qué necesitás?, abre por toque, punta hacia icono, ilustración vectorial del swipe, cierra por fuera, Escape o segundo toque. Pruebas de estados mixtos, expansión y ayuda agregadas. Versión previa b36c715 publicada exitosamente.
+
+## Ajuste tooltip favoritos
+Icono junto al título (gap 8 px + padding interno 8 px = 16 px visuales), no alineado al extremo. Popover centrado debajo del trigger cuando cabe y limitado por los gutters; punta alineada al centro del icono, alejada de esquinas. Prueba de posición y márgenes. Versión anterior 7c5566e publicada correctamente.
