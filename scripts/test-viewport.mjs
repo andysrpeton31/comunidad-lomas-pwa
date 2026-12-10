@@ -134,6 +134,8 @@ try{
   await suggestions.waitFor()
   assert.ok(await suggestions.getByRole('option',{name:/Salud Categoría/}).count())
   assert.ok(await suggestions.getByRole('option',{name:/Turnos de salud Trámite/}).count())
+  assert.ok((await suggestions.getByRole('option',{name:/Salud Categoría/}).locator('img').first().getAttribute('src')).endsWith('/health.png'))
+  assert.ok((await suggestions.getByRole('option',{name:/Turnos de salud Trámite/}).locator('img').first().getAttribute('src')).endsWith('/doc.png'))
   await homeSearch.press('Enter')
   const searchPane=page.locator('[data-tab-index="2"][data-motion-role="current"]')
   await searchPane.waitFor()

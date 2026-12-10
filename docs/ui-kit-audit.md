@@ -128,3 +128,6 @@ Motor compartido de normalización, coincidencias parciales y distancia Damerau 
 
 ## Perfil · miniatura CGM al ras
 Mapa sustituido por cuatro teselas OpenStreetMap z16, centradas en coordenadas aproximadas -34.7458095,-58.4274448 (referencia de un cajero en el mismo domicilio, https://ar.near-place.com/cajero-banelco-b1827dmr-las-heras-2299-lomas-de-zamora). Dirección oficial confirmada en web municipal. Se conserva destino Google Maps por nombre y dirección, no coordenadas. Sin controles, etiquetas de Maps ni Ver mapa; atribución © OpenStreetMap visible y enlazada, obligatoria según política de teselas. Proporción 40% mapa, pegado a bordes superior/derecho/inferior dentro del borde de 1px, padding 16 solo en texto (8 hacia mapa), dirección sin salto forzado. Pruebas de geometría y enlace, teselas simuladas en CI; carga real depende de internet. Sin cambios Figma.
+
+## Home · iconografía de sugerencias
+Las sugerencias de trámites usan el icono de documento (doc.png) del kit existente, independientemente de su categoría. Las sugerencias de categoría conservan su icono específico. No cambia la iconografía de favoritos ni la lógica de búsqueda. Pruebas de ambos tipos agregadas.
