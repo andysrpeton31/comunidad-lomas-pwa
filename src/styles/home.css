@@ -406,3 +406,12 @@
 .home-build-update{text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-width:36px;min-height:40px}
 .home-build-update:focus-visible{outline:2px solid white;outline-offset:2px;border-radius:4px}
 @media(max-width:360px){.home-build{left:calc(75% + 18px);font-size:10px}.home-topbar-root .home-header-logo{width:132px}}
+
+/* Editable home shortcuts: retain existing card geometry and swap star for remove. */
+.shortcut-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shortcut-heading h2{margin:0}
+.shortcut-edit{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:0;background:none;color:var(--primary);padding:8px;cursor:pointer}
+.shortcut-edit .exploration-icon{width:24px;height:24px}
+.home-content .favorite-card .shortcut-remove{position:relative;pointer-events:auto;border:0;padding:0;background:transparent;color:var(--kit-error);cursor:pointer;overflow:visible}
+.shortcut-remove:before{content:'';position:absolute;inset:-12px -8px}
+.shortcut-edit:focus-visible,.shortcut-remove:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}

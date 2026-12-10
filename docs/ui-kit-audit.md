@@ -197,3 +197,6 @@ Detalle de Mis gestiones usa únicamente ManagementSummary (sin ticket), voucher
 
 ## Stepper compartido de trámites
 ProcedureStepper reutiliza diseño de Reportes vecinales: barra segmentada 4px, gap8, Primary600, grises pendientes, texto Paso X de Y y título de etapa. Pádel: 1 fecha/horario/cancha (incluye sin disponibilidad), 2 tipo de juego, 3 invitados, 4 revisión. Castración: 1 animal, 2 sexo, 3 fecha/horario, 4 revisión. Reporte mantiene sus cuatro pasos. Pantallas introductorias, confirmaciones, historial y cancelación quedan fuera del conteo. Registro de cuenta ya tiene su contador independiente y no es trámite municipal. La versión anterior 0F5 fue publicada correctamente.
+
+## Accesos directos · edición Inicio
+Título Accesos directos, lápiz del kit a la derecha, modo edición alterna estrellas por X roja en el mismo espacio, evita navegación de tarjeta durante edición, eliminación usa favoritos persistidos y toast existente con Deshacer. Check finaliza edición; al cambiar pantalla o quedar vacío se cierra edición. Tooltip de Trámites conserva posición y animación DNI, reemplaza info por lamparita outline SVG de 24px. Pruebas de edición/eliminación/deshacer y título. Versión previa F6E publicada correctamente.
