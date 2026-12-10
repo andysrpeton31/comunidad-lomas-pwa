@@ -191,3 +191,6 @@ Entrada Figma 2134:33389/2134:33568, banner exacto exportado del nodo 2134:33663
 
 ## Versionado visible y actualización directa
 Identificador visual últimos 3 caracteres del build en mayúsculas, manteniendo hash completo para comparar versiones. Login/DEV/Perfil heredan formato corto; splash inicial y actualización muestran solo marca blanca existente y versión inferior, sin municipio ni loader. Inicio muestra versión entre logo y campana, subrayada y clickeable si update disponible; usa recarga manual existente. Comprobación cada 15s y al volver a foreground; conserva disponibilidad durante comprobación. Prueba de formato y posición. Versión previa 5bbe3d2 publicada correctamente.
+
+## Castración · unificación con turnos existentes
+Detalle de Mis gestiones usa únicamente ManagementSummary (sin ticket), voucher se conserva en revisión/confirmación. Cancelación con confirmación explícita, persistencia en Historial y liberación de turno local, sin imponer el bloqueo de pádel. Acción secundaria destructiva en rojo 500 del kit (#ff344f), tanto pádel como castración; confirmar cancelación en rojo sólido, volver en azul. Castración usa misma grilla de fecha/horario que pádel (4 columnas horarios, 36px mínimos, día 2 dígitos), y acciones al pie con margin-top:auto. Versión previa 359 publicada correctamente.

@@ -225,7 +225,9 @@
 .castration-option-grid img{display:block;width:48px;height:48px;object-fit:contain}
 .castration-option-grid .selected{background:var(--primary);color:white}
 .castration-option-grid .selected img{filter:brightness(0) invert(1)}
-.castration-hours{grid-template-columns:repeat(3,minmax(0,1fr))}
-.castration-hours button{min-height:48px}
-.castration-flow .booking-actions{margin-top:0}
+/* Shared date/hour grid and bottom-aligned actions, as in pádel. */
+.castration-flow .booking-actions{margin-top:auto}
+.castration-flow .booking-date-section p{font-size:14px;line-height:1.15;color:#6d6d6d}
+.booking-actions .booking-danger{color:var(--kit-error);border:1px solid var(--kit-error);background:#fff}
+.booking-actions .booking-danger-primary{background:var(--kit-error);border-color:var(--kit-error);color:#fff}
 .castration-flow .favorite-toast{font-size:14px;line-height:20px}

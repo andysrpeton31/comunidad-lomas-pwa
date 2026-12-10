@@ -469,6 +469,7 @@ try{
   await page.locator('.management-list-card:visible').click()
   await page.getByText('Resumen de gestión',{exact:true}).waitFor()
   await check(width+' Resumen de gestión')
+  assert.equal(await page.getByRole('button',{name:'Cancelar reserva',exact:true}).evaluate(el=>getComputedStyle(el).color),'rgb(255, 52, 79)')
   await page.getByRole('button',{name:'Cancelar reserva',exact:true}).click()
   await page.getByRole('button',{name:'Confirmar',exact:true}).click()
   await page.getByRole('button',{name:'Historial',exact:true}).waitFor()
