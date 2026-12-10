@@ -213,8 +213,6 @@
 .procedure-favorite-mark{display:inline-flex;color:#fff;flex:none}
 .procedure-favorite-mark .favorite-icon{width:20px;height:20px}
 .home-quick-section .favorite-card{position:relative;padding-top:20px;border-radius:16px;min-height:96px}
-.favorite-card-marker{position:absolute;right:6px;top:6px;color:var(--primary)}
-.favorite-card-marker .favorite-icon{width:14px;height:14px}
 .favorite-empty{display:flex;align-items:center;gap:12px;width:100%;min-width:0;border:1px solid var(--primary);border-radius:16px;background:#fff;color:var(--primary);padding:16px;text-align:left}
 .favorite-empty>span{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
 .favorite-empty strong{font-size:16px;line-height:22px;font-weight:600}
@@ -262,9 +260,7 @@
 .procedure-swipe-reveal.is-filled{background:var(--primary);border-color:var(--primary);color:#fff}
 .home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
 .home-content .home-quick-section .favorite-card{position:relative}
-.home-content .favorite-card-marker{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:14px;height:14px;color:var(--primary);pointer-events:none}
-.home-content .favorite-card-marker .favorite-icon{width:14px;height:14px}
-@media(prefers-reduced-motion:reduce){.procedure-swipe-reveal,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}
+.home-content @media(prefers-reduced-motion:reduce){.procedure-swipe-reveal,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}
 
 /* Star pulses at the confirmation threshold, then settles with the card. */
 .procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:scale(1);transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
@@ -276,7 +272,7 @@
 .home-content .home-quick-section .home-quick-grid{align-items:center;min-width:0;scroll-snap-type:x proximity}
 .home-content .home-quick-section .favorite-card{box-sizing:border-box;display:flex;flex:0 0 auto;width:max-content;max-width:none;min-width:0;height:66px;min-height:66px;padding:12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;background:#fff;border:1px solid var(--primary);border-radius:16px;text-align:left;white-space:normal;font-size:14px;line-height:20px;font-weight:500}
 .home-content .favorite-card>.favorite-card-label{flex:0 1 auto;min-width:0;max-width:152px;white-space:normal;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:20px}
-.home-content .favorite-card-marker{position:static;display:flex;flex:0 0 16px;width:16px;height:16px;margin-left:8px}
+.home-content .favorite-card-marker{position:static;display:flex;align-items:center;justify-content:center;align-self:center;flex:0 0 16px;width:16px;height:16px;margin:0 0 0 8px;color:var(--primary);pointer-events:none}
 .home-content .favorite-card-marker .favorite-icon{width:16px;height:16px}
 .home-content .home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .home-content .home-category-grid button{box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;min-height:56px;padding:10px 8px;background:var(--primary-50);border:0;border-radius:16px;text-align:left;font-size:14px;line-height:18px;font-weight:500;overflow-wrap:normal}
@@ -412,7 +408,7 @@
 .shortcut-heading h2{margin:0}
 .shortcut-edit{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:0;background:none;color:var(--primary);padding:8px;cursor:pointer}
 .shortcut-edit .exploration-icon{width:24px;height:24px}
-.home-content .favorite-card .shortcut-remove{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;flex:0 0 16px;width:16px;height:16px;min-width:16px;min-height:16px;margin-block:0;margin-left:8px;pointer-events:auto;border:0;padding:0;line-height:1;background:transparent;color:var(--primary);cursor:pointer;overflow:visible;box-sizing:border-box}
+.home-content .favorite-card .shortcut-remove{position:relative;inset:auto;min-width:16px;min-height:16px;pointer-events:auto;border:0;padding:0;line-height:1;background:transparent;color:var(--primary);cursor:pointer;overflow:visible;box-sizing:border-box}
 .shortcut-remove:before{content:'';position:absolute;inset:-12px -8px}
 .shortcut-edit:focus-visible,.shortcut-remove:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
 

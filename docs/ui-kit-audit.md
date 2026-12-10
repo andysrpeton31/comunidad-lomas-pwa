@@ -203,3 +203,6 @@ Título Accesos directos, lápiz del kit a la derecha, modo edición alterna est
 
 ## Accesos directos · ajuste iconográfico
 Check de Material Icons de Google de 24px; X de 16px en Primary600, centrada en ambos ejes del área y en el alto de la tarjeta. Se neutraliza min-height y line-height de botones globales; prueba de geometría y color. EDE publicada correctamente.
+
+## Refactor DEV · publicación y componentes
+Causa de CC0: offsets top/right residuales en la X relativa. Se consolidan reglas de marcador, se elimina offset y se extrae HomeShortcuts con un layout único. BookingControls comparte acciones, fechas, horarios y leyenda entre castración/pádel. Se preservan todos los estados y controles. CI pasa de cinco builds/instalaciones a uno, ejecuta las cinco pruebas de viewport con tres procesos paralelos, sin eliminar controles. Detección de build cada 5s con exclusión de concurrencia y chequeo en foco/conexión. Mantiene hash de 7 caracteres internamente. No se cambian flujos ni datos locales. Pendiente medir duración y validar CI; no se afirma mejora medida hasta concluir.
