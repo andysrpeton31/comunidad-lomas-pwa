@@ -138,7 +138,7 @@
 .procedure-category>.exploration-icon:first-child{width:16px;height:16px}
 .procedure-category strong,.procedure-items .procedure-swipe-button{overflow-wrap:anywhere}
 .procedure-category strong{flex:1;min-width:0}
-.procedure-category .expanded{transform:rotate(90deg)}
+
 .procedure-items{padding:0 0 8px 28px;min-width:0}
 .procedure-items .procedure-swipe-button{font-size:14px;justify-content:space-between;gap:8px}
 .home-footer .exploration-icon{width:28px;height:28px}
@@ -154,8 +154,11 @@
 .procedure-more>.exploration-icon{width:20px;height:20px}
 .filter-count{border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:500;width:22px;height:22px;display:grid;place-items:center;flex:none}
 .procedure-active-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.procedure-active-filters button{border:0;background:#e2edff;color:#066fff;border-radius:20px;padding:7px 12px;font-size:14px;max-width:100%;overflow-wrap:anywhere}
-.procedure-active-filters .procedure-clear{background:none;border-left:1px solid #d1d1d1;border-radius:0;padding:4px 0 4px 14px;margin-left:auto}
+.procedure-active-filters button{border:0;background:#e2edff;color:#066fff;border-radius:20px;padding:8px 12px;font-size:16px;font-weight:400;line-height:22px;min-height:40px;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.procedure-active-filters .procedure-filter-chip{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding-right:10px}
+.procedure-filter-chip span{min-width:0;overflow-wrap:anywhere}
+.procedure-filter-chip .material-icon{flex:0 0 20px;width:20px;height:20px}
+.procedure-active-filters .procedure-clear{background:none;border-left:1px solid #d1d1d1;border-radius:0;padding:8px 0 8px 14px;margin-left:auto}
 .procedure-result-count{font-size:16px;color:#222;margin:0}
 .procedure-category{min-height:48px;gap:12px}
 .procedure-category strong{font-weight:700;line-height:1.35}
@@ -184,7 +187,8 @@
 .home-procedures .procedure-category-card>.procedure-category{display:flex;align-items:center;gap:8px;min-height:0;height:auto;width:100%;padding:0;margin:0;border:0;background:transparent;text-align:left;font-size:18px;line-height:24px;color:var(--primary);box-sizing:border-box}
 .home-procedures .procedure-category-card>.procedure-category strong{flex:1;min-width:0;font-size:18px;line-height:24px;font-weight:700;overflow-wrap:anywhere}
 .home-procedures .procedure-category-card .procedure-category-icon,.home-procedures .procedure-category-card .procedure-chevron{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
-.home-procedures .procedure-category-card .procedure-chevron.expanded{transform:rotate(90deg)}
+.home-procedures .procedure-category-card .procedure-chevron{transform:rotate(90deg)}
+.home-procedures .procedure-category-card .procedure-chevron.expanded{transform:rotate(-90deg)}
 .home-procedures .procedure-category-card .procedure-items{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;width:100%;min-width:0}
 
 /* Home quick access rail: ~3.2 cards in the visible content width. */

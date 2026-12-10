@@ -233,3 +233,6 @@ Se retira CTA Ver trámites. Tabs En trámite/Historial sin relleno, texto activ
 
 ## Jerarquía de gestiones y trámites
 Gestiones: títulos conservan 18px (última indicación), peso 700, detalle intacto; CTA Ver trámites ya retirado en ambos estados por F5A. Trámites: catálogo habilitado sin ruta implementada usa Primary100 #E5F0F9 y texto Primary600; deshabilitados conservan gris, implementados conservan azul existente. Registro procedureFlows único para navegación y estilo. Castración: encabezados Turnos disponibles/Próxima apertura, Ubicación, Antes de solicitar 18px/24px bold; nombre del hospital en tarjeta inicial 16px bold. F5A publicada correctamente.
+
+## Trámites · chevrons y chips de filtros
+Chevron original orientado abajo al cerrar (+90°) y arriba al abrir (-90°). FilterChip reutilizable para categoría, tipo y búsqueda con Material close 20px a la derecha, gap 8px, tipografía 16px regular (antes 14px), altura mínima 40px; Limpiar 16px regular. Se conservan color, acciones, wrap y filtros. Pruebas de orientación y geometría. 109 publicada correctamente.
