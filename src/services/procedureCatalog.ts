@@ -206,7 +206,7 @@ export const procedureItems:Record<string,Procedure[]>={
       "description": "Informá situaciones que requieren atención municipal.",
       "type": "",
       "sourceColor": "white",
-      "enabled": false
+      "enabled": true
     }
   ]
 }

@@ -150,3 +150,29 @@
 .management-list-status{display:flex;align-items:center;border-top:1px solid #e5e5e5;padding-top:12px;font-size:14px;color:#777}
 .management-empty{padding:24px 16px;border:1px solid #e5e5e5;border-radius:16px;text-align:center}
 @media(max-width:350px){.management-card{padding:12px}.management-rows>div>strong{font-size:14px}.management-rows>div{font-size:12px}}
+
+/* Report flow uses existing field, sheet and action components. */
+.report-flow{padding-top:16px;gap:24px}
+.report-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.report-progress span{height:4px;border-radius:2px;background:#dee3e5}
+.report-progress span.filled{background:var(--primary)}
+.report-step-heading{display:flex;flex-direction:column;gap:4px}
+.report-step-heading>span{font-size:14px;font-weight:500;color:var(--primary)}
+.report-flow .report-step-heading h1{font-size:24px;line-height:32px;margin:0}
+.report-intro{font-size:14px;line-height:20px;margin:0;color:#3d3d3d}
+.report-fields{display:flex;flex-direction:column;gap:16px;min-width:0}
+.report-flow .booking-actions{gap:16px}
+.report-textarea{width:100%;box-sizing:border-box;min-height:144px;border:1px solid var(--primary);border-radius:16px;padding:16px;resize:vertical;font:inherit;font-size:16px;line-height:24px;color:var(--primary);background:white}
+.report-textarea::placeholder{color:var(--primary-400)}
+.report-photos{display:flex;flex-direction:column;gap:8px}
+.report-photos h2{font-size:16px;line-height:24px;margin:0}
+.report-photos p{font-size:14px;line-height:20px;margin:0}
+.report-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.report-photo,.report-add-photo,.report-detail-photo{width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;min-width:0}
+.report-photo{position:relative}
+.report-photo img,.report-detail-photo{width:100%;height:100%;object-fit:cover}
+.report-photo button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:white;color:#dc2626;font-size:24px}
+.report-add-photo{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:var(--primary-50);border:1px dashed var(--primary);color:var(--primary);font:inherit;font-size:14px}
+.report-add-photo span{font-size:24px}
+.report-location a{color:var(--primary);font-size:14px}
+.report-flow .management-rows{border:0;padding:0}

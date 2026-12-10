@@ -146,3 +146,6 @@ La ejecución 74 compiló pero falló en los cinco viewports al borrar la búsqu
 
 ## Home · contenedor de icono en sugerencias
 Solo las categorías muestran su icono de 24 px centrado en una caja celeste Primary 100 de 40 × 40 px y radio 8 px, alineada verticalmente con título y etiqueta. Separación de 8 px respecto del texto. Trámites sin icono ni espacio reservado. Se conservan búsqueda, navegación y chevrón. Pruebas de dimensiones y ausencia de caja en trámites agregadas.
+
+## Reportes vecinales · flujo PWA
+Fuente Figma DESARROLLO 2 (modificaciones), sección 2068:51441, 13 estados. Cuatro pasos y confirmación; header y navbar existentes, inputs Field y Dropdown con bottom sheet, categorías provisionales separadas en reportCatalog.ts. Dirección verificada mediante casos de demostración (Albarracín 2042 y Las Heras 2299), no geocodificación real; enlace a Maps, sin mapa engañoso. Fotos opcionales hasta 3 de 5 MB, comprimidas localmente; identidad no persistida. Reportes guardados localmente y visibles en Mis gestiones, detalle reutiliza ManagementSummary, datos dinámicos, fotos y enlace. No envío real. Se eliminó duplicado de título del header. Prueba de recorrido agregada; Figma no modificado. Pendiente Excel, geocodificación real y validación visual.

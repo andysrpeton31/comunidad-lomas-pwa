@@ -2,8 +2,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import '../styles/reservations.css'
 import { ExplorationIcon } from '../components/ExplorationIcon'
+import {ReportFlow,type ReportPage} from './ReportFlow'
+import {loadReports,type LocalReport} from '../services/reportCatalog'
 
-export type BookingPage='categories'|'sports'|'health'|'rules'|'court'|'schedule'|'game'|'guests'|'review'|'confirmed'|'gestiones'|'detail'|'cancel'|'unavailable'|'reportDetail'
+export type BookingPage='categories'|'sports'|'health'|'rules'|'court'|'schedule'|'game'|'guests'|'review'|'confirmed'|'gestiones'|'detail'|'cancel'|'unavailable'|'reportDetail'|ReportPage
 type Guest={dni:string;firstName:string;lastName:string}
 type Booking={id:string;court:string;date:string;hour:number;players:2|4;guests:Guest[];status:'active'|'cancelled'|'completed'}
 const KEY='lomas.demo.bookings', LOCK='lomas.demo.bookingCooldown'
@@ -18,9 +20,7 @@ function dates(){const now=new Date();return Array.from({length:3},(_,i)=>{const
 function dateText(value:string){return dateObj(value).toLocaleDateString('es-AR',{day:'numeric',month:'long'})}
 function hourText(h:number){return String(h).padStart(2,'0')+':00'}
 function slotTime(date:string,hour:number){const d=dateObj(date);d.setHours(hour,0,0,0);return d.getTime()}
-type DemoReport={id:string;status:'registered'|'pending'|'resolved'|'cancelled'}
-const REPORT_KEY='lomas.demo.reports'
-function loadReports():DemoReport[]{try{const v=JSON.parse(localStorage.getItem(REPORT_KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+
 function bookingStatus(b:Booking,now=Date.now()){return b.status==='cancelled'?'cancelled':b.status==='completed'||slotTime(b.date,b.hour+1)<=now?'completed':'active'}
 function MgIcon({name}:{name:string}){return <img className="management-icon" src={import.meta.env.BASE_URL+'management/'+name+'.png'} width={20} height={20} alt="" aria-hidden="true"/>}
 const statusNames={active:'Reservado',cancelled:'Cancelado',completed:'Finalizado',registered:'Registrado',pending:'Pendiente',resolved:'Resuelto'} as const
@@ -60,11 +60,16 @@ function Summary({booking,confirmed=false}:{booking:Booking;confirmed?:boolean})
 function GameCards({players,onChoose}:{players:2|4|null;onChoose:(v:2|4)=>void}){
  return <section className="booking-date-section"><h2>Tipo de juego</h2><p>Seleccioná la cantidad de jugadores.</p><div className="booking-game-grid">{([2,4] as const).map(n=><button type="button" key={n} aria-pressed={players===n} onClick={()=>onChoose(n)} className={players===n?'selected':''}><strong>{n}</strong><span>Jugadores</span></button>)}</div></section>
 }
-const nodeIds:Record<BookingPage,string|undefined>={categories:'1694:27913',sports:'1694:27924',health:undefined,rules:'1694:27943',court:'1694:27960',schedule:'1694:27960',game:'1694:28040',guests:'1694:28056',review:'1694:28148',confirmed:'1694:28184',gestiones:undefined,detail:'1865:55864',cancel:'1694:28221',unavailable:'1694:28025',reportDetail:'1865:55402'}
+const nodeIds:Record<BookingPage,string|undefined>={categories:'1694:27913',sports:'1694:27924',health:undefined,rules:'1694:27943',court:'1694:27960',schedule:'1694:27960',game:'1694:28040',guests:'1694:28056',review:'1694:28148',confirmed:'1694:28184',gestiones:undefined,detail:'1865:55864',cancel:'1694:28221',unavailable:'1694:28025',reportDetail:'1865:55402',reportIdentity:'2068:51442',reportCategory:'2068:51462',reportLocation:'2068:51570',reportDetails:'2068:51652',reportConfirmed:'2068:51702'}
 export function Reservations({page,onNavigate,onHome,onBrowse}:{page:BookingPage;onNavigate:(p:BookingPage)=>void;onHome:()=>void;onBrowse:()=>void}){
   const [bookings,setBookings]=useState(load)
   const [reports,setReports]=useState(loadReports)
   const [reportId,setReportId]=useState('')
+  const [reportSession,setReportSession]=useState(0)
+  const reportFlowPages=['reportIdentity','reportCategory','reportLocation','reportDetails','reportConfirmed']
+  const inReportFlow=reportFlowPages.includes(page)
+  const wasReportFlow=useRef(false)
+  useEffect(()=>{if(inReportFlow&&!wasReportFlow.current)setReportSession(n=>n+1);wasReportFlow.current=inReportFlow},[inReportFlow])
   const [managementTab,setManagementTab]=useState<'active'|'history'>('active')
   const [now,setNow]=useState(Date.now)
   useEffect(()=>{const t=window.setInterval(()=>setNow(Date.now()),30000);const refresh=()=>setNow(Date.now());window.addEventListener('focus',refresh);return()=>{window.clearInterval(t);window.removeEventListener('focus',refresh)}},[])
@@ -81,7 +86,7 @@ export function Reservations({page,onNavigate,onHome,onBrowse}:{page:BookingPage
   const days=dates()
   const active=bookings.find(b=>b.id===detailId)
   const report=reports.find(r=>r.id===reportId)
-  const managementItems=[...bookings.map(b=>({id:b.id,title,status:bookingStatus(b,now) as ManagementStatus,subtitle:dateText(b.date)+' · '+hourText(b.hour)+' h · '+b.court,open:()=>showDetail(b)})),...reports.map(r=>({id:r.id,title:'Reportes Vecinales',status:r.status as ManagementStatus,subtitle:'Alumbrado Público · Luminaria no enciende',open:()=>{setReportId(r.id);onNavigate('reportDetail')}}))].sort((a,b)=>b.id.localeCompare(a.id))
+  const managementItems=[...bookings.map(b=>({id:b.id,title,status:bookingStatus(b,now) as ManagementStatus,subtitle:dateText(b.date)+' · '+hourText(b.hour)+' h · '+b.court,open:()=>showDetail(b)})),...reports.map(r=>({id:r.id,title:'Reportes Vecinales',status:r.status as ManagementStatus,subtitle:(r.category||'Alumbrado Público')+' · '+(r.subtype||'Luminaria no enciende'),open:()=>{setReportId(r.id);onNavigate('reportDetail')}}))].sort((a,b)=>b.id.localeCompare(a.id))
   const isHistory=(status:ManagementStatus)=>['cancelled','completed','resolved'].includes(status)
   const visibleManagement=managementItems.filter(m=>isHistory(m.status)===(managementTab==='history'))
   const cooldown=Number(localStorage.getItem(LOCK)||0)>Date.now()
@@ -112,6 +117,7 @@ export function Reservations({page,onNavigate,onHome,onBrowse}:{page:BookingPage
   }
   function showDetail(b:Booking){setDetailId(b.id);onNavigate('detail')}
   function cancelBooking(){if(!active||bookingStatus(active)!=='active')return;save(bookings.map(b=>b.id===active.id?{...b,status:'cancelled'}:b));localStorage.setItem(LOCK,String(Date.now()+72*3600000));setToast('Cancelaste tu reserva.');setManagementTab('history');onNavigate('gestiones')}
+  if(inReportFlow)return <ReportFlow key={reportSession} page={page as ReportPage} onNavigate={onNavigate} onHome={onHome} onComplete={(report:LocalReport)=>{setReports(loadReports());setReportId(report.id);setManagementTab('active')}} onDetail={()=>onNavigate('reportDetail')}/>
   const name=page==='gestiones'?'Mis gestiones':page==='detail'?'Resumen de gestión':page==='reportDetail'?'Detalle de la gestión':page==='cancel'?'Cancelar reserva':title
   return <main className="booking-content" data-node-id={page==='guests'?(players===4?(validGuests?'1694:28119':'1694:28091'):(validGuests?'1694:28073':'1694:28056')):page==='schedule'?(!dayAvailable?'1694:28025':court?'1694:28006':selected?(availableCourts.length===1?'1694:27988':'1694:27972'):'1694:27960'):nodeIds[page]}>
     {page!=='confirmed'&&page!=='gestiones'&&<h1>{name}</h1>}
@@ -126,7 +132,7 @@ export function Reservations({page,onNavigate,onHome,onBrowse}:{page:BookingPage
     {page==='confirmed'&&active&&<><div className="newsletter-success booking-success"><ExplorationIcon name="success"/><h2>Reserva confirmada</h2><p>Tu reserva de cancha de pádel fue registrada correctamente. Te enviamos los detalles por correo electrónico.</p><small>Reserva de prueba: no se envía un correo real.</small></div><Summary booking={active} confirmed/><Actions primary="ir a la pantalla principal" onPrimary={onHome} secondary="Ver detalle de la gestión" onSecondary={()=>onNavigate('detail')}/></>}
     {page==='gestiones'&&<><div className="management-tabs" role="group" aria-label="Estado de gestiones"><button type="button" aria-pressed={managementTab==='active'} onClick={()=>setManagementTab('active')}>En trámite</button><button type="button" aria-pressed={managementTab==='history'} onClick={()=>setManagementTab('history')}>Historial</button></div>{visibleManagement.length===0?<div className="management-empty"><p>{managementTab==='active'?'No tenés gestiones en trámite.':'Todavía no tenés gestiones finalizadas.'}</p></div>:<div className="management-list">{visibleManagement.map(m=><button key={m.id} type="button" className="management-card management-list-card" onClick={m.open}><div className="management-list-title"><strong>{m.title}</strong><ExplorationIcon name="chevron"/></div><div className="management-number"><MgIcon name="document"/><div><small>N.º de gestión</small><strong>{managementNumber(m.id)}</strong></div></div><p>{m.subtitle}</p><div className="management-list-status"><span>Estado</span><StatusChip status={m.status}/></div></button>)}</div>}<Actions primary="Ver trámites" onPrimary={onBrowse}/></>}
     {page==='detail'&&active&&<><ManagementSummary title="Reserva de cancha de pádel" id={active.id} status={bookingStatus(active,now)} rows={[{icon:'date',label:'Fecha',value:dateText(active.date)},{icon:'time',label:'Horario',value:hourText(active.hour)+' a '+hourText(active.hour+1)+' h'},{icon:'category',label:'Cancha',value:active.court},{icon:'players',label:'Tipo de juego',value:active.players+' jugadores'}]}/><LocationCard/><Actions primary="Volver a Mis Gestiones" onPrimary={()=>onNavigate('gestiones')} secondary={bookingStatus(active,now)==='active'?'Cancelar reserva':undefined} onSecondary={()=>onNavigate('cancel')}/></>}
-    {page==='reportDetail'&&report&&<><ManagementSummary title="Reportes Vecinales" id={report.id} status={report.status} rows={[{icon:'category',label:'Categoría',value:'Alumbrado Público'},{icon:'filter',label:'Subtipo',value:'Luminaria no enciende'}]}/><section className="management-card management-report"><h2>Detalle del reporte</h2><p>La luminaria no enciende desde hace varios días. Por la noche, la vereda queda muy oscura y se dificulta el paso de los vecinos.</p></section><LocationCard report/><Actions primary="Volver a Mis Gestiones" onPrimary={()=>onNavigate('gestiones')}/><small className="demo-inline">Reporte de prueba. El envío de nuevos reportes aún no está conectado.</small></>}
+    {page==='reportDetail'&&report&&<><ManagementSummary title="Reportes Vecinales" id={report.id} status={report.status} rows={[{icon:'category',label:'Categoría',value:report.category||'Alumbrado Público'},{icon:'filter',label:'Subtipo',value:report.subtype||'Luminaria no enciende'}]}/><section className="management-card management-report"><h2>Detalle del reporte</h2><p>{report.description||'La luminaria no enciende desde hace varios días. Por la noche, la vereda queda muy oscura y se dificulta el paso de los vecinos.'}</p>{!!report.photos?.length&&<div className="report-photo-grid">{report.photos.map((src,i)=><img className="report-detail-photo" src={src} key={i} alt={'Foto del reporte '+(i+1)}/>)}</div>}</section>{report.address?<section className="management-card management-location"><h2><MgIcon name="location"/>{report.address}</h2><p>Lomas de Zamora</p><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(report.address+', Lomas de Zamora, Argentina')} target="_blank" rel="noopener noreferrer">Ver en Google Maps <MgIcon name="external"/></a></section>:<LocationCard report/>}<Actions primary="Volver a Mis Gestiones" onPrimary={()=>onNavigate('gestiones')}/><small className="demo-inline">Reporte de prueba. No se envía al Municipio.</small></>}
     {page==='cancel'&&active&&<><p>Estás por cancelar tu reserva de cancha de pádel.</p><Notice><strong>Recordatorio:</strong> No podés volver a realizar una reserva dentro de las próximas 72 h.</Notice><Actions primary="Confirmar" onPrimary={cancelBooking} secondary="Cancelar" onSecondary={()=>onNavigate('detail')}/></>}
     {toast&&<div className="profile-snack" role="status">{toast}</div>}
   </main>
