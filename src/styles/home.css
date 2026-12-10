@@ -360,3 +360,16 @@
 .procedure-scroll-top{position:absolute;right:16px;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 16px);z-index:40;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:16px;background:var(--primary);color:#fff;padding:0;cursor:pointer}
 .home-tab-shell{position:relative}
 .procedure-scroll-top:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* Procedures: count and bulk accordion action, plus contextual gesture help. */
+.procedure-results-heading,.procedure-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.procedure-results-heading .procedure-result-count{font-size:14px;line-height:20px;flex:1}
+.procedure-toggle-all{border:0;background:none;color:var(--primary);text-decoration:underline;font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:4px 0;flex:none}
+.procedure-heading h1{margin:0;min-width:0}
+.procedure-help{position:relative;flex:none}
+.procedure-help-trigger{display:grid;place-items:center;width:40px;height:40px;padding:8px;border:0;background:transparent;color:var(--primary)}
+.procedure-help-trigger img{width:24px;height:24px}
+.procedure-help-popover{position:absolute;z-index:30;right:0;top:calc(100% + 8px);width:min(300px,calc(100vw - 48px));box-sizing:border-box;background:#fff;border:1px solid #d5e3ed;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px #163c5426}
+.procedure-help-popover:before{content:'';position:absolute;right:13px;top:-7px;width:12px;height:12px;transform:rotate(45deg);background:white;border-left:1px solid #d5e3ed;border-top:1px solid #d5e3ed}
+.procedure-help-popover p{font-size:14px;line-height:20px;color:var(--primary);margin:0}
+.procedure-help-popover svg{display:block;border-radius:12px}

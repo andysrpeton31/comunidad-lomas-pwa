@@ -173,3 +173,6 @@ Reserva permanente de 24 px para indicador junto al título, incluso sin favorit
 
 ## Home y Trámites · acceso directo y regreso arriba
 Sugerencia de trámite habilitado abre flujo existente; no habilitado muestra drawer informativo. Categoría sugerida aplica filtro removible. Enter sin sugerencia conserva búsqueda. FAB Primary600 48px, radio16, margen16, visible cuando controles salen por arriba, scroll suave al inicio. Corrección de prueba anterior: beforeTitle fuera de helper swipe causaba ReferenceError; se mueve al ámbito correcto.
+
+## Trámites · acciones globales y ayuda
+Resultados visibles siempre; enlace Contraer todos si alguna categoría visible está abierta, Ampliar todos solo cuando todas están cerradas. Actúa sobre categorías visibles y conserva filtros. Tooltip junto a ¿Qué necesitás?, abre por toque, punta hacia icono, ilustración vectorial del swipe, cierra por fuera, Escape o segundo toque. Pruebas de estados mixtos, expansión y ayuda agregadas. Versión previa b36c715 publicada exitosamente.
