@@ -119,3 +119,6 @@ Orden: bienvenida, favoritos, destacados, categorías, reporte vecinal, noticias
 
 ## Perfil · Tu CGM
 Se reemplaza la tarjeta de acceso anterior por nombre y domicilio a la izquierda, mapa Google a la derecha con enlace externo a la ubicación. Datos oficiales: CGM Lomas, Las Heras 2299, Lomas de Zamora (https://lomasdezamora.gov.ar/centros-de-gestion?localidad=Lomas+de+Zamora, consulta 2026-12-09). Padding 16, gap 16, radio 16; mapa 112 px de alto. Sin icono ni chevrón anterior. Se mantiene CGM Lomas como ejemplo fijo, no se infiere asignación por domicilio ni se conecta backend. El mapa depende de internet; el enlace funciona aunque no cargue la vista previa. Pruebas de contenido, destino y distribución agregadas. Sin cambios en Figma.
+
+## Home · contraste de favoritos y megáfono
+Borde de 1 px en Primary 600 (var(--primary)) para favoritos guardados y estado vacío. Reporte vecinal reemplaza el pin por un SVG local de megáfono, diseño Campaign de estilo Material Icons, 32 px, sin dependencia de fuentes remotas; referencia https://github.com/google/material-design-icons (Apache-2.0). No se pudo cotejar el archivo SVG original exacto en esta sesión. Se mantienen dimensiones, navegación y colores del resto de la tarjeta. Pruebas agregadas para icono y contraste de borde. Sin cambios en Figma.

@@ -215,7 +215,7 @@
 .home-quick-section .favorite-card{position:relative;padding-top:20px;border-radius:16px;min-height:96px}
 .favorite-card-marker{position:absolute;right:6px;top:6px;color:var(--primary)}
 .favorite-card-marker .favorite-icon{width:14px;height:14px}
-.favorite-empty{display:flex;align-items:center;gap:12px;width:100%;min-width:0;border:1px solid #dceaf5;border-radius:16px;background:#fff;color:var(--primary);padding:16px;text-align:left}
+.favorite-empty{display:flex;align-items:center;gap:12px;width:100%;min-width:0;border:1px solid var(--primary);border-radius:16px;background:#fff;color:var(--primary);padding:16px;text-align:left}
 .favorite-empty>span{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
 .favorite-empty strong{font-size:16px;line-height:22px;font-weight:600}
 .favorite-empty small{font-size:14px;line-height:20px;font-weight:400}
@@ -274,7 +274,7 @@
 
 /* Home: inline favorites, compact category shortcuts and functional report CTA. */
 .home-content .home-quick-section .home-quick-grid{align-items:center;min-width:0;scroll-snap-type:x proximity}
-.home-content .home-quick-section .favorite-card{box-sizing:border-box;display:flex;flex:0 0 auto;width:max-content;max-width:none;min-width:0;height:56px;min-height:56px;padding:12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;background:#fff;border:1px solid #d5e3ed;border-radius:16px;text-align:left;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500}
+.home-content .home-quick-section .favorite-card{box-sizing:border-box;display:flex;flex:0 0 auto;width:max-content;max-width:none;min-width:0;height:56px;min-height:56px;padding:12px;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;background:#fff;border:1px solid var(--primary);border-radius:16px;text-align:left;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500}
 .home-content .favorite-card>.favorite-card-label{flex:none;max-width:none;white-space:nowrap;overflow-wrap:normal}
 .home-content .favorite-card-marker{position:static;display:flex;flex:0 0 16px;width:16px;height:16px;margin-left:8px}
 .home-content .favorite-card-marker .favorite-icon{width:16px;height:16px}
