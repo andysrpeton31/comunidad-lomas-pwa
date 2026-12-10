@@ -170,3 +170,6 @@ Dropdown calcula altura natural desde filas reales, separaciones, grabber, heade
 
 ## Favoritos · gesto continuo
 Reserva permanente de 24 px para indicador junto al título, incluso sin favorito, sin reflujo al cambiar. Escala del icono posterior interpolada linealmente de 100% a 120% entre 0 y 96 px de arrastre; relleno y fondo cambian a 48 px (50%). Confirmación 140 ms y retorno 640 ms con curva cubic-bezier(.42,0,.22,1), aceleración y desaceleración; vuelve a 100%. Pruebas de escala antes del umbral y estabilidad de ancho/alto del título. Versión anterior 34cf0a4 publicada con éxito.
+
+## Home y Trámites · acceso directo y regreso arriba
+Sugerencia de trámite habilitado abre flujo existente; no habilitado muestra drawer informativo. Categoría sugerida aplica filtro removible. Enter sin sugerencia conserva búsqueda. FAB Primary600 48px, radio16, margen16, visible cuando controles salen por arriba, scroll suave al inicio. Corrección de prueba anterior: beforeTitle fuera de helper swipe causaba ReferenceError; se mueve al ámbito correcto.

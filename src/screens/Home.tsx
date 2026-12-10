@@ -119,6 +119,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const [expandedCategories,setExpandedCategories]=useState<string[]>(()=>Object.keys(procedureItems))
   const procedureTarget=useRef<string>('')
   const [procedureQuery,setProcedureQuery]=useState('')
+  const [categoryFilter,setCategoryFilter]=useState('')
+  const [showProcedureTop,setShowProcedureTop]=useState(false)
   const [typeFilter,setTypeFilter]=useState('')
   const sheetRef=useRef<HTMLElement>(null)
   const triggerRef=useRef<HTMLElement|null>(null)
@@ -163,7 +165,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   function navigateAgenda(page:AgendaPage){if(page==='detail')setAgendaReturn(agendaPage);setAgendaPage(page)}
   function backAgenda(){if(agendaPage==='detail')setAgendaPage(agendaReturn);else if(agendaPage==='list')setAgendaPage('landing');else selectTab(tab)}
   useLayoutEffect(()=>{if(agendaOpen)stageRef.current?.querySelector<HTMLElement>('[data-agenda-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[agendaOpen,agendaPage])
-  function showProcedures(category=''){procedureTarget.current=category;setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(2)}
+  function showProcedures(category=''){procedureTarget.current=category;setCategoryFilter('');setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(2)}
   function showCategory(category:string){showProcedures(category)}
   function showBooking(page:BookingPage='gestiones'){selectTab(1,{bookingPage:page})}
   function returnToProcedures(){selectTab(2)}
@@ -217,16 +219,17 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   },[])
   useEffect(()=>{if(!backNotice)return;const timeout=window.setTimeout(()=>setBackNotice(false),2000);return()=>window.clearTimeout(timeout)},[backNotice])
   function submitSearch(value:string){setSearchFocused(false);setSuggestionIndex(-1);showProcedures();setProcedureQuery(value.trim())}
-  function chooseSuggestion(item:SearchSuggestion){setSearchFocused(false);setSuggestionIndex(-1);setQuery(item.title);if(item.kind==='category')showCategory(item.key);else submitSearch(item.title)}
+  function chooseSuggestion(item:SearchSuggestion){setSearchFocused(false);setSuggestionIndex(-1);setQuery(item.title);homeSearchRef.current?.blur();if(item.kind==='category'){showProcedures();setCategoryFilter(item.key)}else if(isProcedureEnabled(item.title))activateProcedure(item.title);else open(item.title)}
   useEffect(()=>{if(showSuggestions&&suggestionIndex>=0)document.getElementById('home-suggestion-'+suggestionIndex)?.scrollIntoView({block:'nearest',inline:'nearest'})},[showSuggestions,suggestionIndex])
   function search(e:{preventDefault:()=>void}){e.preventDefault();if(showSuggestions&&suggestionIndex>=0&&suggestions[suggestionIndex])chooseSuggestion(suggestions[suggestionIndex]);else submitSearch(query)}
-  const filtered=!!(typeFilter||procedureQuery.trim())
-  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||(matchesSearch(procedureQuery,item.title)||matchesSearch(procedureQuery,label))))})).filter(group=>group.items.length>0)
+  const filtered=!!(categoryFilter||typeFilter||procedureQuery.trim())
+  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||(matchesSearch(procedureQuery,item.title)||matchesSearch(procedureQuery,label))))})).filter(group=>group.items.length>0&&(!categoryFilter||group.key===categoryFilter))
   const resultCount=results.reduce((n,g)=>n+g.items.length,0)
   const changeProcedureQuery=(value:string)=>{setProcedureQuery(value);setExpandedCategories(Object.keys(procedureItems))}
   const changeProcedureType=(value:string)=>{setTypeFilter(value);setExpandedCategories(Object.keys(procedureItems))}
-  const clearFilters=()=>{setTypeFilter('');setProcedureQuery('');setExpandedCategories(Object.keys(procedureItems))}
+  const clearFilters=()=>{setCategoryFilter('');setTypeFilter('');setProcedureQuery('');setExpandedCategories(Object.keys(procedureItems))}
 
+  useEffect(()=>{const pane=stageRef.current?.querySelector<HTMLElement>('[data-tab-index="2"]');const controls=pane?.querySelector<HTMLElement>('.procedure-search-controls');if(!pane||!controls)return;const update=()=>setShowProcedureTop(controls.getBoundingClientRect().bottom<=pane.getBoundingClientRect().top+1);pane.addEventListener('scroll',update,{passive:true});const observer=new ResizeObserver(update);observer.observe(pane);observer.observe(controls);update();return()=>{pane.removeEventListener('scroll',update);observer.disconnect()}},[])
   function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reporte Vecinal'){showBooking('reportIdentity');return}if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
@@ -297,7 +300,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
                 <form className="home-search" onSubmit={e=>e.preventDefault()}><input type="search" value={procedureQuery} onChange={e=>changeProcedureQuery(e.target.value)} placeholder="¿Qué estás buscando?" aria-label="Buscar trámites"/><button type="submit" aria-label="Buscar"><img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/search-off.png'} width={24} height={24} alt=""/></button></form>
                 <div className="procedure-filters"><Dropdown compact label="Tipo de trámite" placeholder="Tipo de trámite" value={typeFilter} options={['Agenda','Turnos','Cursos'].map(value=>({value,label:value}))} onChange={changeProcedureType}/></div>
               </div>
-              {filtered&&<><div className="procedure-active-filters">{typeFilter&&<button type="button" onClick={()=>changeProcedureType('')} aria-label={'Quitar '+typeFilter}>× {typeFilter}</button>}{procedureQuery.trim()&&<button type="button" onClick={()=>changeProcedureQuery('')} aria-label="Quitar búsqueda">× {procedureQuery}</button>}<button type="button" className="procedure-clear" onClick={clearFilters}>Limpiar</button></div><p className="procedure-result-count">Resultados ({resultCount})</p></>}
+              {filtered&&<><div className="procedure-active-filters">{categoryFilter&&<button type="button" onClick={()=>setCategoryFilter('')} aria-label="Quitar categoría">× {categories.find(([key])=>key===categoryFilter)?.[1]??'Sin clasificar'}</button>}{typeFilter&&<button type="button" onClick={()=>changeProcedureType('')} aria-label={'Quitar '+typeFilter}>× {typeFilter}</button>}{procedureQuery.trim()&&<button type="button" onClick={()=>changeProcedureQuery('')} aria-label="Quitar búsqueda">× {procedureQuery}</button>}<button type="button" className="procedure-clear" onClick={clearFilters}>Limpiar</button></div><p className="procedure-result-count">Resultados ({resultCount})</p></>}
               <div className="procedure-categories">{results.map(({key,label,items})=>{const expanded=expandedCategories.includes(key);return <section className="procedure-category-card" data-procedure-category={key} key={key}><button type="button" className="procedure-category" aria-expanded={expanded} aria-controls={'procedure-items-'+key} onClick={()=>setExpandedCategories(prev=>prev.includes(key)?prev.filter(k=>k!==key):[...prev,key])}><ExplorationIcon name={key==='unclassified'?'info':key} className="procedure-category-icon"/><strong>{label}</strong><ExplorationIcon name="chevron" className={'procedure-chevron'+(expanded?' expanded':'')}/></button>{expanded&&<div className="procedure-items" id={'procedure-items-'+key}>{items.map(({title,description,enabled},index)=><FavoriteSwipeButton key={title} saved={favorites.includes(title)} aria-label={title} aria-describedby={'procedure-description-'+key+'-'+index} disabled={!enabled} onActivate={()=>activateProcedure(title)} onFavorite={saved=>changeFavorite(title,saved)}><span className="procedure-item-title"><span className="procedure-item-title-text">{title}</span><span className="procedure-favorite-slot" aria-hidden="true">{favorites.includes(title)&&<span className="procedure-favorite-mark"><FavoriteIcon filled/></span>}</span></span><span className="procedure-item-description" id={'procedure-description-'+key+'-'+index}>{description}</span></FavoriteSwipeButton>)}</div>}</section>})}{!results.length&&<p>No encontramos trámites para tu búsqueda.</p>}</div>
 
             </main>
@@ -314,6 +317,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
             </main>
           </section>
     </div>
+    {tab===2&&!side&&!profileOpen&&!agendaOpen&&!motion&&!sheet&&showProcedureTop&&<button className="procedure-scroll-top" type="button" aria-label="Volver arriba" onClick={()=>stageRef.current?.querySelector<HTMLElement>('[data-tab-index="2"]')?.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>}
     <nav className="home-footer" aria-label="Navegación principal" inert={!!sheet}>
       <span className="home-nav-indicator" aria-hidden="true" hidden={navNeutral} style={{left:'calc(var(--app-gutter) + (100% - 2 * var(--app-gutter)) * '+((tab+.5)/4)+')'}}/>
       {nav.map(([icon,label],index)=><button type="button" key={icon} className={!navNeutral&&navActive===label?'active':''} aria-current={!navNeutral&&navActive===label?'page':undefined} onClick={()=>{if(index===tab&&side&&!profileOpen&&!agendaOpen){closeSide();return}if(index===0)showHome();else if(index===1)showBooking('gestiones');else if(index===2)showProcedures();else showAssistance()}}>{icon==='tramites'?(!navNeutral&&tab===index?<ExplorationIcon name="tramites-on"/>:<ExplorationIcon name="tramites-off"/>):<img className="home-icon" src={import.meta.env.BASE_URL+'ui-kit/'+icon+(!navNeutral&&tab===index?'-on':'-off')+'.png'} width={28} height={28} alt="" aria-hidden="true"/>}<span className="home-nav-label">{label}</span></button>)}
