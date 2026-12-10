@@ -143,3 +143,6 @@ Inicio conserva logo y usuario; Gestiones (Mis gestiones), Trámites y Asistenci
 
 ## Corrección de publicación
 La ejecución 74 compiló pero falló en los cinco viewports al borrar la búsqueda: el botón cambiaba de tipo button a submit durante el click. Se previene la acción por defecto y se mantiene type=button en ambos estados, con envío explícito por teclado o acción de búsqueda. Se conserva la prueba de limpieza y se comprueba permanencia en Home. Incluye cabeceras principales del commit anterior.
+
+## Home · contenedor de icono en sugerencias
+Solo las categorías muestran su icono de 24 px centrado en una caja celeste Primary 100 de 40 × 40 px y radio 8 px, alineada verticalmente con título y etiqueta. Separación de 8 px respecto del texto. Trámites sin icono ni espacio reservado. Se conservan búsqueda, navegación y chevrón. Pruebas de dimensiones y ausencia de caja en trámites agregadas.
