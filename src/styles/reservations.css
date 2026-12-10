@@ -142,6 +142,7 @@
 .management-map{display:block;width:100%;aspect-ratio:318/144;object-fit:cover;border-radius:10px}
 .management-location h2{display:flex;align-items:center;gap:8px;font-size:16px}
 .management-location p,.management-report p{font-size:16px;line-height:1.35}
+.management-report p{white-space:pre-wrap;overflow-wrap:anywhere}
 .management-location a{font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:6px}
 .management-location a .management-icon{width:16px;height:16px}
 .management-list-card{gap:12px}
