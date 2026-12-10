@@ -181,14 +181,14 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
     }
   },[tab,bookingPage])
   useLayoutEffect(()=>{if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[profileOpen,profilePage])
-  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===3?'Asistencia':tab===1?(['gestiones','detail','reportDetail','cancel'].includes(bookingPage)?'Mis gestiones':bookingPage.startsWith('report')?'Reportes vecinales':'Reserva de pádel'):''
+  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===2?'Trámites':tab===3?'Asistencia':tab===1?(['gestiones','detail','reportDetail','castrationDetail','cancel'].includes(bookingPage)?'Mis gestiones':bookingPage.startsWith('report')?'Reportes vecinales':bookingPage.startsWith('castration')?'Castración animal':'Reserva de pádel'):''
   const headerBack=!!desiredSide||agendaOpen||profileOpen||tab!==0
-  const navNeutral=agendaOpen||profileOpen||(tab===1&&!['gestiones','detail','reportDetail','cancel'].includes(bookingPage))
+  const navNeutral=agendaOpen||profileOpen||(tab===1&&!['gestiones','detail','reportDetail','castrationDetail','cancel'].includes(bookingPage))
   function goBack(){
     if(desiredSide){closeSide();return}
     if(agendaOpen){backAgenda();return}
     if(profileOpen){const previous:Partial<Record<ProfilePage,ProfilePage>>={edit:'account',password:'account',email:'account',verify:'email',delete:'account','confirm-delete':'delete','newsletter-cancel':'newsletter','newsletter-success':'main',logout:'main',cgm:'main'};if(profilePage==='main')selectTab(tab);else showProfile(previous[profilePage]??'main');return}
-    if(tab===1&&bookingPage!=='gestiones'){if(bookingPage==='reportIdentity'||bookingPage==='reportConfirmed'){showHome();return}const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',reportCategory:'reportIdentity',reportLocation:'reportCategory',reportDetails:'reportLocation',cancel:'detail'};if(['rules','categories','sports','health'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
+    if(tab===1&&bookingPage!=='gestiones'){if(bookingPage==='reportIdentity'||bookingPage==='reportConfirmed'){showHome();return}const previous:Partial<Record<BookingPage,BookingPage>>={sports:'categories',health:'categories',rules:'gestiones',court:'rules',schedule:'rules',game:'schedule',guests:'game',review:'guests',confirmed:'gestiones',unavailable:'schedule',detail:'gestiones',reportDetail:'gestiones',reportCategory:'reportIdentity',reportLocation:'reportCategory',reportDetails:'reportLocation',castrationAnimal:'castrationEntry',castrationSex:'castrationAnimal',castrationSchedule:'castrationSex',castrationReview:'castrationSchedule',castrationConfirmed:'gestiones',castrationDetail:'gestiones',cancel:'detail'};if(['rules','categories','sports','health','castrationEntry'].includes(bookingPage))returnToProcedures();else showBooking(previous[bookingPage]??'gestiones');return}
     showHome()
   }
   const [backNotice,setBackNotice]=useState(false)
@@ -237,7 +237,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const clearFilters=()=>{setCategoryFilter('');setTypeFilter('');setProcedureQuery('');setExpandedCategories(Object.keys(procedureItems))}
 
   useEffect(()=>{const pane=stageRef.current?.querySelector<HTMLElement>('[data-tab-index="2"]');const controls=pane?.querySelector<HTMLElement>('.procedure-search-controls');if(!pane||!controls)return;const update=()=>setShowProcedureTop(controls.getBoundingClientRect().bottom<=pane.getBoundingClientRect().top+1);pane.addEventListener('scroll',update,{passive:true});const observer=new ResizeObserver(update);observer.observe(pane);observer.observe(controls);update();return()=>{pane.removeEventListener('scroll',update);observer.disconnect()}},[])
-  function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reporte Vecinal'){showBooking('reportIdentity');return}if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else open(title)}
+  function activateProcedure(title:string){if(!isProcedureEnabled(title))return;if(title==='Reporte Vecinal'){showBooking('reportIdentity');return}if(title==='Reserva de cancha de pádel')showBooking('rules');else if(title==='Agenda de la Comunidad')showAgenda();else if(title==='Hospital de animales')showBooking('castrationEntry');else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===0?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className="home-topbar">
