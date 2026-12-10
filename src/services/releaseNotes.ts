@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Reinicio de trámites y disponibilidad DEV',description:'Pádel permite restablecer el bloqueo local de 72 h con DEV, salir de la simulación y reservar otro turno sin duplicar reservas. Nuevos ingresos a pádel, hospital de animales y reportes descartan borradores anteriores y conservan gestiones confirmadas.'},
  {title:'Envío de reportes vecinales',description:'Autocompletado final con imagen liviana, envío con la foto incluida y mensajes visibles ante datos inválidos o problemas de guardado; permite reintentar. El resumen final muestra el texto del vecino, igual que Mis gestiones.'},
  {title:'Ajustes de iconografía',description:'CGM con edificio Apartment de Google Outlined 400, 20 px centrado dentro de círculo blanco de 32 px. Mascotas en Primary 600 en la vista previa de horarios; tinta neutra únicamente en resumen final, comprobante y Mis gestiones. Selección conserva colores originales.'},
  {title:'Autocompletado DEV',description:'Botón reutilizable para login, registro, recuperación, perfil, correo y códigos, newsletter, reservas, castración y reportes. Datos ficticios válidos y turnos disponibles; no envía ni confirma automáticamente.'},
