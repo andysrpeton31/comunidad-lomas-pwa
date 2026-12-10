@@ -227,3 +227,6 @@ img{max-width:100%}
 .account-cgm-pin.material-icon{color:var(--primary);background:#fff;border-radius:50%;filter:drop-shadow(0 1px 2px #0003)}
 .dev-head .text-button:has(.material-icon){display:grid;place-items:center}
 .dev-actions button>.material-icon{width:24px;height:24px;flex:none}
+
+/* Shared DEV-only form helper. Does not change production controls. */
+.dev-autofill{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;max-width:100%;min-height:36px;padding:6px 12px;border:1px dashed var(--primary-400);border-radius:16px;background:var(--primary-50);color:var(--primary);font:inherit;font-size:12px;font-weight:500;line-height:20px;cursor:pointer}.dev-autofill:disabled{opacity:.5;cursor:not-allowed}.dev-autofill:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
