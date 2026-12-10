@@ -307,3 +307,16 @@
 .home-category-toggle-chevron{width:16px;height:16px;flex:0 0 16px;transform:rotate(90deg);transition:transform 240ms ease}
 .home-category-toggle-chevron.is-expanded{transform:rotate(-90deg)}
 @media(prefers-reduced-motion:reduce){.home-category-expansion,.home-category-toggle-chevron{transition:none}}
+
+/* Featured rail: stable 352:179 geometry, explicit sizing and readable asset fallback. */
+.home-content>.home-banners{gap:8px;align-items:flex-start}
+.home-content .home-banner{box-sizing:border-box;position:relative;display:block;isolation:isolate;flex:0 0 auto;width:min(352px,calc(100% - 16px));min-width:0;height:auto;aspect-ratio:352/179;align-self:flex-start;overflow:hidden;border-radius:16px;background:var(--primary);color:#fff;text-align:left}
+.home-content .home-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+.home-content .home-banner img[hidden]{display:none}
+.home-banner-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;color:#fff}
+.home-banner-fallback strong{font-size:20px;line-height:24px;font-weight:700}
+.home-banner-fallback>span{font-size:14px;line-height:20px;font-weight:500}
+.home-content .home-banner-coffee{background:#62452f}
+.home-content .home-banner-coffee .home-banner-fallback{right:44%;z-index:1}
+.home-content .home-banner-coffee img{left:auto;width:44%;object-fit:cover;object-position:center}
+.home-content .home-news-info h3{font-weight:700}
