@@ -179,3 +179,6 @@ Resultados visibles siempre; enlace Contraer todos si alguna categoría visible 
 
 ## Ajuste tooltip favoritos
 Icono junto al título (gap 8 px + padding interno 8 px = 16 px visuales), no alineado al extremo. Popover centrado debajo del trigger cuando cabe y limitado por los gutters; punta alineada al centro del icono, alejada de esquinas. Prueba de posición y márgenes. Versión anterior 7c5566e publicada correctamente.
+
+## Tooltip · mini animación DNI
+Miniatura HTML/CSS de 56px, ciclo 3.6s con swipe 96px, crecimiento 100–120%, cambio visual al 50%, confirmación y retorno suave, estrella persistente hasta reinicio del loop. Sin GIF ni dependencia externa; no altera favoritos. Reduced motion muestra estado estático. Se añade prueba del loop y tolerancia subpíxel de 1px en prueba de geometría de título.

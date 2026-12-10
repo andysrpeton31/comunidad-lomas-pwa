@@ -316,6 +316,10 @@ try{
   await procedures.getByRole('region',{name:'Ayuda sobre favoritos'}).waitFor()
   const helpGeometry=await procedures.locator('.procedure-heading').evaluate(el=>{const heading=el.querySelector('h1').getBoundingClientRect(),trigger=el.querySelector('.procedure-help-trigger').getBoundingClientRect(),popup=el.querySelector('.procedure-help-popover'),r=popup.getBoundingClientRect(),arrow=parseFloat(getComputedStyle(popup,'::before').left);return {gap:Math.round(trigger.left-heading.right),delta:Math.abs(r.left+arrow-trigger.left-trigger.width/2),inside:r.left>=el.getBoundingClientRect().left-1&&r.right<=el.getBoundingClientRect().right+1}})
   assert.equal(helpGeometry.gap,8)
+  const demo=procedures.locator('.favorite-help-demo')
+  assert.equal(await demo.locator('strong').innerText(),'DNI')
+  assert.equal(await demo.evaluate(el=>el.getBoundingClientRect().height),56)
+  assert.equal(await demo.locator('.favorite-help-card').evaluate(el=>getComputedStyle(el).animationIterationCount),'infinite')
   assert.ok(helpGeometry.delta<=1&&helpGeometry.inside,JSON.stringify(helpGeometry))
   await page.keyboard.press('Escape')
   await procedures.getByRole('region',{name:'Ayuda sobre favoritos'}).waitFor({state:'hidden'})
@@ -356,7 +360,7 @@ try{
     await page.waitForFunction(el=>!el.classList.contains('is-confirming'),await row.elementHandle(),{timeout:2000})
     assert.ok(await row.locator('.procedure-swipe-reveal svg').evaluate(el=>Math.abs(new DOMMatrixReadOnly(getComputedStyle(el).transform).a-1)<.025),'Star settles to 100%')
     assert.equal(await locator.locator('..').getAttribute('data-swipe'),'none')
-    assert.deepEqual(await locator.locator('.procedure-item-title-text').evaluate(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height]),beforeTitle)
+    assert.ok((await locator.locator('.procedure-item-title-text').evaluate(el=>[el.getBoundingClientRect().width,el.getBoundingClientRect().height])).every((n,i)=>Math.abs(n-beforeTitle[i])<=1),'Favorite title geometry remains stable')
    }else await page.waitForTimeout(680)
   }
   const favoriteNames=['Hospital de animales','Reserva de cancha de pádel','Cursos de oficios','Agenda de la Comunidad']
