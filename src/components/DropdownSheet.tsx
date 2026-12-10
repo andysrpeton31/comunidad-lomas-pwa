@@ -1,3 +1,4 @@
+import {MaterialIcon} from './MaterialIcon'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { resolveSheetDrag, sheetBounds, type SheetSnap } from '../services/sheetMotion'
@@ -112,6 +113,6 @@ export function DropdownSheet({id,label,value,options,onDismiss,onPick}:Props){
   }}>
     <button type="button" className="kit-sheet-grabber" aria-label={snap==='compact'?'Expandir selector':'Reducir selector'} aria-expanded={snap==='expanded'} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerCancel} onLostPointerCapture={pointerCancel} onKeyDown={e=>{if(e.key==='ArrowDown'){e.stopPropagation();e.preventDefault();if(snap==='expanded')setSnap('compact');else dismiss()}else if(e.key==='ArrowUp'){e.stopPropagation();e.preventDefault();setSnap('expanded')}}} onClick={e=>{if(e.detail===0&&!closing)setSnap(s=>s==='compact'?'expanded':'compact')}}><span aria-hidden="true"/></button>
     <header className="kit-sheet-header"><h2 id={id+'-title'}>{label}</h2></header>
-    <div className="kit-sheet-options" style={{overflowY:naturalHeight!==undefined&&height>=naturalHeight?'hidden':'auto'}} ref={list} role="radiogroup" aria-label={label}>{options.length?options.map(o=><button key={o.value} type="button" role="radio" aria-checked={o.value===value} disabled={o.disabled||closing} onClick={()=>dismiss(o.value)}><span>{o.label}</span>{o.value===value&&<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>}</button>):<p>No hay opciones disponibles.</p>}</div>
+    <div className="kit-sheet-options" style={{overflowY:naturalHeight!==undefined&&height>=naturalHeight?'hidden':'auto'}} ref={list} role="radiogroup" aria-label={label}>{options.length?options.map(o=><button key={o.value} type="button" role="radio" aria-checked={o.value===value} disabled={o.disabled||closing} onClick={()=>dismiss(o.value)}><span>{o.label}</span>{o.value===value&&<MaterialIcon name="check"/>}</button>):<p>No hay opciones disponibles.</p>}</div>
   </dialog>,document.body)
 }

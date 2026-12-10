@@ -242,3 +242,6 @@ Inicio define 16px exterior. Token --screen-top vinculado a --app-gutter; vistas
 
 ## Diccionario de búsqueda, DEV y mascota
 270 etiquetas en 27 trámites verificadas desde Sheets municipal; snapshot JSON y CSV en repositorio. Búsqueda compartida por título, etiquetas y descripción con prioridad literal y errores acotados; etiquetas no renderizadas. Drive privado, sincronización manual por snapshot al publicar. DEV credenciales fijas, toggle Mostrar detalle, notas asociadas al build, panel de acciones desplazable. Castración nombre opcional aparece al seleccionar sexo, Continuar no exige nombre. Tarjeta 40px con iconos existentes perro/gato, nombre o especie/sexo, ticket solo incluye nombre informado (Google pets). Detalle y almacenamiento compatibles con turnos anteriores. AFF publicada correctamente.
+
+## Iconografía global · Google Material Symbols
+Se centraliza MaterialIcon con SVGs locales de @material-symbols/svg-400 0.47.5, Outlined, wght 400, FILL 0. Adaptadores ExplorationIcon, KitIcon, AgendaIcon, MgIcon, Pic y FavoriteIcon; navbar y campana conservan activos originales, logo Google y demás marcas/ilustraciones no son iconos UI. Favoritos preserva FILL 1 únicamente en estado guardado. Mascota pets en selección, resumen, ticket y detalle; sexo male/female. Pruebas de identidad, geometría y estados actualizadas. 6CC publicada correctamente.

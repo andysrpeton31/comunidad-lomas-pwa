@@ -1,7 +1,6 @@
 // Update in each functional commit; bundled with the corresponding build.
 export const releaseNotes=[
- {title:'Buscador de trámites',description:'270 palabras clave invisibles para encontrar los 27 trámites por sinónimos y términos relacionados.'},
- {title:'Resultados más precisos',description:'Inicio y Trámites comparten búsqueda con prioridad de coincidencias exactas y tolerancia a errores.'},
- {title:'Menú DEV',description:'Credenciales fijas y detalle de implementación desplegable debajo.'},
- {title:'Castración animal',description:'Nombre opcional al elegir sexo, resumen de mascota al elegir horario y nombre en ticket y detalle.'}
+ {title:'Iconografía global',description:'Material Symbols Outlined, peso 400, en pantallas, formularios y acciones. Solo se conservan los iconos de navbar y campana.'},
+ {title:'Castración y gestiones',description:'Huella pets de Google en resumen, ticket y detalle; iconos de fecha, horario y ubicación unificados.'},
+ {title:'Favoritos y acciones',description:'Estrella Google con estado lleno o vacío; lápiz, chevrons, check y X de la misma familia.'}
 ] as const

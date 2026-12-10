@@ -224,9 +224,9 @@
 .castration-switch[aria-checked=true] span{background:white;transform:translateX(20px)}
 .castration-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .castration-option-grid button{height:128px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--primary);background:var(--primary-50);color:var(--primary);border-radius:16px;font-size:16px}
-.castration-option-grid img{display:block;width:48px;height:48px;object-fit:contain}
+.castration-option-grid .material-icon{display:block;width:48px;height:48px;flex:none}
 .castration-option-grid .selected{background:var(--primary);color:white}
-.castration-option-grid .selected img{filter:brightness(0) invert(1)}
+
 /* Shared date/hour grid and bottom-aligned actions, as in pádel. */
 .castration-flow .booking-actions{margin-top:auto}
 .castration-flow .booking-date-section p{font-size:14px;line-height:1.15;color:#6d6d6d}
@@ -235,4 +235,4 @@
 .castration-flow .favorite-toast{font-size:14px;line-height:20px}
 
 .castration-pet-name{margin-top:8px;min-width:0}.castration-pet-name .field{gap:8px}.castration-pet-name .field>span{font-size:16px;font-weight:500;line-height:24px}.castration-pet-name input{padding-inline:16px}
-.castration-pet-summary{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dedede;border-radius:16px;background:#fff;min-width:0}.castration-pet-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;background:var(--primary-50);border-radius:8px}.castration-pet-icon img{object-fit:contain}.castration-pet-summary>div{min-width:0;display:flex;flex-direction:column;gap:4px}.castration-pet-summary strong{font-size:18px;line-height:24px;color:var(--primary);overflow-wrap:anywhere}.castration-pet-summary p{font-size:14px;line-height:20px;color:#555}
+.castration-pet-summary{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dedede;border-radius:16px;background:#fff;min-width:0}.castration-pet-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;background:var(--primary-50);border-radius:8px}.castration-pet-icon .material-icon{color:var(--primary)}.castration-pet-summary>div{min-width:0;display:flex;flex-direction:column;gap:4px}.castration-pet-summary strong{font-size:18px;line-height:24px;color:var(--primary);overflow-wrap:anywhere}.castration-pet-summary p{font-size:14px;line-height:20px;color:#555}

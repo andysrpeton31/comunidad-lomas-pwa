@@ -220,3 +220,9 @@ img{max-width:100%}
 .dev-release-details{display:flex;flex-direction:column;gap:12px;background:var(--primary-50);border-radius:16px;padding:12px;color:var(--primary)}
 .dev-release-details h3{font-size:14px;line-height:20px;margin:0;font-weight:700}.dev-release-item{display:flex;flex-direction:column;gap:4px}.dev-release-item strong{font-size:14px;line-height:20px}.dev-release-item p{font-size:12px;line-height:18px;color:#465563;margin:0}
 .dev-scroll{padding-top:8px}
+
+/* SVGs inherit semantic foreground colors; preserve original brand and navigation assets. */
+.material-icon{display:block;flex-shrink:0;vertical-align:middle}
+.account-cgm-pin.material-icon{color:var(--primary);background:#fff;border-radius:50%;filter:drop-shadow(0 1px 2px #0003)}
+.dev-head .text-button:has(.material-icon){display:grid;place-items:center}
+.dev-actions button>.material-icon{width:24px;height:24px;flex:none}

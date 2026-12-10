@@ -1,5 +1,74 @@
-// Google Material Icons, Apache 2.0; embedded SVG paths avoid runtime font/network requests.
-const paths={pets:'M180-475q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29Zm180-160q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29Zm240 0q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29Zm180 160q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM266-75q-45 0-75.5-34.5T160-191q0-52 35.5-91t70.5-77q29-31 50-67.5t50-68.5q22-26 51-43t63-17q34 0 63 16t51 42q28 32 49.5 69t50.5 69q35 38 70.5 77t35.5 91q0 47-30.5 81.5T694-75q-54 0-107-9t-107-9q-54 0-107 9t-107 9Z',check:'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',delete:'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',close:'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',emoji_objects:'M480-80q-26 0-47-12.5T400-126q-33 0-56.5-23.5T320-206v-142q-59-39-94.5-103T190-590q0-121 84.5-205.5T480-880q121 0 205.5 84.5T770-590q0 77-35.5 140T640-348v142q0 33-23.5 56.5T560-126q-12 21-33 33.5T480-80Zm-80-126h160v-36H400v36Zm0-76h160v-38H400v38Zm-8-118h58v-108l-88-88 42-42 76 76 76-76 42 42-88 88v108h58q54-26 88-76.5T690-590q0-88-61-149t-149-61q-88 0-149 61t-61 149q0 63 34 113.5t88 76.5Zm88-162Zm0-38Z',edit:'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'} as const
-export function MaterialIcon({name,size=24}:{name:keyof typeof paths;size?:number}){
- return <svg className="material-icon" data-material-icon={name} width={size} height={size} viewBox={(name==='emoji_objects'||name==='pets')?'0 -960 960 960':'0 0 24 24'} fill="currentColor" aria-hidden="true"><path d={paths[name]}/></svg>
+import glyph0 from '@material-symbols/svg-400/outlined/description.svg?raw'
+import glyph1 from '@material-symbols/svg-400/outlined/medical_services.svg?raw'
+import glyph2 from '@material-symbols/svg-400/outlined/payments.svg?raw'
+import glyph3 from '@material-symbols/svg-400/outlined/sports_tennis.svg?raw'
+import glyph4 from '@material-symbols/svg-400/outlined/school.svg?raw'
+import glyph5 from '@material-symbols/svg-400/outlined/groups.svg?raw'
+import glyph6 from '@material-symbols/svg-400/outlined/storefront.svg?raw'
+import glyph7 from '@material-symbols/svg-400/outlined/gavel.svg?raw'
+import glyph8 from '@material-symbols/svg-400/outlined/info.svg?raw'
+import glyph9 from '@material-symbols/svg-400/outlined/arrow_back.svg?raw'
+import glyph10 from '@material-symbols/svg-400/outlined/chevron_right.svg?raw'
+import glyph11 from '@material-symbols/svg-400/outlined/edit.svg?raw'
+import glyph12 from '@material-symbols/svg-400/outlined/lock.svg?raw'
+import glyph13 from '@material-symbols/svg-400/outlined/mail.svg?raw'
+import glyph14 from '@material-symbols/svg-400/outlined/article.svg?raw'
+import glyph15 from '@material-symbols/svg-400/outlined/logout.svg?raw'
+import glyph16 from '@material-symbols/svg-400/outlined/delete.svg?raw'
+import glyph17 from '@material-symbols/svg-400/outlined/check_circle.svg?raw'
+import glyph18 from '@material-symbols/svg-400/outlined/person.svg?raw'
+import glyph19 from '@material-symbols/svg-400/outlined/calendar_month.svg?raw'
+import glyph20 from '@material-symbols/svg-400/outlined/schedule.svg?raw'
+import glyph21 from '@material-symbols/svg-400/outlined/location_on.svg?raw'
+import glyph22 from '@material-symbols/svg-400/outlined/group.svg?raw'
+import glyph23 from '@material-symbols/svg-400/outlined/arrow_forward.svg?raw'
+import glyph24 from '@material-symbols/svg-400/outlined/event_available.svg?raw'
+import glyph25 from '@material-symbols/svg-400/outlined/check.svg?raw'
+import glyph26 from '@material-symbols/svg-400/outlined/close.svg?raw'
+import glyph27 from '@material-symbols/svg-400/outlined/expand_more.svg?raw'
+import glyph28 from '@material-symbols/svg-400/outlined/visibility.svg?raw'
+import glyph29 from '@material-symbols/svg-400/outlined/visibility_off.svg?raw'
+import glyph30 from '@material-symbols/svg-400/outlined/category.svg?raw'
+import glyph31 from '@material-symbols/svg-400/outlined/filter_list.svg?raw'
+import glyph32 from '@material-symbols/svg-400/outlined/badge.svg?raw'
+import glyph33 from '@material-symbols/svg-400/outlined/pets.svg?raw'
+import glyph34 from '@material-symbols/svg-400/outlined/sports_soccer.svg?raw'
+import glyph35 from '@material-symbols/svg-400/outlined/sports_basketball.svg?raw'
+import glyph36 from '@material-symbols/svg-400/outlined/sports_volleyball.svg?raw'
+import glyph37 from '@material-symbols/svg-400/outlined/theater_comedy.svg?raw'
+import glyph38 from '@material-symbols/svg-400/outlined/eco.svg?raw'
+import glyph39 from '@material-symbols/svg-400/outlined/forum.svg?raw'
+import glyph40 from '@material-symbols/svg-400/outlined/emoji_objects.svg?raw'
+import glyph41 from '@material-symbols/svg-400/outlined/arrow_upward.svg?raw'
+import glyph42 from '@material-symbols/svg-400/outlined/search.svg?raw'
+import glyph43 from '@material-symbols/svg-400/outlined/campaign.svg?raw'
+import glyph44 from '@material-symbols/svg-400/outlined/code.svg?raw'
+import glyph45 from '@material-symbols/svg-400/outlined/male.svg?raw'
+import glyph46 from '@material-symbols/svg-400/outlined/female.svg?raw'
+import glyph47 from '@material-symbols/svg-400/outlined/star.svg?raw'
+import glyph48 from '@material-symbols/svg-400/outlined/star-fill.svg?raw'
+import glyph49 from '@material-symbols/svg-400/outlined/accessible.svg?raw'
+import glyph50 from '@material-symbols/svg-400/outlined/rainy.svg?raw'
+import glyph51 from '@material-symbols/svg-400/outlined/list.svg?raw'
+import glyph52 from '@material-symbols/svg-400/outlined/sort.svg?raw'
+import glyph53 from '@material-symbols/svg-400/outlined/event_busy.svg?raw'
+import glyph54 from '@material-symbols/svg-400/outlined/share.svg?raw'
+import glyph55 from '@material-symbols/svg-400/outlined/confirmation_number.svg?raw'
+import glyph56 from '@material-symbols/svg-400/outlined/open_in_new.svg?raw'
+import glyph57 from '@material-symbols/svg-400/outlined/photo_camera.svg?raw'
+import glyph58 from '@material-symbols/svg-400/outlined/add.svg?raw'
+import glyph59 from '@material-symbols/svg-400/outlined/drag_handle.svg?raw'
+import glyph60 from '@material-symbols/svg-400/outlined/warning.svg?raw'
+import glyph61 from '@material-symbols/svg-400/outlined/verified.svg?raw'
+import type {SVGProps} from 'react'
+// Material Symbols Outlined · wght 400 · FILL 0; selected favorite uses FILL 1.
+// Local SVGs bundled from @material-symbols/svg-400 (Apache-2.0).
+const glyphs:Record<string,string>={"description":glyph0,"medical_services":glyph1,"payments":glyph2,"sports_tennis":glyph3,"school":glyph4,"groups":glyph5,"storefront":glyph6,"gavel":glyph7,"info":glyph8,"arrow_back":glyph9,"chevron_right":glyph10,"edit":glyph11,"lock":glyph12,"mail":glyph13,"article":glyph14,"logout":glyph15,"delete":glyph16,"check_circle":glyph17,"person":glyph18,"calendar_month":glyph19,"schedule":glyph20,"location_on":glyph21,"group":glyph22,"arrow_forward":glyph23,"event_available":glyph24,"check":glyph25,"close":glyph26,"expand_more":glyph27,"visibility":glyph28,"visibility_off":glyph29,"category":glyph30,"filter_list":glyph31,"badge":glyph32,"pets":glyph33,"sports_soccer":glyph34,"sports_basketball":glyph35,"sports_volleyball":glyph36,"theater_comedy":glyph37,"eco":glyph38,"forum":glyph39,"emoji_objects":glyph40,"arrow_upward":glyph41,"search":glyph42,"campaign":glyph43,"code":glyph44,"male":glyph45,"female":glyph46,"star":glyph47,"star-fill":glyph48,"accessible":glyph49,"rainy":glyph50,"list":glyph51,"sort":glyph52,"event_busy":glyph53,"share":glyph54,"confirmation_number":glyph55,"open_in_new":glyph56,"photo_camera":glyph57,"add":glyph58,"drag_handle":glyph59,"warning":glyph60,"verified":glyph61}
+const aliases:Record<string,string>={"doc":"description","health":"medical_services","payments":"payments","sports":"sports_tennis","education":"school","community":"groups","commerce":"storefront","consumer":"gavel","info":"info","back":"arrow_back","chevron":"chevron_right","chevron-red":"chevron_right","profile-edit":"edit","edit":"edit","password":"lock","profile-password":"lock","email":"mail","newsletter":"article","terms":"description","logout":"logout","delete-red":"delete","success":"check_circle","personal":"person","ticket-date":"calendar_month","ticket-time":"schedule","ticket-location":"location_on","ticket-players":"group","ticket-court":"sports_tennis","court":"sports_tennis","calendar":"calendar_month","arrow":"arrow_forward","turnos":"event_available","check":"check","close":"close","lock":"lock","notice-lock":"lock","expand":"expand_more","eye":"visibility","eye-off":"visibility_off","document":"description","state":"info","date":"calendar_month","time":"schedule","category":"category","players":"group","filter":"filter_list","pin":"location_on","quick-health":"medical_services","quick-license":"badge","quick-payments":"payments","quick-vet":"pets","padel":"sports_tennis","futbol":"sports_soccer","basket":"sports_basketball","voley":"sports_volleyball","deportes":"sports_tennis","salud":"medical_services","home-salud":"medical_services","home-deportes":"sports_tennis","home-cultura":"theater_comedy","home-educacion":"school","home-ambiente":"eco","home-comunidad":"groups","home-agenda":"calendar_month","home-turnos":"event_available","home-cursos":"school","home-consultas":"forum"}
+export function MaterialIcon({name,size=24,className='',width,height,...props}:{name:string;size?:number}&Omit<SVGProps<SVGSVGElement>,'name'>){
+ const symbol=aliases[name]??name
+ const raw=glyphs[symbol]??glyphs.info
+ const viewBox=raw.match(/viewBox="([^"]+)"/)?.[1]??'0 0 24 24'
+ const paths=Array.from(raw.matchAll(/<path[^>]*? d="([^"]+)"/g),m=>m[1])
+ return <svg {...props} className={'material-icon '+className} data-material-icon={symbol} width={width??size} height={height??size} viewBox={viewBox} fill="currentColor" aria-hidden="true" focusable="false">{paths.map((d,i)=><path key={i} d={d}/>)}</svg>
 }

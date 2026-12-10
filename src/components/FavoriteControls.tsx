@@ -1,6 +1,7 @@
+import {MaterialIcon} from './MaterialIcon'
 import {useEffect,useLayoutEffect,useRef,useState,type ButtonHTMLAttributes,type PointerEvent as ReactPointerEvent} from 'react'
 export function FavoriteIcon({filled=false}:{filled?:boolean}){
- return <svg className="favorite-icon" width="24" height="24" viewBox="0 0 24 24" fill={filled?'currentColor':'none'} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.3-5.7-3-5.7 3 1.1-6.3L3 9.6l6.2-.9L12 3z"/></svg>
+ return <MaterialIcon name={filled?'star-fill':'star'} className="favorite-icon" data-filled={filled}/>
 }
 
 type SwipeProps=Omit<ButtonHTMLAttributes<HTMLButtonElement>,'onClick'|'onContextMenu'|'onPointerDown'|'onPointerMove'|'onPointerUp'|'onPointerCancel'|'onKeyDown'>&{saved:boolean;onActivate:()=>void;onFavorite:(saved:boolean)=>void}

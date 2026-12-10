@@ -1,7 +1,8 @@
+import {MaterialIcon} from './MaterialIcon'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { DropdownSheet, type DropdownOption } from './DropdownSheet'
 export function KitIcon({name,size=24}:{name:string;size?:number}){
-  return <img className="kit-icon" src={import.meta.env.BASE_URL+'ui-kit/'+name+'.png'} width={size} height={size} alt="" aria-hidden="true"/>
+  return <MaterialIcon className="kit-icon" name={name} size={size}/>
 }
 export function Field({label,children,error}:{label:string;children:ReactNode;error?:string}){
   return <label className={'field'+(error?' field-error':'')}><span>{label}</span>{children}{error&&<small className="field-feedback" role="alert">{error}</small>}</label>
@@ -27,5 +28,5 @@ export function VerificationCode({value,onChange,length,label,error=false}:{valu
 }
 export function PasswordStrength({checks,requirements}:{checks:boolean[];requirements:string[]}){
   const complete=checks.every(Boolean)
-  return <div className={'kit-strength'+(complete?' complete':'')}><div className="kit-strength-bars">{checks.map((ok,i)=><span key={i} className={ok?'valid':''}/>)}</div><strong>{complete?'Tu contraseña cumple los requisitos':'Requisitos para una contraseña segura'}</strong><ul>{requirements.map((t,i)=><li key={t} className={checks[i]?'valid':''}><img src={import.meta.env.BASE_URL+'profile/'+(checks[i]?'check':'close')+'.png'} width={24} height={24} alt=""/>{t}</li>)}</ul></div>
+  return <div className={'kit-strength'+(complete?' complete':'')}><div className="kit-strength-bars">{checks.map((ok,i)=><span key={i} className={ok?'valid':''}/>)}</div><strong>{complete?'Tu contraseña cumple los requisitos':'Requisitos para una contraseña segura'}</strong><ul>{requirements.map((t,i)=><li key={t} className={checks[i]?'valid':''}><MaterialIcon name={checks[i]?'check':'close'} style={{color:checks[i]?'var(--kit-success)':'var(--kit-error)'}}/>{t}</li>)}</ul></div>
 }
