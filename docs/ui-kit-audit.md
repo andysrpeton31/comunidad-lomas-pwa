@@ -254,3 +254,6 @@ A90 compiló pero falló en test de viewport por sombra interpolada prácticamen
 
 ## Corrección de regresiones de iconografía
 Se restauran los activos originales public/explorations/back.png y public/castration/dog.png y cat.png. Se conservan los 48 px y el estado seleccionado blanco de los pictogramas de especie; resumen, ticket y detalle muestran la especie correspondiente, no la huella genérica. Sexo y demás iconos UI mantienen Material Symbols Outlined wght 400. Navbar y campana no cambian. Se conservan los cambios de búsqueda, tooltip, inputs y chevron DEV.
+
+## Autocompletado DEV por paso
+Se incorpora DevAutofill reutilizable para formularios de autenticación, registro, términos, domicilio, recuperación, código OTP, contraseña, perfil, correo, newsletter, eliminación de cuenta, reportes, pádel y castración. Usa estado React y datos ficticios; selecciona fecha, horario y cancha según disponibilidad existente; no omite validaciones, no navega ni envía. Los reportes pueden incluir una imagen sintética rotulada DEV. No se añade a filtros, buscadores ni pantallas informativas o de confirmación sin campos.
