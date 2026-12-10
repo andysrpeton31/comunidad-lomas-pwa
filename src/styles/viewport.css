@@ -106,3 +106,5 @@ button{touch-action:manipulation}
 
 /* Content starts at the same inset as Inicio. Safe area belongs to the shared header. */
 .home-screen :is(.home-content,.home-procedures,.home-assistance,.home-placeholder,.profile-content,.booking-content,.agenda-content,.home-push-panel-inner){padding-block-start:var(--screen-top)}
+
+.app-shell .dev-overlay>.dev-sheet.is-compact{height:min(80%,640px)}

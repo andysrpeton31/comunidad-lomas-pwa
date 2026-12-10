@@ -213,3 +213,10 @@ img{max-width:100%}
 /* Splash: only the existing white brand, with compact build at bottom. */
 .splash{position:relative;box-sizing:border-box;gap:0}
 .splash-version{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:white;font-size:14px;font-weight:600;line-height:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+
+.dev-sheet>.dev-credentials{flex:none;margin-bottom:8px}
+.dev-detail-toggle{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 0;border:0;background:none;color:var(--primary);font-size:14px;font-weight:500;text-align:left}
+.dev-detail-chevron{font-size:22px;line-height:20px;transition:transform 160ms ease}.dev-detail-chevron.expanded{transform:rotate(180deg)}
+.dev-release-details{display:flex;flex-direction:column;gap:12px;background:var(--primary-50);border-radius:16px;padding:12px;color:var(--primary)}
+.dev-release-details h3{font-size:14px;line-height:20px;margin:0;font-weight:700}.dev-release-item{display:flex;flex-direction:column;gap:4px}.dev-release-item strong{font-size:14px;line-height:20px}.dev-release-item p{font-size:12px;line-height:18px;color:#465563;margin:0}
+.dev-scroll{padding-top:8px}

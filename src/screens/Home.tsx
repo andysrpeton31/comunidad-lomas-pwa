@@ -11,7 +11,7 @@ import '../styles/home.css'
 import { Dropdown } from '../components/UIControls'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 import { procedureItems, isProcedureEnabled, procedureFlows } from '../services/procedureCatalog'
-import { getSuggestions, matchesSearch, normalizeSearch, type SearchSuggestion } from '../services/procedureSearch'
+import { getSuggestions, matchesSearch, matchesProcedure, procedureSearchScore, normalizeSearch, type SearchSuggestion } from '../services/procedureSearch'
 import { FavoriteSwipeButton, FavoriteIcon } from '../components/FavoriteControls'
 import { readFavorites, saveFavorites } from '../services/favorites'
 
@@ -233,7 +233,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   useEffect(()=>{if(showSuggestions&&suggestionIndex>=0)document.getElementById('home-suggestion-'+suggestionIndex)?.scrollIntoView({block:'nearest',inline:'nearest'})},[showSuggestions,suggestionIndex])
   function search(e:{preventDefault:()=>void}){e.preventDefault();if(showSuggestions&&suggestionIndex>=0&&suggestions[suggestionIndex])chooseSuggestion(suggestions[suggestionIndex]);else submitSearch(query)}
   const filtered=!!(categoryFilter||typeFilter||procedureQuery.trim())
-  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||(matchesSearch(procedureQuery,item.title)||matchesSearch(procedureQuery,label))))})).filter(group=>group.items.length>0&&(!categoryFilter||group.key===categoryFilter))
+  const results=([...categories,['unclassified','Sin clasificar']] as const).map(([key,label])=>({key,label,items:procedureItems[key].filter(item=>(!typeFilter||item.type===typeFilter)&&(!procedureQuery.trim()||(matchesProcedure(procedureQuery,item)||matchesSearch(procedureQuery,label)))).sort((a,b)=>procedureQuery.trim()?procedureSearchScore(procedureQuery,a)-procedureSearchScore(procedureQuery,b):0)})).filter(group=>group.items.length>0&&(!categoryFilter||group.key===categoryFilter)).sort((a,b)=>procedureQuery.trim()?Math.min(...a.items.map(item=>procedureSearchScore(procedureQuery,item)))-Math.min(...b.items.map(item=>procedureSearchScore(procedureQuery,item))):0)
   const resultCount=results.reduce((n,g)=>n+g.items.length,0)
   const anyCategoryExpanded=results.some(g=>expandedCategories.includes(g.key))
   const [favoriteHelp,setFavoriteHelp]=useState(false)

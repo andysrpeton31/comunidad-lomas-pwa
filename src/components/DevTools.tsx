@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {SheetHandle} from './SheetHandle'
+import {releaseNotes} from '../services/releaseNotes'
 import { DEMO } from '../services/demoAuth'
 import { viewportReport } from '../services/viewport'
 import type { useBuild } from '../hooks/useBuild'
@@ -8,7 +9,8 @@ import { checkAppIcons, type IconReport } from '../services/iconUpdate'
 export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLogin,onReset,onHome}: {open:boolean;onClose:()=>void;buildInfo:ReturnType<typeof useBuild>;onDemo:()=>void;onFirst:()=>void;onRegister:()=>void;onLogin:()=>void;onReset:()=>void;onHome:()=>void}) {
   const {build,status,check,reload} = buildInfo
   const [expanded,setExpanded]=useState(true)
-  useEffect(()=>{if(open)setExpanded(true)},[open])
+  const [detailsOpen,setDetailsOpen]=useState(false)
+  useEffect(()=>{if(open){setExpanded(true);setDetailsOpen(false)}},[open])
   const dialogRef=useRef<HTMLElement>(null)
   const closeRef=useRef(onClose)
   closeRef.current=onClose
@@ -54,9 +56,10 @@ export function DevTools({open,onClose,buildInfo,onDemo,onFirst,onRegister,onLog
       <section ref={dialogRef} tabIndex={-1} className={'dev-sheet'+(expanded?'':' is-compact')} role="dialog" aria-modal="true" aria-label="Herramientas DEV" onClick={e=>e.stopPropagation()}>
         <SheetHandle onClose={onClose} onExpand={()=>setExpanded(v=>!v)} label="Ajustar altura de herramientas DEV"/>
         <div className="dev-head"><div><strong>Herramientas DEV</strong><small>Entorno de prueba · {build}</small></div><button className="text-button" onClick={()=>onClose()} aria-label="Cerrar">✕</button></div>
+        <div className="dev-credentials" aria-label="Credenciales de prueba"><span>DNI <b>{DEMO.dni}</b></span><span>Contraseña <b>{DEMO.password}</b></span><span>Código <b>{DEMO.code}</b></span></div>
+        <button type="button" className="dev-detail-toggle" aria-expanded={detailsOpen} aria-controls="dev-release-details" onClick={()=>{setDetailsOpen(v=>!v);if(!expanded)setExpanded(true)}}><span>{detailsOpen?'Ocultar detalle':'Mostrar detalle'}</span><span className={'dev-detail-chevron'+(detailsOpen?' expanded':'')} aria-hidden="true">⌄</span></button>
         <div className="dev-scroll">
-        <p className="dev-notice">Solo datos ficticios. Esta aplicación no valida identidades ni envía correos reales.</p>
-        <div className="dev-credentials"><span>DNI <b>{DEMO.dni}</b></span><span>Contraseña <b>{DEMO.password}</b></span><span>Código <b>{DEMO.code}</b></span></div>
+        {detailsOpen&&<section className="dev-release-details" id="dev-release-details" aria-label="Detalle de implementación"><h3>Detalle de implementación · {build}</h3>{releaseNotes.map(item=><div className="dev-release-item" key={item.title}><strong>{item.title}</strong><p>{item.description}</p></div>)}</section>}
         <div className="dev-actions">
           <button onClick={()=>action(onDemo)}>Ingresar como usuario de prueba <span>›</span></button>
           <button onClick={()=>action(onFirst)}>Simular primer ingreso <span>›</span></button>

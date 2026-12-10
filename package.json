@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "npm run test:navigation && npm run test:sheet && tsc --noEmit && vite build && node scripts/finalize-build.mjs",
+    "build": "npm run test:navigation && npm run test:sheet && npm run test:search && tsc --noEmit && vite build && node scripts/finalize-build.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "icons:generate": "node scripts/generate-icons.mjs",
     "predev": "npm run icons:generate",
     "prebuild": "npm run icons:generate",
     "test:navigation": "node scripts/test-navigation.mjs",
-    "test:sheet": "node scripts/test-sheet.mjs"
+    "test:sheet": "node scripts/test-sheet.mjs",
+    "test:search": "node scripts/test-search.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
