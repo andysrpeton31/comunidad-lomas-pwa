@@ -1,6 +1,6 @@
-// Update in each functional commit; bundled with the corresponding build.
 export const releaseNotes=[
- {title:'Iconografía global',description:'Material Symbols Outlined, peso 400, en pantallas, formularios y acciones. Solo se conservan los iconos de navbar y campana.'},
- {title:'Castración y gestiones',description:'Huella pets de Google en resumen, ticket y detalle; iconos de fecha, horario y ubicación unificados.'},
- {title:'Favoritos y acciones',description:'Estrella Google con estado lleno o vacío; lápiz, chevrons, check y X de la misma familia.'}
+ {title:'Inputs y dropdowns',description:'Estados Default, Hover, Focus, Completo, Error y Disabled unificados. Alto 56px, radio 16px, Montserrat 16px.'},
+ {title:'Contenido y foco',description:'Texto regular, fondo blanco y trazo fino al completar. Primary 600 y segundo píxel interior solo al enfocar; error rojo sin fondo rosa.'},
+ {title:'Componentes reutilizables',description:'TextField compartido para formularios, búsquedas y datos de mascotas; Dropdown con variante de error accesible.'},
+ {title:'Iconografía',description:'Corrección del chevron expand_more con SVG oficial de Google para recuperar la compilación.'}
 ] as const

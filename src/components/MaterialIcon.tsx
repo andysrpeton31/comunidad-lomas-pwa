@@ -25,7 +25,7 @@ import glyph23 from '@material-symbols/svg-400/outlined/arrow_forward.svg?raw'
 import glyph24 from '@material-symbols/svg-400/outlined/event_available.svg?raw'
 import glyph25 from '@material-symbols/svg-400/outlined/check.svg?raw'
 import glyph26 from '@material-symbols/svg-400/outlined/close.svg?raw'
-import glyph27 from '@material-symbols/svg-400/outlined/expand_more.svg?raw'
+const glyph27="<svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24\" viewBox=\"0 -960 960 960\" width=\"24\"><path d=\"M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z\"/></svg>"
 import glyph28 from '@material-symbols/svg-400/outlined/visibility.svg?raw'
 import glyph29 from '@material-symbols/svg-400/outlined/visibility_off.svg?raw'
 import glyph30 from '@material-symbols/svg-400/outlined/category.svg?raw'
@@ -69,6 +69,6 @@ export function MaterialIcon({name,size=24,className='',width,height,...props}:{
  const symbol=aliases[name]??name
  const raw=glyphs[symbol]??glyphs.info
  const viewBox=raw.match(/viewBox="([^"]+)"/)?.[1]??'0 0 24 24'
- const paths=Array.from(raw.matchAll(/<path[^>]*? d="([^"]+)"/g),m=>m[1])
+ const paths=Array.from(raw.matchAll(/<path\b[^>]*\bd="([^"]+)"/g),m=>m[1])
  return <svg {...props} className={'material-icon '+className} data-material-icon={symbol} width={width??size} height={height??size} viewBox={viewBox} fill="currentColor" aria-hidden="true" focusable="false">{paths.map((d,i)=><path key={i} d={d}/>)}</svg>
 }

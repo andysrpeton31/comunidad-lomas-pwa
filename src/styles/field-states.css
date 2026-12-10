@@ -1,0 +1,64 @@
+/* Shared Text Field + Dropdown state contract, adapted from MLZ UI Kit Andy.
+   Geometry is deliberately unchanged: 56px, 16px radius, Montserrat 16px.
+   1px outer border + 1px inset on focus/error avoids content jumps. */
+:root{
+ --field-border:var(--primary-400);
+ --field-active:var(--primary);
+ --field-surface:#fff;
+ --field-disabled-surface:#f3f3f3;
+ --field-disabled-ink:var(--kit-neutral);
+ --field-readonly-surface:var(--primary-50);
+ --field-inline:24px;
+}
+:root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.agenda-filter-trigger.kit-control,.booking-select){
+ box-sizing:border-box;width:100%;min-width:0;height:var(--kit-field-height);min-height:var(--kit-field-height);
+ border:1px solid var(--field-border);border-radius:var(--kit-radius);background:var(--field-surface);
+ color:var(--primary);font-family:var(--font-family);font-size:var(--kit-field-font);font-weight:400;
+ outline:none;box-shadow:none;transition:border-color 140ms ease,box-shadow 140ms ease,background-color 140ms ease;
+}
+:root input.text-field:not(.text-field-embedded){line-height:26px;padding:0 var(--field-inline)}
+:root :is(.field>span,.kit-label){font-size:16px;font-weight:500;line-height:26px}
+:root :is(.field,.kit-dropdown){gap:5px}
+:root input.text-field::placeholder{color:var(--primary-400);opacity:1}
+:root .kit-dropdown .kit-control:not(.is-filled){color:var(--primary-400)}
+:root .kit-dropdown .kit-control.is-filled{color:var(--primary);font-weight:400;background:#fff;border-width:1px}
+:root .kit-dropdown .kit-control .kit-icon{color:inherit}
+:root .kit-dropdown .kit-control.is-open .kit-icon{transform:rotate(180deg)}
+:root .kit-dropdown .kit-control.is-open:not(.is-filled){color:var(--primary)}
+:root .kit-dropdown:not(.compact) .kit-control{padding-inline:var(--field-inline);gap:8px}
+@media(hover:hover){
+ :root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.agenda-filter-trigger.kit-control,.booking-select):not(:disabled):hover{border-color:var(--field-active)}
+}
+:root :is(input.text-field:not(.text-field-embedded):focus,.kit-dropdown .kit-control:focus-visible,.kit-dropdown .kit-control.is-open,.home-search:focus-within,.agenda-filter-trigger.kit-control:focus-visible,.agenda-filter-trigger.kit-control[aria-expanded=true],.booking-select:focus-visible){
+ border:1px solid var(--field-active);box-shadow:inset 0 0 0 1px var(--field-active);outline:none;background:#fff
+}
+/* Native inputs without placeholder must not be mistaken for completed fields. */
+:root input.text-field:not(.text-field-embedded):not(:disabled):read-only{background:var(--field-readonly-surface);font-weight:400}
+:root :is(input.text-field:not(.text-field-embedded):disabled,.kit-dropdown .kit-control:disabled,.booking-select:disabled){
+ opacity:1;border:1px solid var(--field-disabled-ink);background:var(--field-disabled-surface);color:var(--field-disabled-ink);font-weight:400;box-shadow:none;cursor:not-allowed
+}
+:root input.text-field:disabled::placeholder{color:var(--field-disabled-ink)}
+:root .field:has(input.text-field:disabled)>span,:root .kit-dropdown:has(.kit-control:disabled)>.kit-label{color:var(--field-disabled-ink);opacity:1}
+:root :is(.field-error>span,.field-error>.kit-label,.field:has(input.text-field[aria-invalid=true])>span,.field:has(.password-invalid)>span,.field-feedback){color:var(--kit-error)}
+:root :is(input.text-field:not(.text-field-embedded)[aria-invalid=true],.field-error input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control[aria-invalid=true],.field-error .kit-control){
+ border:1px solid var(--kit-error);box-shadow:inset 0 0 0 1px var(--kit-error);outline:none;background:#fff;color:var(--primary);font-weight:400
+}
+:root :is(input.text-field:not(.text-field-embedded):disabled,.kit-dropdown .kit-control:disabled){background:var(--field-disabled-surface);border-color:var(--field-disabled-ink);box-shadow:none;color:var(--field-disabled-ink)}
+:root .field-feedback{font-size:14px;font-weight:500;line-height:20px}
+:root .password-wrap input.text-field{padding-right:64px}
+:root .profile-validated input.text-field{padding-right:56px}
+:root .profile-cuil input.text-field{padding-inline:6px;text-align:center}
+:root .profile-cuil .kit-dropdown.compact .kit-control{padding-inline:4px;gap:2px;font-weight:400}
+:root .home-procedures .procedure-filters .kit-dropdown .kit-control{padding-inline:16px;gap:8px;font-weight:400}
+:root .castration-pet-name .field{gap:5px}
+:root .castration-pet-name input.text-field{padding-inline:16px}
+:root .home-search{padding-inline:16px;display:flex;align-items:center;gap:8px}
+:root .home-search input.text-field-embedded{border:0;background:transparent;box-shadow:none;outline:none;color:var(--primary);font-family:var(--font-family);font-size:var(--kit-field-font);font-weight:400;flex:1;min-width:0;height:100%;padding:0}
+:root .home-search input.text-field-embedded::placeholder{color:var(--primary-400)}
+:root .home-search.is-filled,:root .home-search:has(input:not(:placeholder-shown)){background:#fff;border-width:1px}
+:root .home-search.is-filled input.text-field-embedded{font-weight:400;color:var(--primary)}
+:root .home-search button{color:var(--primary)}
+:root .kit-sheet-options button{font-weight:400}
+:root .kit-sheet-options button[aria-checked=true]{font-weight:700;background:var(--primary-50);color:var(--primary)}
+@media(hover:hover){:root .kit-sheet-options button:not(:disabled):not([aria-checked=true]):hover{background:var(--primary-50)}}
+@media(prefers-reduced-motion:reduce){:root :is(input.text-field,.kit-dropdown .kit-control,.home-search,.agenda-filter-trigger.kit-control){transition:none}}

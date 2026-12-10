@@ -1,25 +1,30 @@
 import {MaterialIcon} from './MaterialIcon'
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode, type ComponentPropsWithRef } from 'react'
 import { DropdownSheet, type DropdownOption } from './DropdownSheet'
 export function KitIcon({name,size=24}:{name:string;size?:number}){
   return <MaterialIcon className="kit-icon" name={name} size={size}/>
+}
+export type TextFieldProps=ComponentPropsWithRef<'input'>&{appearance?:'standard'|'embedded'}
+export function TextField({appearance='standard',className='',type='text',...props}:TextFieldProps){
+ return <input {...props} type={type} className={['text-field',appearance==='embedded'?'text-field-embedded':'',className].filter(Boolean).join(' ')}/>
 }
 export function Field({label,children,error}:{label:string;children:ReactNode;error?:string}){
   return <label className={'field'+(error?' field-error':'')}><span>{label}</span>{children}{error&&<small className="field-feedback" role="alert">{error}</small>}</label>
 }
 export function PasswordField({label='Contraseña',value,onChange,placeholder='Ingresar contraseña',disabled=false,error,invalid=false}:{label?:string;value:string;onChange:(v:string)=>void;placeholder?:string;disabled?:boolean;error?:string;invalid?:boolean}){
   const [show,setShow]=useState(false)
-  return <Field label={label} error={error}><div className={'password-wrap'+(invalid?' password-invalid':'')}><input type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error||invalid}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={!value||show?'eye':'eye-off'}/></button></div></Field>
+  return <Field label={label} error={error}><div className={'password-wrap'+(invalid?' password-invalid':'')}><TextField type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error||invalid}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={!value||show?'eye':'eye-off'}/></button></div></Field>
 }
-export function Dropdown({label,placeholder='Seleccionar',value,options,onChange,disabled=false,compact=false}:{label:string;placeholder?:string;value:string;options:DropdownOption[];onChange:(v:string)=>void;disabled?:boolean;compact?:boolean}){
+export function Dropdown({label,placeholder='Seleccionar',value,options,onChange,disabled=false,compact=false,error}:{label:string;placeholder?:string;value:string;options:DropdownOption[];onChange:(v:string)=>void;disabled?:boolean;compact?:boolean;error?:string}){
   const [open,setOpen]=useState(false)
   const trigger=useRef<HTMLButtonElement>(null)
   const id=useId()
   useEffect(()=>{setOpen(false)},[value,disabled])
   function close(){setOpen(false);requestAnimationFrame(()=>{if(trigger.current?.isConnected&&!trigger.current.disabled)trigger.current.focus({preventScroll:true})})}
-  return <div className={'kit-dropdown'+(compact?' compact':'')}>
+  return <div className={'kit-dropdown'+(compact?' compact':'')+(error?' field-error':'')}>
     {!compact&&<span className="kit-label" id={id+'-label'}>{label}</span>}
-    <button ref={trigger} type="button" className={'kit-control kit-select'+(value?' is-filled':'')+(open?' is-open':'')} disabled={disabled} aria-label={label+': '+(options.find(o=>o.value===value)?.label||placeholder)} aria-expanded={open} aria-haspopup="dialog" aria-controls={open?id+'-sheet':undefined} onClick={()=>{if(!disabled)setOpen(true)}}><span>{options.find(o=>o.value===value)?.label||placeholder}</span><KitIcon name="expand"/></button>
+    <button ref={trigger} type="button" className={'kit-control kit-select'+(value?' is-filled':'')+(open?' is-open':'')} disabled={disabled} aria-label={label+': '+(options.find(o=>o.value===value)?.label||placeholder)} aria-invalid={!!error} aria-describedby={error?id+'-error':undefined} aria-expanded={open} aria-haspopup="dialog" aria-controls={open?id+'-sheet':undefined} onClick={()=>{if(!disabled)setOpen(true)}}><span>{options.find(o=>o.value===value)?.label||placeholder}</span><KitIcon name="expand"/></button>
+    {error&&<small id={id+'-error'} className="field-feedback" role="alert">{error}</small>}
     {open&&!disabled&&<DropdownSheet id={id+'-sheet'} label={label} value={value} options={options} onDismiss={close} onPick={v=>{onChange(v);close()}}/>}
   </div>
 }
