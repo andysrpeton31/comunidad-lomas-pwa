@@ -221,3 +221,6 @@ Se reemplaza el tachito de cabecera por dos Material Icons de 24px, check primer
 
 ## Accesos directos · edición contextual
 Se reutiliza exactamente ExplorationIcon profile-edit de la tarjeta ¡Hola, Vecino! (mismo PNG existente); no lápiz Material relleno. Check aparece solamente con selección pendiente y desaparece al desmarcar todos; X siempre visible en edición. Ambos Primary600 #236999. Subtítulo constante. Se conserva selección Red600, cancelación y confirmación múltiple. Pruebas ajustadas para asset, orden, visibilidad y color. 302 publicada correctamente.
+
+## Tooltip de trámites · Emoji Objects
+Se sustituye la lamparita anterior por SVG oficial Google Material Symbols Outlined emoji_objects, FILL=0, wght=400, opsz=24. Fuente https://github.com/google/material-design-icons/blob/master/symbols/web/emoji_objects/materialsymbolsoutlined/emoji_objects_24px.svg. Mantiene Primary600 y botón de 40px con icono de 24px. Test actualizado al nuevo nombre. 7E6 publicada correctamente.

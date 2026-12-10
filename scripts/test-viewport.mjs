@@ -316,7 +316,7 @@ try{
   await collapseAll.click()
   await procedures.getByRole('button',{name:'Ampliar todos',exact:true}).click()
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
-  assert.equal(await procedures.locator('.procedure-help-trigger [data-material-icon="lightbulb"]').count(),1)
+  assert.equal(await procedures.locator('.procedure-help-trigger [data-material-icon="emoji_objects"]').count(),1)
   await procedures.getByRole('button',{name:'Cómo agregar favoritos'}).click()
   await procedures.getByRole('region',{name:'Ayuda sobre favoritos'}).waitFor()
   const helpGeometry=await procedures.locator('.procedure-heading').evaluate(el=>{const heading=el.querySelector('h1').getBoundingClientRect(),trigger=el.querySelector('.procedure-help-trigger').getBoundingClientRect(),popup=el.querySelector('.procedure-help-popover'),r=popup.getBoundingClientRect(),arrow=parseFloat(getComputedStyle(popup,'::before').left);return {gap:Math.round(trigger.left-heading.right),delta:Math.abs(r.left+arrow-trigger.left-trigger.width/2),inside:r.left>=el.getBoundingClientRect().left-1&&r.right<=el.getBoundingClientRect().right+1}})
