@@ -412,6 +412,8 @@
 .shortcut-heading h2{margin:0}
 .shortcut-edit{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:0;background:none;color:var(--primary);padding:8px;cursor:pointer}
 .shortcut-edit .exploration-icon{width:24px;height:24px}
-.home-content .favorite-card .shortcut-remove{position:relative;pointer-events:auto;border:0;padding:0;background:transparent;color:var(--kit-error);cursor:pointer;overflow:visible}
+.home-content .favorite-card .shortcut-remove{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;flex:0 0 16px;width:16px;height:16px;min-width:16px;min-height:16px;margin-block:0;margin-left:8px;pointer-events:auto;border:0;padding:0;line-height:1;background:transparent;color:var(--primary);cursor:pointer;overflow:visible;box-sizing:border-box}
 .shortcut-remove:before{content:'';position:absolute;inset:-12px -8px}
 .shortcut-edit:focus-visible,.shortcut-remove:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
+
+.shortcut-remove svg,.shortcut-check-icon{display:block;flex:none;margin:0}

@@ -390,6 +390,8 @@ try{
   assert.ok(new Set(favoriteCards.map(c=>c.width)).size>1)
   await page.getByRole('button',{name:'Editar accesos directos',exact:true}).click()
   assert.equal(await page.getByRole('button',{name:/Quitar acceso directo:/}).count(),4)
+  assert.equal(await page.locator('.shortcut-check-icon path').getAttribute('d'),'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z')
+  assert.ok(await page.locator('.shortcut-remove').evaluateAll(els=>els.every(el=>{const a=el.getBoundingClientRect(),b=el.closest('.favorite-card').getBoundingClientRect();return Math.abs(a.top+a.height/2-b.top-b.height/2)<=1&&getComputedStyle(el).color===getComputedStyle(el.closest('.favorite-card')).color})), 'Remove icons must be blue and vertically centered')
   await page.getByRole('button',{name:'Quitar acceso directo: '+favoriteNames[0],exact:true}).click()
   assert.equal(await page.locator('.favorite-card').count(),3)
   await page.locator('.favorite-toast').getByRole('button',{name:'Deshacer',exact:true}).click()

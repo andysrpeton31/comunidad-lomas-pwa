@@ -200,3 +200,6 @@ ProcedureStepper reutiliza diseño de Reportes vecinales: barra segmentada 4px, 
 
 ## Accesos directos · edición Inicio
 Título Accesos directos, lápiz del kit a la derecha, modo edición alterna estrellas por X roja en el mismo espacio, evita navegación de tarjeta durante edición, eliminación usa favoritos persistidos y toast existente con Deshacer. Check finaliza edición; al cambiar pantalla o quedar vacío se cierra edición. Tooltip de Trámites conserva posición y animación DNI, reemplaza info por lamparita outline SVG de 24px. Pruebas de edición/eliminación/deshacer y título. Versión previa F6E publicada correctamente.
+
+## Accesos directos · ajuste iconográfico
+Check de Material Icons de Google de 24px; X de 16px en Primary600, centrada en ambos ejes del área y en el alto de la tarjeta. Se neutraliza min-height y line-height de botones globales; prueba de geometría y color. EDE publicada correctamente.
