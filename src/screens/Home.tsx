@@ -47,6 +47,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const [agendaPage,setAgendaPage]=useState<AgendaPage>('landing')
   const [agendaReturn,setAgendaReturn]=useState<AgendaPage>('landing')
   const [agendaSession,setAgendaSession]=useState(0)
+  const [flowSession,setFlowSession]=useState(0)
   const desiredSide=pending?.kind==='side'?pending.side:pending?.kind==='tab'||pending?.kind==='profile'||pending?.kind==='agenda'?null:side
   function requestNavigation(intent:NavIntent){dispatchNavigation({type:'request',intent})}
   function viewProps(view:View){
@@ -178,6 +179,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   function showProcedures(category=''){procedureTarget.current=category;setCategoryFilter('');setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(TAB.tramites)}
   function showCategory(category:string){showProcedures(category)}
   function showBooking(page:BookingPage='gestiones'){selectTab(TAB.gestiones,{bookingPage:page})}
+  function startProcedure(page:BookingPage){setFlowSession(n=>n+1);showBooking(page)}
   function returnToProcedures(){selectTab(TAB.tramites)}
   useEffect(()=>{const handler=()=>showBooking('gestiones');window.addEventListener('lomas:demo-report',handler);return()=>window.removeEventListener('lomas:demo-report',handler)},[])
   function showAssistance(){selectTab(TAB.asistencia)}
@@ -247,7 +249,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const clearFilters=()=>{setCategoryFilter('');setTypeFilter('');setProcedureQuery('');setExpandedCategories(Object.keys(procedureItems))}
 
   useEffect(()=>{const pane=stageRef.current?.querySelector<HTMLElement>(`[data-tab-index="${TAB.tramites}"]`);const controls=pane?.querySelector<HTMLElement>('.procedure-search-controls');if(!pane||!controls)return;const update=()=>setShowProcedureTop(controls.getBoundingClientRect().bottom<=pane.getBoundingClientRect().top+1);pane.addEventListener('scroll',update,{passive:true});const observer=new ResizeObserver(update);observer.observe(pane);observer.observe(controls);update();return()=>{pane.removeEventListener('scroll',update);observer.disconnect()}},[])
-  function activateProcedure(title:string){if(!isProcedureEnabled(title))return;const flow=procedureFlows[title];if(flow==='agenda')showAgenda();else if(flow)showBooking(flow);else open(title)}
+  function activateProcedure(title:string){if(!isProcedureEnabled(title))return;const flow=procedureFlows[title];if(flow==='agenda')showAgenda();else if(flow)startProcedure(flow);else open(title)}
   return <section className="home-screen home-tab-shell" data-node-id={!profileOpen&&tab===TAB.inicio?"1966:35735":undefined}>
     <header className="home-header" inert={!!sheet}>
       <div className={'home-topbar'+(!internalTitle?' home-topbar-root':'')}>
@@ -292,7 +294,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
         {banners.map(item=><button key={item.file} type="button" aria-label={item.title} className={'home-banner home-banner-'+item.file} onClick={()=>item.file==='agenda'?showAgenda():open(item.title)}><span className="home-banner-fallback" aria-hidden="true"><strong>{item.title}</strong><span>{item.file==='agenda'?'Descubrí las actividades':item.file==='coffee'?'Conocé el recorrido':'Descubrí las funciones'}</span></span><img src={(item.file==='agenda'?import.meta.env.BASE_URL+'agenda/banner.png':item.file==='coffee'?import.meta.env.BASE_URL+'agenda/coffee.png':assets+'cartelera-teatral.webp')+'?v='+encodeURIComponent(devBuild)} alt={item.title} decoding="async" onError={e=>{e.currentTarget.hidden=true}}/></button>)}
       </div>
       <section className="home-category-section"><div className="home-section-heading"><h2>Categorías</h2></div><div className="home-category-grid">{categories.slice(0,4).map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><ExplorationIcon name={icon} className="home-category-icon"/><span className="home-category-label">{label}</span><ExplorationIcon name="chevron" className="home-category-chevron"/></button>)}<div id="home-extra-categories" className={'home-category-expansion'+(homeCategoriesExpanded?' is-expanded':'')} inert={!homeCategoriesExpanded} aria-hidden={!homeCategoriesExpanded}><div className="home-category-extra-list">{categories.slice(4).map(([icon,label])=><button type="button" key={icon} onClick={()=>showCategory(icon)}><ExplorationIcon name={icon} className="home-category-icon"/><span className="home-category-label">{label}</span><ExplorationIcon name="chevron" className="home-category-chevron"/></button>)}</div></div></div><button type="button" className="home-category-toggle" aria-expanded={homeCategoriesExpanded} aria-controls="home-extra-categories" onClick={()=>setHomeCategoriesExpanded(v=>!v)}>{homeCategoriesExpanded?'Ver menos':'Ver todas las categorías'}<ExplorationIcon name="chevron" className={'home-category-toggle-chevron'+(homeCategoriesExpanded?' is-expanded':'')}/></button></section>
-      <button type="button" className="home-report-card" onClick={()=>showBooking('reportIdentity')}><span className="home-report-icon"><MaterialIcon name="campaign" size={32} data-icon="campaign"/></span><span className="home-report-copy"><strong>Reporte vecinal</strong><span>Informá problemas en tu barrio.</span></span><ExplorationIcon name="chevron" className="home-report-chevron"/></button>
+      <button type="button" className="home-report-card" onClick={()=>startProcedure('reportIdentity')}><span className="home-report-icon"><MaterialIcon name="campaign" size={32} data-icon="campaign"/></span><span className="home-report-copy"><strong>Reporte vecinal</strong><span>Informá problemas en tu barrio.</span></span><ExplorationIcon name="chevron" className="home-report-chevron"/></button>
       <h2 className="home-news-title">Noticias</h2>
       <div className="home-news home-scroll" aria-label="Noticias">
         {Array.from({length:4},(_,i)=><article className="home-news-card" key={i}>
@@ -321,7 +323,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
             </main>
           </section>
           <section className="home-tab-pane" data-tab-index={TAB.gestiones} aria-label="Gestiones" {...viewProps(TAB.gestiones)}>
-            <Reservations page={bookingPage} onNavigate={showBooking} onHome={showHome} onBrowse={returnToProcedures}/>
+            <Reservations page={bookingPage} flowSession={flowSession} onNavigate={showBooking} onHome={showHome} onBrowse={returnToProcedures}/>
           </section>
           <section className="home-tab-pane" data-agenda-view aria-label="Agenda de la Comunidad" {...viewProps('agenda')}>
             <Agenda key={agendaSession} page={agendaPage} onNavigate={navigateAgenda} visible={agendaOpen&&!side}/>
