@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Ajustes de iconografía',description:'CGM con edificio Apartment de Google Outlined 400, 20 px centrado dentro de círculo blanco de 32 px. Pictogramas de mascotas en tinta neutra en resumen, comprobante y detalle; selección conserva colores originales.'},
  {title:'Autocompletado DEV',description:'Botón reutilizable para login, registro, recuperación, perfil, correo y códigos, newsletter, reservas, castración y reportes. Datos ficticios válidos y turnos disponibles; no envía ni confirma automáticamente.'},
  {title:'Inputs y dropdowns',description:'Estados unificados: 56 px de altura, radio 16 px y Montserrat 16 px.'},
  {title:'Contenido y foco',description:'Texto regular, fondo blanco y borde fino al completar; foco Primary 600 y error rojo con trazo de 2 px visuales.'},
