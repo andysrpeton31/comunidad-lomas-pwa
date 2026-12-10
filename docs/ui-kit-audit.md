@@ -194,3 +194,6 @@ Identificador visual últimos 3 caracteres del build en mayúsculas, manteniendo
 
 ## Castración · unificación con turnos existentes
 Detalle de Mis gestiones usa únicamente ManagementSummary (sin ticket), voucher se conserva en revisión/confirmación. Cancelación con confirmación explícita, persistencia en Historial y liberación de turno local, sin imponer el bloqueo de pádel. Acción secundaria destructiva en rojo 500 del kit (#ff344f), tanto pádel como castración; confirmar cancelación en rojo sólido, volver en azul. Castración usa misma grilla de fecha/horario que pádel (4 columnas horarios, 36px mínimos, día 2 dígitos), y acciones al pie con margin-top:auto. Versión previa 359 publicada correctamente.
+
+## Stepper compartido de trámites
+ProcedureStepper reutiliza diseño de Reportes vecinales: barra segmentada 4px, gap8, Primary600, grises pendientes, texto Paso X de Y y título de etapa. Pádel: 1 fecha/horario/cancha (incluye sin disponibilidad), 2 tipo de juego, 3 invitados, 4 revisión. Castración: 1 animal, 2 sexo, 3 fecha/horario, 4 revisión. Reporte mantiene sus cuatro pasos. Pantallas introductorias, confirmaciones, historial y cancelación quedan fuera del conteo. Registro de cuenta ya tiene su contador independiente y no es trámite municipal. La versión anterior 0F5 fue publicada correctamente.
