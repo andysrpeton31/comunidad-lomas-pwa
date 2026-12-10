@@ -111,7 +111,7 @@ try{
   assert.ok(Math.abs(homeCategoryGap-16)<=1,'Home category scroll gutter: '+homeCategoryGap)
   await page.locator('.home-footer').getByRole('button',{name:'Inicio',exact:true}).click()
   await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
-  await page.getByRole('button',{name:/Agregá tus favoritos/}).waitFor()
+  await page.getByRole('button',{name:/Agregá tus accesos directos/}).waitFor()
   const report=page.getByRole('button',{name:/^Reporte vecinal/})
   assert.equal(await report.count(),1)
   const reportOrder=await report.evaluate(el=>[el.previousElementSibling.className,el.nextElementSibling.className])
