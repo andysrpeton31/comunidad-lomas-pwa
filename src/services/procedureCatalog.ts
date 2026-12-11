@@ -147,6 +147,13 @@ export const procedureItems:Record<string,Procedure[]>={
   ],
   "community": [
     {
+      "title": "Reporte Vecinal",
+      "description": "Informá situaciones que requieren atención municipal.",
+      "type": "",
+      "sourceColor": "white",
+      "enabled": true
+    },
+    {
       "title": "Propuestas de la Comunidad",
       "description": "Compartí ideas para mejorar tu barrio.",
       "type": "Agenda",
@@ -200,15 +207,7 @@ export const procedureItems:Record<string,Procedure[]>={
       "enabled": false
     }
   ],
-  "unclassified": [
-    {
-      "title": "Reporte Vecinal",
-      "description": "Informá situaciones que requieren atención municipal.",
-      "type": "",
-      "sourceColor": "white",
-      "enabled": true
-    }
-  ]
+  "unclassified": []
 }
 export function isProcedureEnabled(title:string){return Object.values(procedureItems).flat().some(item=>item.title===title&&item.enabled)}
 

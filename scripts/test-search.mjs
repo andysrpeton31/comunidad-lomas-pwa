@@ -11,6 +11,8 @@ const searchUrl=uri(compile(read('procedureSearch.ts')).replace(/(['"])\.\/proce
 const {procedureItems}=await import(catalogUrl)
 const {procedureSearchScore,getSuggestions}=await import(searchUrl)
 const items=Object.values(procedureItems).flat()
+assert.equal(procedureItems.community.filter(i=>i.title==='Reporte Vecinal').length,1)
+assert.equal(procedureItems.unclassified.length,0)
 assert.equal(items.length,Object.keys(keywordData).length)
 for(const item of items){const tags=keywordData[item.title];assert.equal(tags.length,10,item.title);assert.equal(new Set(tags).size,10,item.title);for(const tag of tags)assert.ok(Number.isFinite(procedureSearchScore(tag,item)),item.title+': '+tag)}
 for(const [query,title] of [['castración','Hospital de animales'],['castracion','Hospital de animales'],['esterilizacion','Hospital de animales'],['alquiler','Reserva de cancha de pádel'],['luminaria','Reporte Vecinal'],['teatro','Cartelera teatral'],['cv','Empleo Lomas']]){const suggestions=getSuggestions(query+'',[]);if(query.length>=3)assert.equal(suggestions[0]?.title,title,query);assert.ok(Number.isFinite(procedureSearchScore(query,items.find(i=>i.title===title))))}

@@ -432,3 +432,8 @@
 /* Trámites únicamente: fondo Primary 50, igual que Perfil y Notificaciones. */
 .home-tab-pane[data-tab-index="1"],.home-procedures{background:var(--primary-50)}
 .home-procedures .home-search{background:#fff}
+
+/* Lightbulb 2: compact visible outline, unchanged 40px interaction target. */
+.procedure-help-trigger{padding:0}
+.procedure-help-circle{display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;background:transparent;color:inherit}
+.procedure-help-circle .material-icon{width:16px;height:16px;display:block;flex:none}

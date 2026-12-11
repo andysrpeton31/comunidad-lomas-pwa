@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Ayuda y categoría de Reporte vecinal',description:'Lightbulb 2 de 16 px dentro de círculo transparente de 24 px con trazo Primary 600 de 1,5 px; área táctil de 40 px. Reporte Vecinal pasa a Participación de la Comunidad, conservando su flujo, búsqueda y favoritos.'},
  {title:'DEV y apariencia de Trámites',description:'Autocompletado únicamente para formularios y datos de prueba, no para selección de fechas, canchas, tipo de juego, especie, sexo, categorías ni aceptación simple. Cartelera conserva autocompletado solo si hay acompañantes; Trámites usa Primary 50 y Lightbulb 2 de Google.'},
  {title:'Cartelera teatral · filtros',description:'Buscador, categoría y Más filtros con el mismo drawer de Agenda: categoría, mes de función y switch de entradas disponibles, selección combinable, contador y limpieza.'},
  {title:'Navegación y buscador de Inicio',description:'Flecha superior para volver un paso; Cancelar gestión al confirmar un trámite, y Conservar reserva/turno al cancelar una gestión registrada. Inicio conserva el texto escrito al seleccionar una sugerencia y se limpia al regresar; X en Primary 600.'},
