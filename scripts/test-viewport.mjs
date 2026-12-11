@@ -312,7 +312,7 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),10)
+  assert.equal(await devSheet.locator('.dev-release-item').count(),12)
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()
   assert.ok(Math.abs(chevronBefore.x-chevronAfter.x)<1&&Math.abs(chevronBefore.y-chevronAfter.y)<1,'DEV chevron must rotate in place')
