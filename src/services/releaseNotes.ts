@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Desarrollo 2 · Pádel y Agenda',description:'Tres estados iniciales de Pádel, preferencia local de aviso, progreso de tres pasos y acceso a la gestión vigente. Agenda abre directamente el listado y actualiza filtros por tipo de actividad.'},
  {title:'Reinicio de trámites y disponibilidad DEV',description:'Pádel informa desde el ingreso si existe una reserva vigente o no hay horarios. Cancelar libera la restricción; DEV respeta las reglas y permite finalizar únicamente la simulación de falta de turnos. Castración informa si no hay cupos. Los tres trámites reinician borradores al volver a ingresar y conservan gestiones confirmadas.'},
  {title:'Envío de reportes vecinales',description:'Autocompletado final con imagen liviana, envío con la foto incluida y mensajes visibles ante datos inválidos o problemas de guardado; permite reintentar. El resumen final muestra el texto del vecino, igual que Mis gestiones.'},
  {title:'Ajustes de iconografía',description:'CGM con edificio Apartment de Google Outlined 400, 20 px centrado dentro de círculo blanco de 32 px. Mascotas en Primary 600 en la vista previa de horarios; tinta neutra únicamente en resumen final, comprobante y Mis gestiones. Selección conserva colores originales.'},

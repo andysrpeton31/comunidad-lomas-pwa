@@ -243,3 +243,6 @@
 .castration-pet-summary .pet-species-icon{filter:none;opacity:1}
 .booking-ticket-data .pet-species-icon,.management-rows .pet-species-icon{filter:brightness(0);opacity:.87}
 .management-rows .pet-species-icon{opacity:.76}
+
+/* Desarrollo 2 · estados iniciales de reserva */
+.booking-entry-subtitle{margin-top:-20px;line-height:24px!important}.booking-entry-status{display:flex;align-items:center;gap:6px;border-bottom:1px solid #dbdbdb;padding-bottom:24px;color:#3d3d3d;font-size:16px}.booking-entry-status .management-status{font-size:14px;white-space:normal;text-align:center}.booking-entry-status .status-pending{background:#fff9df;color:#a65f00}.booking-content .booking-entry-status~.booking-stack h2{font-size:18px;color:#3d3d3d}.booking-content .booking-entry-status~.booking-stack .booking-copy p{line-height:24px}

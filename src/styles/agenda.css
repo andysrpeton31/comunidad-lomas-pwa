@@ -95,3 +95,5 @@
 .agenda-filter-group+.agenda-filter-group{border-top:0}
 .agenda-filter-options label{padding:12px;border-radius:12px}
 .agenda-filter-options label:has(input:checked){background:var(--primary-50)}
+
+.agenda-filter-close{display:grid;place-items:center;color:var(--primary);border:0;background:transparent;min-height:44px;min-width:44px;cursor:pointer}.agenda-filter-sheet .kit-sheet-header{display:flex;align-items:center;justify-content:space-between}.agenda-filter-trigger.kit-control{font-size:14px}.agenda-filter-sheet .agenda-group-heading{color:var(--primary)}

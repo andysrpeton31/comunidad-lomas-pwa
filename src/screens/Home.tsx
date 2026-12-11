@@ -172,9 +172,9 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   }
   function showProfile(page:ProfilePage='main'){const active=document.activeElement;if(active instanceof HTMLElement&&stageRef.current?.contains(active))active.blur();setSheet(null);requestNavigation({kind:'profile',page})}
   function showHome(){selectTab(TAB.inicio)}
-  function showAgenda(){setSheet(null);setAgendaPage('landing');setAgendaReturn('landing');setAgendaSession(n=>n+1);requestNavigation({kind:'agenda'})}
+  function showAgenda(){setSheet(null);setAgendaPage('list');setAgendaReturn('list');setAgendaSession(n=>n+1);requestNavigation({kind:'agenda'})}
   function navigateAgenda(page:AgendaPage){if(page==='detail')setAgendaReturn(agendaPage);setAgendaPage(page)}
-  function backAgenda(){if(agendaPage==='detail')setAgendaPage(agendaReturn);else if(agendaPage==='list')setAgendaPage('landing');else selectTab(tab)}
+  function backAgenda(){if(agendaPage==='detail')setAgendaPage(agendaReturn);else selectTab(tab)}
   useLayoutEffect(()=>{if(agendaOpen)stageRef.current?.querySelector<HTMLElement>('[data-agenda-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[agendaOpen,agendaPage])
   function showProcedures(category=''){procedureTarget.current=category;setCategoryFilter('');setProcedureQuery('');setTypeFilter('');setExpandedCategories(Object.keys(procedureItems));selectTab(TAB.tramites)}
   function showCategory(category:string){showProcedures(category)}
