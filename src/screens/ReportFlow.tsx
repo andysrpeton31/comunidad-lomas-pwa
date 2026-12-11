@@ -51,9 +51,8 @@ export function ReportFlow({page,onNavigate,onHome,onComplete,onDetail}:{page:Re
   setCompleted(report);onComplete(report);onNavigate('reportConfirmed');
   setSaving(false);
  }
- const back=()=>{setSubmitError('');if(index>0)onNavigate(pages[index-1]);else onHome()}
  const next=()=>onNavigate(pages[index+1])
- const action=(text:string,onClick:()=>void,disabled=false)=><div className="booking-actions"><button type="button" className="primary" disabled={disabled} onClick={onClick}>{text}</button>{index>0&&<button type="button" className="secondary" onClick={back}>Atrás</button>}</div>
+ const action=(text:string,onClick:()=>void,disabled=false)=><div className="booking-actions"><button type="button" className="primary" disabled={disabled} onClick={onClick}>{text}</button>{page==='reportDetails'&&<button type="button" className="secondary" disabled={saving} onClick={onHome}>Cancelar gestión</button>}</div>
  return <main className="booking-content report-flow" data-report-step={page}>
  {page!=='reportConfirmed'&&<ProcedureStepper step={index+1} total={labels.length} title={labels[index]}/>} 
  {page==='reportIdentity'&&<><p className="report-intro">Para este formulario hace falta que te identifiques.</p><DevAutofill onFill={()=>setIdentity({name:DEMO.firstName,lastName:DEMO.lastName,dni:DEMO.dni,phone:'1100000000',email:DEMO.email})}/><div className="report-fields">{([['name','Nombre *','Ingresá tu nombre','text'],['lastName','Apellido *','Ingresá tu apellido','text'],['dni','DNI *','12.345.678','numeric'],['phone','Teléfono *','(11) 1234-5678','tel'],['email','Correo electrónico','Ingresá tu correo electrónico','email']] as const).map(([key,label,placeholder,mode])=><Field key={key} label={label}><TextField value={identity[key]} placeholder={placeholder} inputMode={mode} type={mode==='email'?'email':mode==='tel'?'tel':'text'} onChange={e=>changeIdentity(key,e.target.value)} autoComplete="off"/></Field>)}</div>{action('Continuar',next,!validIdentity)}</>}

@@ -340,7 +340,7 @@
 /* Home search: only one trailing action; suppress browser-native cancel glyph. */
 .home-welcome-module .home-search input::-webkit-search-cancel-button,.home-welcome-module .home-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .home-welcome-module .home-search input{appearance:none;-webkit-appearance:none}
-.home-welcome-module .home-search .home-search-clear{color:var(--red-600,#dc2626)}
+.home-welcome-module .home-search .home-search-clear{color:var(--primary)}
 .home-search-clear svg{display:block;width:24px;height:24px;flex:none}
 
 .home-content .home-category-grid button{padding:12px;gap:8px}

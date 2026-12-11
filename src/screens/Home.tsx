@@ -72,6 +72,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const homeSearchRef=useRef<HTMLInputElement>(null)
   const [searchFocused,setSearchFocused]=useState(false)
   const [suggestionIndex,setSuggestionIndex]=useState(-1)
+  const homeVisible=tab===TAB.inicio&&!side&&!profileOpen&&!agendaOpen
+  useLayoutEffect(()=>{if(homeVisible)setQuery('');setSearchFocused(false);setSuggestionIndex(-1)},[homeVisible])
   const suggestions=getSuggestions(query,categories)
   const showSuggestions=searchFocused&&normalizeSearch(query).replace(/ /g,'').length>=3
   const [homeCategoriesExpanded,setHomeCategoriesExpanded]=useState(false)
@@ -231,7 +233,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   },[])
   useEffect(()=>{if(!backNotice)return;const timeout=window.setTimeout(()=>setBackNotice(false),2000);return()=>window.clearTimeout(timeout)},[backNotice])
   function submitSearch(value:string){setSearchFocused(false);setSuggestionIndex(-1);showProcedures();setProcedureQuery(value.trim())}
-  function chooseSuggestion(item:SearchSuggestion){setSearchFocused(false);setSuggestionIndex(-1);setQuery(item.title);homeSearchRef.current?.blur();if(item.kind==='category'){showProcedures();setCategoryFilter(item.key)}else if(isProcedureEnabled(item.title))activateProcedure(item.title);else open(item.title)}
+  function chooseSuggestion(item:SearchSuggestion){setSearchFocused(false);setSuggestionIndex(-1);homeSearchRef.current?.blur();if(item.kind==='category'){showProcedures();setCategoryFilter(item.key)}else if(isProcedureEnabled(item.title))activateProcedure(item.title);else open(item.title)}
   useEffect(()=>{if(showSuggestions&&suggestionIndex>=0)document.getElementById('home-suggestion-'+suggestionIndex)?.scrollIntoView({block:'nearest',inline:'nearest'})},[showSuggestions,suggestionIndex])
   function search(e:{preventDefault:()=>void}){e.preventDefault();if(showSuggestions&&suggestionIndex>=0&&suggestions[suggestionIndex])chooseSuggestion(suggestions[suggestionIndex]);else submitSearch(query)}
   const filtered=!!(categoryFilter||typeFilter||procedureQuery.trim())

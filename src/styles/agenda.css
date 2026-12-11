@@ -97,3 +97,7 @@
 .agenda-filter-options label:has(input:checked){background:var(--primary-50)}
 
 .agenda-filter-close{display:grid;place-items:center;color:var(--primary);border:0;background:transparent;min-height:44px;min-width:44px;cursor:pointer}.agenda-filter-sheet .kit-sheet-header{display:flex;align-items:center;justify-content:space-between}.agenda-filter-trigger.kit-control{font-size:14px}.agenda-filter-sheet .agenda-group-heading{color:var(--primary)}
+
+/* Mismo patrón de filtros de Agenda y Cartelera. */
+.theater-search .home-search{margin:0;width:100%;min-width:0}.theater-search .home-search-clear{color:var(--primary)}.theater-search input::-webkit-search-cancel-button{appearance:none;display:none}.theater-search .agenda-filter-trigger{height:var(--kit-field-height);min-height:var(--kit-field-height);font-size:16px}.theater-search .agenda-filter-trigger>.agenda-icon,.theater-search .agenda-filter-trigger .agenda-down{flex:none}.theater-filter-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;color:var(--primary)}.theater-filter-switch strong{font-size:16px}.theater-filter-switch p{font-size:14px;line-height:20px;color:#6d6d6d;margin:4px 0 0}.theater-filter-switch>div{min-width:0}.theater-filter-switch .castration-switch{flex:none;width:44px}
+@media(max-width:350px){.theater-search .agenda-filter-trigger{font-size:14px}.theater-search .agenda-filter-trigger b{width:16px;height:16px}}
