@@ -98,7 +98,6 @@ export function Reservations({page,flowSession,onNavigate,onHome,onBrowse}:{page
   const availableCourts=selected?courtNames.filter(c=>available(c,selected.date,selected.hour)):[]
   const demoSlot=days.flatMap(d=>hours.flatMap(hour=>courtNames.filter(c=>available(c,d,hour)).map(c=>({date:d,hour,court:c}))))[0]
   function restoreAvailability(){setNoAvailability(false);setSelected(null);setCourt('');setError('');if(page==='unavailable')onNavigate('schedule')}
-  function fillSchedule(){if(!demoSlot||blockingBooking)return;setDate(demoSlot.date);setSelected({date:demoSlot.date,hour:demoSlot.hour});setCourt(demoSlot.court);setError('')}
   const invited=guests.slice(0,players===4?3:1)
   const validGuests=!!players&&invited.every(g=>/^\d{7,8}$/.test(g.dni)&&g.firstName.trim()&&g.lastName.trim())&&new Set(invited.map(g=>g.dni)).size===invited.length&&!invited.some(g=>g.dni==='00000000')
   function reset(){setNoAvailability(false);setDate(dates()[0]);setCourt('');setSelected(null);setPlayers(null);setGuests([emptyGuest(),emptyGuest(),emptyGuest()]);setError('')}

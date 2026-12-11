@@ -376,6 +376,7 @@ try{
   assert.ok(await procedures.locator('.procedure-chevron').evaluateAll(els=>els.every(el=>new DOMMatrix(getComputedStyle(el).transform).b<-.99)))
   assert.equal(await procedures.locator('.procedure-help-trigger [data-material-icon="lightbulb_2"]').count(),1)
   assert.equal(await procedures.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 252)')
+  assert.equal(await procedures.evaluate(el=>getComputedStyle(el.closest('[data-tab-index]')).backgroundColor),'rgb(243, 247, 252)')
   await procedures.getByRole('button',{name:'Cómo agregar favoritos'}).click()
   await procedures.getByRole('region',{name:'Ayuda sobre favoritos'}).waitFor()
   const helpGeometry=await procedures.locator('.procedure-heading').evaluate(el=>{const heading=el.querySelector('h1').getBoundingClientRect(),trigger=el.querySelector('.procedure-help-trigger').getBoundingClientRect(),popup=el.querySelector('.procedure-help-popover'),r=popup.getBoundingClientRect(),arrow=parseFloat(getComputedStyle(popup,'::before').left);return {gap:Math.round(trigger.left-heading.right),delta:Math.abs(r.left+arrow-trigger.left-trigger.width/2),inside:r.left>=el.getBoundingClientRect().left-1&&r.right<=el.getBoundingClientRect().right+1}})
