@@ -659,6 +659,7 @@ try{
   await subtypeSheet.waitFor()
   await page.waitForFunction(()=>{const el=document.querySelector('.kit-sheet[open] .kit-sheet-options');return el&&el.children.length===3&&el.scrollHeight<=el.clientHeight+1})
   await page.getByRole('radio',{name:'Luminaria no enciende',exact:true}).click()
+  await page.locator('dialog[open]').waitFor({state:'detached'})
   assert.equal(await reportFlow.getByRole('button',{name:'Continuar',exact:true}).isEnabled(),true)
   await reportFlow.getByRole('button',{name:'Continuar',exact:true}).click()
   await reportFlow.getByRole('button',{name:'DEV · Autocompletar',exact:true}).click()
