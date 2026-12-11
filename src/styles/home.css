@@ -428,3 +428,7 @@
 
 /* A subtle fade indicates that the shortcuts carousel continues off-screen. */
 .home-content .home-quick-grid[data-more-right="true"]{mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 16px),rgba(0,0,0,.25) 100%)}
+
+/* Trámites únicamente: fondo Primary 50, igual que Perfil y Notificaciones. */
+.home-tab-pane[data-tab-index="1"]{background:var(--primary-50)}
+.home-procedures .home-search{background:#fff}
