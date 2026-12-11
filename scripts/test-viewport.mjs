@@ -358,7 +358,8 @@ try{
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),9)
   assert.equal(await procedures.locator('.procedure-item-description').count(),27)
   assert.equal(await procedures.getByRole('button',{name:'Reserva de cancha de pádel',exact:true}).getAttribute('data-flow'),'implemented')
-  for(const title of ['Cartelera teatral','Inscripciones deportivas anuales','Cursos de oficios','Propuestas de la Comunidad']){const item=procedures.getByRole('button',{name:title,exact:true});assert.equal(await item.getAttribute('data-flow'),'pending');assert.equal(await item.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(229, 240, 249)');assert.equal(await item.isEnabled(),true)}
+  assert.equal(await procedures.getByRole('button',{name:'Cartelera teatral',exact:true}).getAttribute('data-flow'),'implemented')
+  for(const title of ['Inscripciones deportivas anuales','Cursos de oficios','Propuestas de la Comunidad']){const item=procedures.getByRole('button',{name:title,exact:true});assert.equal(await item.getAttribute('data-flow'),'pending');assert.equal(await item.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(229, 240, 249)');assert.equal(await item.isEnabled(),true)}
   const collapseAll=procedures.getByRole('button',{name:'Contraer todos',exact:true})
   await collapseAll.click()
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),0)
