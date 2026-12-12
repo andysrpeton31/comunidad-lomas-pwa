@@ -513,6 +513,7 @@ try{
   const bannerGeometry=await featured.evaluateAll(async els=>Promise.all(els.map(async el=>{const img=el.querySelector('img');await img.decode();const r=el.getBoundingClientRect();return {width:r.width,height:r.height,loaded:img.naturalWidth>0&&!img.hidden}})))
   assert.ok(bannerGeometry.every(b=>b.loaded&&b.width>200&&b.height>100&&Math.abs(b.width/b.height-352/179)<.03),JSON.stringify(bannerGeometry))
   assert.ok(bannerGeometry.every(b=>Math.abs(b.height-bannerGeometry[0].height)<1))
+  for(const tile of await featured.all()){if(await tile.evaluate(el=>el.classList.contains('home-banner-full'))){assert.ok(await tile.evaluate(el=>{const img=el.querySelector('img'),r=el.getBoundingClientRect(),i=img.getBoundingClientRect();return Math.abs(r.width-i.width)<1&&Math.abs(r.height-i.height)<1&&getComputedStyle(img).objectFit==='cover'}))}}
   await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click()
   await page.locator('[data-tab-index="1"][data-motion-role="current"]').waitFor()
   await swipe(procedures.getByRole('button',{name:favoriteNames[0],exact:true}),-60,{verifyStar:true})
