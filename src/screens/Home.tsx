@@ -18,7 +18,7 @@ const assets = import.meta.env.BASE_URL + 'home/'
 const categories = [
  ['doc','Documentación'],['health','Salud'],['payments','Pagos'],['sports','Actividades deportivas y recreativas'],['education','Educación y Empleo'],['community','Participación de la Comunidad'],['commerce','Comercios'],['consumer','Defensa al consumidor'],
 ] as const
-const nav = [['inicio','Inicio'],['tramites','Trámites'],['gestiones','Gestiones'],['asistencia','Asistencia']] as const
+const nav = [['inicio','Inicio'],['tramites','Trámites'],['gestiones','Mis gestiones'],['asistencia','Asistencia']] as const
 // New artwork is bundled locally by Vite when the three WebP assets are present.
 const featuredArt=import.meta.glob<string>('../assets/featured/*.webp',{eager:true,query:'?url',import:'default'})
 const featuredNames:Record<string,string>={agenda:'agenda-comunidad',coffee:'recorrido-cafe',theater:'cartelera-teatral'}
@@ -319,7 +319,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
 
             </main>
           </section>
-          <section className="home-tab-pane" data-tab-index={TAB.gestiones} aria-label="Gestiones" {...viewProps(TAB.gestiones)}>
+          <section className="home-tab-pane" data-tab-index={TAB.gestiones} aria-label="Mis gestiones" {...viewProps(TAB.gestiones)}>
             <Reservations page={bookingPage} flowSession={flowSession} onNavigate={showBooking} onHome={showHome} onBrowse={returnToProcedures}/>
           </section>
           <section className="home-tab-pane" data-agenda-view aria-label="Agenda de la Comunidad" {...viewProps('agenda')}>

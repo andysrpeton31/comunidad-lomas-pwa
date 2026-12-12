@@ -435,7 +435,7 @@
 
 /* Lightbulb 2: compact visible outline, unchanged 40px interaction target. */
 .procedure-help-trigger{padding:0}
-.procedure-help-circle{display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;background:transparent;color:inherit}
+.procedure-help-circle{display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:0;border-radius:50%;background:var(--primary-100);color:inherit}
 .procedure-help-circle .material-icon{width:16px;height:16px;display:block;flex:none}
 
 /* Full-bleed featured campaign artwork replaces the old split coffee tile. */
@@ -444,7 +444,7 @@
 
 /* Favoritos: filtro seleccionable, ampliable como carrusel sin duplicar el texto de búsqueda. */
 .procedure-filter-rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;min-width:0;width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
-.procedure-filter-rail::-webkit-scrollbar{display:none}
+.procedure-filter-rail::-webkit-scrollbar{display:none;width:0;height:0}
 .procedure-filter-rail .procedure-category-chip{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid var(--primary);border-radius:20px;background:white;color:var(--primary);font:inherit;font-size:16px;font-weight:500;line-height:22px;white-space:nowrap;scroll-snap-align:start;cursor:pointer}
 .procedure-filter-rail .procedure-category-chip[aria-pressed=true]{background:var(--primary);color:white;font-weight:600}
 .procedure-favorite-chip .favorite-icon{width:20px;height:20px}

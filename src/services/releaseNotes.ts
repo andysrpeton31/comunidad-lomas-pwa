@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Ajustes de ayuda y navegación',description:'Carrusel de categorías sin barra de scroll visible; círculo de ayuda Primary 100 sin borde, con Lightbulb 2 Primary 600; etiqueta Mis gestiones en la navegación inferior.'},
  {title:'Carrusel de categorías y favoritos',description:'Trámites incorpora chips para las ocho categorías junto a Favoritos. Selección de un filtro por vez, combinable con el texto. Favoritos muestra una única tarjeta desplegada con todos los trámites guardados, en orden de guardado, sin separar por categoría.'},
  {title:'Favoritos en Trámites y resumen teatral',description:'Se retiran Accesos directos de Inicio y Tipo de trámite; Favoritos muestra solo los trámites guardados, combinable con el buscador y su X azul. Cartelera muestra los datos de cada acompañante sin acordeones y reutiliza Ubicación con mapa a la derecha en los resúmenes y Mis gestiones.'},
  {title:'Ayuda y categoría de Reporte vecinal',description:'Lightbulb 2 de 16 px dentro de círculo transparente de 24 px con trazo Primary 600 de 1,5 px; área táctil de 40 px. Reporte Vecinal pasa a Participación de la Comunidad, conservando su flujo, búsqueda y favoritos.'},

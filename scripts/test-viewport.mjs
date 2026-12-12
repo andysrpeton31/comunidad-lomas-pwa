@@ -69,7 +69,7 @@ try{
    assert.ok(result.shellBottom<=result.visibleBottom+1,label+': shell fits visible viewport')
    assert.deepEqual(result.edges.filter(e=>Math.abs(e.left-16)>1||Math.abs(e.right-16)>1),[],label+': measured edge distances '+JSON.stringify(result.edges))
    if(result.navbar){const n=result.navbar;assert.equal(n.icons.length,4);assert.ok(n.icons.every(([w,h])=>Math.abs(w-28)<=1&&Math.abs(h-28)<=1),label+': navbar icons');assert.ok(n.targets.every(h=>h>=48),label+': navbar touch targets');assert.ok(Math.abs(n.height-n.paddingBottom-56)<=1,label+': compact navbar '+JSON.stringify(n))}
-   if(result.labels.length){assert.deepEqual(result.labels.map(l=>l.text),['Inicio','Trámites','Gestiones','Asistencia'],label+': global navbar order');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
+   if(result.labels.length){assert.deepEqual(result.labels.map(l=>l.text),['Inicio','Trámites','Mis gestiones','Asistencia'],label+': global navbar order');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
    assert.deepEqual(result.topInsets.filter(el=>el.top!==16),[],label+': 16px top inset matching Inicio')
    assert.deepEqual(result.gutters.filter(g=>(g.name.includes('home-push-panel-inner')&&g.left===0&&g.right===0)?false:g.left!==16||g.right!==16),[],label+': 16px screen gutters')
    // Simulate a horizontal touch outside intentional carousels.
@@ -321,7 +321,7 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),18)
+  assert.equal(await devSheet.locator('.dev-release-item').count(),19)
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()
   assert.ok(Math.abs(chevronBefore.x-chevronAfter.x)<1&&Math.abs(chevronBefore.y-chevronAfter.y)<1,'DEV chevron must rotate in place')
@@ -382,7 +382,7 @@ try{
   assert.equal(await procedures.locator('.procedure-category[aria-expanded="true"]').count(),8)
   assert.ok(await procedures.locator('.procedure-chevron').evaluateAll(els=>els.every(el=>new DOMMatrix(getComputedStyle(el).transform).b<-.99)))
   assert.equal(await procedures.locator('.procedure-help-trigger [data-material-icon="lightbulb_2"]').count(),1)
-  assert.deepEqual(await procedures.locator('.procedure-help-trigger').evaluate(el=>{const circle=el.querySelector('.procedure-help-circle'),icon=circle.querySelector('svg'),s=getComputedStyle(circle);return [el.offsetWidth,el.offsetHeight,circle.offsetWidth,circle.offsetHeight,icon.getBoundingClientRect().width,icon.getBoundingClientRect().height,s.backgroundColor,s.borderTopColor,s.borderRadius]}),[40,40,24,24,16,16,'rgba(0, 0, 0, 0)','rgb(35, 105, 153)','50%'])
+  assert.deepEqual(await procedures.locator('.procedure-help-trigger').evaluate(el=>{const circle=el.querySelector('.procedure-help-circle'),icon=circle.querySelector('svg'),s=getComputedStyle(circle);return [el.offsetWidth,el.offsetHeight,circle.offsetWidth,circle.offsetHeight,icon.getBoundingClientRect().width,icon.getBoundingClientRect().height,s.backgroundColor,s.borderTopWidth,s.borderTopStyle,s.borderRadius,getComputedStyle(icon).color]}),[40,40,24,24,16,16,'rgb(229, 240, 249)','0px','none','50%','rgb(35, 105, 153)'])
   assert.equal(await procedures.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(243, 247, 252)')
   assert.equal(await procedures.evaluate(el=>getComputedStyle(el.closest('[data-tab-index]')).backgroundColor),'rgb(243, 247, 252)')
   await procedures.getByRole('button',{name:'Cómo agregar favoritos'}).click()
@@ -483,6 +483,9 @@ try{
   const categoryLabels=['Documentación','Salud','Pagos','Actividades deportivas y recreativas','Educación y Empleo','Participación de la Comunidad','Comercios','Defensa al consumidor']
   assert.deepEqual(await filterRail.getByRole('button').allTextContents(),['Favoritos',...categoryLabels])
   assert.ok(await filterRail.evaluate(el=>el.scrollWidth>el.clientWidth))
+  assert.equal(await filterRail.evaluate(el=>getComputedStyle(el).scrollbarWidth),'none')
+  assert.equal(await filterRail.evaluate(el=>getComputedStyle(el,'::-webkit-scrollbar').display),'none')
+  assert.ok(await filterRail.evaluate(el=>{el.scrollLeft=el.scrollWidth;const moved=el.scrollLeft>0;el.scrollLeft=0;return moved}))
   const categoryCounts=await procedures.locator('.procedure-category-card').evaluateAll(els=>Object.fromEntries(els.map(el=>[el.dataset.procedureCategory,el.querySelectorAll('.procedure-item-title').length])))
   for(let i=0;i<categoryKeys.length;i++){
    const chip=filterRail.getByRole('button',{name:categoryLabels[i],exact:true})
@@ -570,7 +573,7 @@ try{
   await page.locator('.home-header').getByRole('button',{name:'Volver',exact:true}).click()
   await page.locator('[data-tab-index="1"][data-motion-role="current"]').waitFor()
   assert.equal(await procedures.locator('.procedure-filter-rail').getByRole('button',{name:'Favoritos',exact:true}).count(),1)
-  await page.locator('.home-footer').getByRole('button',{name:'Gestiones',exact:true}).click()
+  await page.locator('.home-footer').getByRole('button',{name:'Mis gestiones',exact:true}).click()
   await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
   await check(width+' Gestiones')
   assert.equal(await page.locator('.home-header .home-internal-title').innerText(),'Mis gestiones')
@@ -580,7 +583,7 @@ try{
   assert.equal(await page.getByRole('button',{name:'Ver trámites',exact:true}).count(),0)
   await page.locator('.home-header').getByRole('button',{name:'Volver',exact:true}).click()
   await page.locator('[data-tab-index="0"][data-motion-role="current"]').waitFor()
-  await page.locator('.home-footer').getByRole('button',{name:'Gestiones',exact:true}).click()
+  await page.locator('.home-footer').getByRole('button',{name:'Mis gestiones',exact:true}).click()
   await page.locator('[data-tab-index="2"][data-motion-role="current"]').waitFor()
   assert.equal(await page.locator('.management-list-card:visible').count(),1)
   assert.deepEqual(await page.locator('.management-list-title strong:visible').first().evaluate(el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight]),['18px','700'])
