@@ -258,3 +258,24 @@
 .theater-guest-summary-row dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:baseline;gap:12px;font-size:14px;line-height:20px}
 .theater-guest-summary-row dt{color:#777}
 .theater-guest-summary-row dd{margin:0;text-align:right;font-size:16px;font-weight:500;overflow-wrap:anywhere;color:#3d3d3d}
+
+/* Mis gestiones: one sticky strip; list continues to use the page's existing scroll container. */
+.management-tabs{position:sticky;top:0;z-index:5;flex:none;background:#fff;padding-top:var(--screen-top);margin-top:calc(-1 * var(--screen-top))}
+.management-list-card{gap:12px}
+.management-list-card .management-preview-highlight{margin:0;font-size:16px;line-height:22px;font-weight:600;color:#3d3d3d;overflow-wrap:anywhere}
+.management-preview-meta{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.management-preview-meta>div{display:flex;align-items:flex-start;gap:8px;color:#555;font-size:14px;line-height:20px;min-width:0}
+.management-preview-meta>div>span{min-width:0;overflow-wrap:anywhere}
+.management-preview-meta .management-icon{color:var(--primary)}
+.management-list-status{justify-content:flex-start;padding-top:12px}
+.management-list-status .management-status{margin-left:0}
+.management-detail-heading{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.management-detail-heading h2{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.management-detail-heading .management-status{margin-left:0}
+.management-state-chip{font-size:14px;font-weight:600;min-height:28px;line-height:20px;padding:4px 10px;max-width:100%}
+.management-state-chip.status-active,.management-state-chip.status-resolved{background:#e8f6ec;color:#18723d}
+.management-state-chip.status-registered{background:#e4efff;color:#1856a3}
+.management-state-chip.status-pending{background:#fff4d6;color:#855800}
+.management-state-chip.status-completed{background:#edf0f3;color:#525b65}
+.management-state-chip.status-cancelled{background:#ffeded;color:#b42334}
+.booking-content .management-location-section h2{font-size:18px;line-height:24px;font-weight:700;color:var(--primary)}

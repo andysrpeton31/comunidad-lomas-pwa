@@ -455,3 +455,7 @@
 .procedure-filter-rail .procedure-category-chip{max-width:none;white-space:nowrap}
 .procedure-category-icon>.favorite-icon{width:24px;height:24px}
 .procedure-favorites-empty{font-size:16px;line-height:24px;color:#3d3d3d;margin:0}
+
+.procedure-favorites-empty{display:flex;flex-direction:column;gap:8px;min-width:0}
+.procedure-favorites-empty p{margin:0;font-size:16px;line-height:24px;color:#3d3d3d}
+.procedure-favorites-empty .favorite-help-demo{margin-top:4px;width:100%}
