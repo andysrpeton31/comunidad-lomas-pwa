@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Drawers, jerarquía de actividades y entradas',description:'Selectores con alto natural y tope 92% de pantalla. Agenda y Cartelera: categoría 14 bold mayúscula, fecha/hora 18, chips 12, acciones 16. Detalle teatral reordenado. Selección de 1–4 entradas con butacas, DEV antes de campos y cancelación individual de acompañantes manteniendo titular.'},
  {title:'Favoritos vacíos y tarjetas de Mis gestiones',description:'Se reutiliza la animación de ayuda al no tener favoritos. En trámite e Historial quedan fijos al desplazar el listado. Tarjetas con información específica de cada gestión, sin número de gestión; chip de estado sin label, colores de mayor contraste y título Ubicación de 18 px negrita.'},
  {title:'Ajustes de ayuda y navegación',description:'Carrusel de categorías sin barra de scroll visible; círculo de ayuda Primary 100 sin borde, con Lightbulb 2 Primary 600; etiqueta Mis gestiones en la navegación inferior.'},
  {title:'Carrusel de categorías y favoritos',description:'Trámites incorpora chips para las ocho categorías junto a Favoritos. Selección de un filtro por vez, combinable con el texto. Favoritos muestra una única tarjeta desplegada con todos los trámites guardados, en orden de guardado, sin separar por categoría.'},

@@ -14,4 +14,5 @@ for(const v of [320,480,640,800,1000])for(const n of [0,2,7,30]){
 }
 assert.equal(sheetBounds(800,3).compact,sheetBounds(800,3).max)
 assert.deepEqual(sheetBounds(800,3,280),{compact:280,max:280})
+assert.deepEqual(sheetBounds(800,30,2000),{compact:736,max:736})
 console.log('Dropdown sheet: viewport bounds and drag snap tests passed.')
