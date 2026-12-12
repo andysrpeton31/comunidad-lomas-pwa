@@ -9,3 +9,6 @@ export function PadelLocation(){return <ManagementLocation place="Parque de Loma
 
 export const CASTRATION_LOCATION={place:'Hospital de Animales',address:'12 de Octubre 1100, Lomas de Zamora'} as const
 export function CastrationLocation(){return <ManagementLocation {...CASTRATION_LOCATION}/>}
+
+export const THEATER_LOCATION={place:'Teatro Municipal',address:'Manuel Castro 262, Lomas de Zamora'} as const
+export function TheaterLocation(){return <ManagementLocation {...THEATER_LOCATION}/>}
