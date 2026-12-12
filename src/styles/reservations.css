@@ -291,3 +291,39 @@
 .castration-option-grid .theater-seat-icons .material-icon{width:24px;height:24px;flex:0 1 24px;min-width:0}
 .theater-guest-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .theater-cancel-guest{align-self:flex-start;justify-self:start;background:none;border:0;padding:8px 0;min-height:44px;color:#b42334;font-size:14px;font-weight:600;text-decoration:underline}
+
+/* Theater tickets: separate, locally generated QR viewer and deliberate cancellation. */
+.theater-open-tickets{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;flex:none}
+.theater-ticket-dialog{border:0;background:#fff;color:#3d3d3d;box-sizing:border-box;overflow:hidden;padding:0;font:inherit}
+.theater-ticket-dialog::backdrop{background:rgba(0,0,0,.48)}
+.theater-ticket-dialog[open]{display:flex;flex-direction:column}
+.theater-ticket-full{position:fixed;inset:0;margin:auto;width:min(100%,480px);max-width:100%;height:100%;height:100dvh;max-height:100dvh;background:var(--primary-50)}
+.theater-ticket-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#fff;color:var(--primary);border-bottom:1px solid var(--primary-100)}
+.theater-ticket-header h2{margin:0;font-size:18px;font-weight:700;line-height:24px}
+.theater-ticket-header button,.theater-ticket-navigation>button{border:0;border-radius:50%;background:var(--primary-100);color:var(--primary);display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;flex:none}
+.theater-ticket-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:16px 0 calc(24px + env(safe-area-inset-bottom));scrollbar-width:none}
+.theater-ticket-main::-webkit-scrollbar,.theater-ticket-rail::-webkit-scrollbar{display:none}
+.theater-ticket-intro{display:grid;gap:4px;text-align:center;padding:0 16px}
+.theater-ticket-intro h3{color:var(--primary);font-size:20px;font-weight:700;line-height:28px;margin:0;overflow-wrap:anywhere}
+.theater-ticket-intro p,.theater-ticket-instruction{margin:0;color:#3d3d3d;font-size:14px;line-height:20px;text-align:center;padding:0 16px}
+.theater-ticket-counter{text-align:center;color:var(--primary);font-weight:600;font-size:16px;line-height:24px}
+.theater-ticket-rail{display:flex;flex:none;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
+.theater-qr-slide{flex:0 0 100%;min-width:0;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 16px;display:flex;align-items:flex-start}
+.theater-qr-card{background:#fff;border:1px solid var(--primary-100);border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-width:0;text-align:center}
+.theater-qr-role{font-size:14px;font-weight:700;color:var(--primary);text-transform:uppercase;line-height:20px}
+.theater-qr-card h3{margin:0;font-size:20px;font-weight:700;line-height:28px;overflow-wrap:anywhere;max-width:100%;color:#3d3d3d}
+.theater-qr-card p{margin:0;font-size:16px;line-height:24px;color:#3d3d3d}
+.theater-qr-image{width:min(100%,320px);aspect-ratio:1;max-width:100%;background:#fff}
+.theater-qr-image svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+.theater-qr-demo{font-size:12px;line-height:18px;font-weight:600;color:#6d6d6d}
+.theater-ticket-navigation{padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.theater-ticket-navigation>button:disabled{opacity:.35;cursor:default}
+.theater-ticket-dots{display:flex;justify-content:center;align-items:center;gap:4px}
+.theater-ticket-dots button{display:grid;place-items:center;border:0;background:none;width:32px;height:44px;padding:0}
+.theater-ticket-dots button span{width:8px;height:8px;border-radius:50%;background:#b6cadb}
+.theater-ticket-dots button[aria-current=true] span{width:12px;height:12px;background:var(--primary)}
+.theater-cancel-dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 32px),400px);max-height:calc(100dvh - 32px);border-radius:16px;padding:24px;gap:16px;overflow-y:auto;overscroll-behavior:contain}
+.theater-cancel-dialog h2{font-size:20px;font-weight:700;line-height:28px;color:#3d3d3d;margin:0}
+.theater-cancel-dialog p{font-size:16px;line-height:24px;color:#3d3d3d;margin:0;overflow-wrap:anywhere}
+.theater-cancel-warning{color:#b42334;background:#ffeded;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.theater-cancel-dialog .booking-actions{margin-top:8px}
