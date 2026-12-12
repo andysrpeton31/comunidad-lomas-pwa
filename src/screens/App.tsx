@@ -1,4 +1,5 @@
 import {DevAutofill} from '../components/UIControls'
+import {ConfirmationDialog} from '../components/ConfirmationDialog'
 import {MaterialIcon} from '../components/MaterialIcon'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { Brand } from '../components/Brand'
@@ -37,6 +38,7 @@ export function App() {
   const [screen,setScreen]=useState<Screen>('splash')
   const buildInfo=useBuild()
   const [devOpen,setDevOpen]=useState(false)
+  const [googleConfirm,setGoogleConfirm]=useState(false)
   const devTrigger=useRef<HTMLElement|null>(null)
   function openDev(){devTrigger.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setDevOpen(true)}
   function closeDev(){setDevOpen(false);requestAnimationFrame(()=>{if(devTrigger.current?.isConnected)devTrigger.current.focus({preventScroll:true})})}
@@ -94,7 +96,7 @@ export function App() {
       <Primary type="submit" disabled={dni.length!==8||!password||!!error}>Iniciar sesión</Primary>
       <button type="button" className="text-button auth-forgot" onClick={()=>{clean();setPurpose('recover');go('recover')}}>¿Olvidaste tu contraseña?</button>
       <div className="auth-separator"><span>o</span></div>
-      <Secondary onClick={()=>{if(window.confirm('Ingreso con Google simulado. No se conectará ninguna cuenta real. ¿Continuar?')){restoreDemoAccount();signIn(true,'google');clean();go('home')}}}>Iniciar con Google</Secondary>
+      <Secondary onClick={()=>setGoogleConfirm(true)}>Iniciar con Google</Secondary>{googleConfirm&&<ConfirmationDialog label="Ingreso con Google" title="¿Continuar con Google?" tone="neutral" icon="info" confirmLabel="Continuar" cancelLabel="Cancelar" onClose={()=>setGoogleConfirm(false)} onConfirm={()=>{setGoogleConfirm(false);restoreDemoAccount();signIn(true,'google');clean();go('home')}}><p>El ingreso con Google es simulado. No se conectará ninguna cuenta real.</p></ConfirmationDialog>}
       <div className="auth-register-link">¿No tenés una cuenta? <button type="button" className="text-button" onClick={register}>Registrate</button></div>
       {devEntry}{error==='Tu cuenta fue eliminada correctamente.'&&<div className="auth-snackbar" role="status">{error}</div>}
     </form></AuthFrame>;break

@@ -322,8 +322,3 @@
 .theater-ticket-dots button{display:grid;place-items:center;border:0;background:none;width:32px;height:44px;padding:0}
 .theater-ticket-dots button span{width:8px;height:8px;border-radius:50%;background:#b6cadb}
 .theater-ticket-dots button[aria-current=true] span{width:12px;height:12px;background:var(--primary)}
-.theater-cancel-dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 32px),400px);max-height:calc(100dvh - 32px);border-radius:16px;padding:24px;gap:16px;overflow-y:auto;overscroll-behavior:contain}
-.theater-cancel-dialog h2{font-size:20px;font-weight:700;line-height:28px;color:#3d3d3d;margin:0}
-.theater-cancel-dialog p{font-size:16px;line-height:24px;color:#3d3d3d;margin:0;overflow-wrap:anywhere}
-.theater-cancel-warning{color:#b42334;background:#ffeded;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
-.theater-cancel-dialog .booking-actions{margin-top:8px}

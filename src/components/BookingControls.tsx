@@ -1,4 +1,10 @@
-export function BookingActions({primary,onPrimary,secondary,onSecondary,disabled=false,secondaryDanger=false,primaryDanger=false}:{primary:string;onPrimary:()=>void;secondary?:string;onSecondary?:()=>void;disabled?:boolean;secondaryDanger?:boolean;primaryDanger?:boolean}){return <div className="booking-actions"><button className={primaryDanger?"primary booking-danger-primary":"primary"} type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className={secondaryDanger?"secondary booking-danger":"secondary"} type="button" onClick={onSecondary}>{secondary}</button>}</div>}
+import {useState} from 'react'
+import {DiscardManagementDialog} from './ConfirmationDialog'
+
+export function BookingActions({primary,onPrimary,secondary,onSecondary,disabled=false,secondaryDanger=false,primaryDanger=false,confirmDiscard=false}:{primary:string;onPrimary:()=>void;secondary?:string;onSecondary?:()=>void;disabled?:boolean;secondaryDanger?:boolean;primaryDanger?:boolean;confirmDiscard?:boolean}){
+ const [discard,setDiscard]=useState(false)
+ return <div className="booking-actions"><button className={primaryDanger?"primary booking-danger-primary":"primary"} type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className={secondaryDanger?"secondary booking-danger":"secondary"} type="button" onClick={confirmDiscard?()=>setDiscard(true):onSecondary}>{secondary}</button>}{discard&&confirmDiscard&&<DiscardManagementDialog onClose={()=>setDiscard(false)} onConfirm={()=>{setDiscard(false);onSecondary?.()}}/>}</div>
+}
 
 export function BookingDates({days,selected,onSelect,description}:{days:string[];selected:string;onSelect:(day:string)=>void;description:string}){
  return <section className="booking-date-section"><h2>Seleccioná una fecha</h2><p>{description}</p><div className="booking-date-grid">{days.map(day=>{const date=new Date(day+'T00:00:00');return <button key={day} type="button" aria-pressed={selected===day} className={selected===day?'selected':''} onClick={()=>onSelect(day)}><strong>{date.toLocaleDateString('es-AR',{weekday:'short'}).replace('.','')}</strong><span>{date.toLocaleDateString('es-AR',{day:'2-digit',month:'short'}).replace('.','')}</span></button>})}</div></section>

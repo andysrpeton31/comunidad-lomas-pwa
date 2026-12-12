@@ -3,9 +3,10 @@ import {createPortal} from 'react-dom'
 import {QRCodeSVG} from 'qrcode.react'
 import {MaterialIcon} from './MaterialIcon'
 import {DEMO} from '../services/demoAuth'
+import {ConfirmationDialog} from './ConfirmationDialog'
 import type {TheaterBooking} from '../screens/TheaterFlow'
 
-function TicketDialog({title,onClose,children,full=false}:{title:string;onClose:()=>void;children:ReactNode;full?:boolean}){
+function TicketDialog({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){
  const ref=useRef<HTMLDialogElement>(null)
  useLayoutEffect(()=>{
   const el=ref.current
@@ -15,7 +16,7 @@ function TicketDialog({title,onClose,children,full=false}:{title:string;onClose:
   el.querySelector<HTMLElement>('[data-safe-focus]')?.focus({preventScroll:true})
   return()=>{if(el.open)el.close();if(previous?.isConnected)previous.focus({preventScroll:true});else document.querySelector<HTMLElement>('.theater-open-tickets')?.focus({preventScroll:true})}
  },[])
- return createPortal(<dialog ref={ref} className={full?'theater-ticket-dialog theater-ticket-full':'theater-ticket-dialog theater-cancel-dialog'} aria-label={title} onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target!==e.currentTarget||full)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)onClose()}}>
+ return createPortal(<dialog ref={ref} className="theater-ticket-dialog theater-ticket-full" aria-label={title} onCancel={e=>{e.preventDefault();onClose()}}>
   {children}
  </dialog>,document.body)
 }
@@ -23,13 +24,10 @@ function TicketDialog({title,onClose,children,full=false}:{title:string;onClose:
 export function TheaterGuestCancellation({booking,index,onClose,onConfirm}:{booking:TheaterBooking;index:number;onClose:()=>void;onConfirm:()=>void}){
  const guest=booking.guestDetails?.[index]
  const name=guest?[guest.firstName,guest.lastName].join(' '):'Acompañante '+(index+1)
- return <TicketDialog title="Cancelar entrada" onClose={onClose}>
-  <div className="theater-cancel-warning"><MaterialIcon name="warning" size={32}/></div>
-  <h2>¿Cancelar esta entrada?</h2>
+ return <ConfirmationDialog title="¿Cancelar esta entrada?" label="Cancelar entrada" confirmLabel="Confirmar cancelación" cancelLabel="Conservar entrada" onClose={onClose} onConfirm={onConfirm}>
   <p>Estás por cancelar la entrada de <strong>{name}</strong>{guest?<> (DNI {guest.dni})</>:null} para <strong>{booking.title}</strong>.</p>
   <p>Esta acción no se puede deshacer. Su código QR quedará inhabilitado. Tu entrada y las demás entradas vigentes no se modificarán.</p>
-  <div className="booking-actions"><button type="button" className="primary booking-danger-primary" onClick={onConfirm}>Confirmar cancelación</button><button type="button" className="secondary" data-safe-focus onClick={onClose}>Conservar entrada</button></div>
- </TicketDialog>
+ </ConfirmationDialog>
 }
 
 export function TheaterTicketViewer({booking,onClose}:{booking:TheaterBooking;onClose:()=>void}){
@@ -42,7 +40,7 @@ export function TheaterTicketViewer({booking,onClose}:{booking:TheaterBooking;on
  function go(index:number){const el=rail.current;if(!el)return;const next=Math.max(0,Math.min(entries.length-1,index));el.scrollTo({left:next*el.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});setActive(next)}
  function updateIndex(){const el=rail.current;if(el?.clientWidth)setActive(Math.min(entries.length-1,Math.max(0,Math.round(el.scrollLeft/el.clientWidth))))}
  useLayoutEffect(()=>{const el=rail.current;if(!el)return;const observer=new ResizeObserver(()=>{el.scrollTo({left:Math.max(0,Math.round(el.scrollLeft/el.clientWidth))*el.clientWidth,behavior:'instant'})});observer.observe(el);return()=>observer.disconnect()},[])
- return <TicketDialog title="Mis entradas" onClose={onClose} full>
+ return <TicketDialog title="Mis entradas" onClose={onClose}>
   <header className="theater-ticket-header"><h2>Mis entradas</h2><button type="button" aria-label="Cerrar entradas" data-safe-focus onClick={onClose}><MaterialIcon name="close"/></button></header>
   <div className="theater-ticket-main">
    <div className="theater-ticket-intro"><h3>{booking.title}</h3><p>{booking.date} · {booking.time} h</p><p>Teatro Municipal</p></div>
