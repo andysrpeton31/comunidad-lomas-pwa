@@ -279,3 +279,15 @@
 .management-state-chip.status-completed{background:#edf0f3;color:#525b65}
 .management-state-chip.status-cancelled{background:#ffeded;color:#b42334}
 .booking-content .management-location-section h2{font-size:18px;line-height:24px;font-weight:700;color:var(--primary)}
+
+.theater-card .agenda-kind,.theater-intro .agenda-kind{font-size:14px;font-weight:700;text-transform:uppercase;line-height:20px}
+.theater-card .management-status,.theater-work-status .management-status{font-size:12px;line-height:18px;margin-left:0}
+.theater-work-status{display:flex;justify-content:flex-start}
+.theater-content .theater-work-section h2,.theater-content .management-location-section h2{color:var(--primary);font-size:18px;line-height:24px;font-weight:700}
+.theater-content .theater-intro p,.theater-work-section strong,.theater-work-section p,.theater-work-section .agenda-meta{color:#3d3d3d}
+.theater-work-section strong{font-size:16px;font-weight:600}
+.theater-content .theater-guest-options{gap:12px}
+.theater-seat-icons{display:flex;justify-content:center;align-items:center;gap:0;max-width:100%;min-height:48px}
+.castration-option-grid .theater-seat-icons .material-icon{width:24px;height:24px;flex:0 1 24px;min-width:0}
+.theater-guest-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theater-cancel-guest{align-self:flex-start;justify-self:start;background:none;border:0;padding:8px 0;min-height:44px;color:#b42334;font-size:14px;font-weight:600;text-decoration:underline}

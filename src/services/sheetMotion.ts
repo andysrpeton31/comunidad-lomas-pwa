@@ -3,7 +3,7 @@ export function sheetBounds(viewport:number,optionCount:number,contentHeight?:nu
   const limit=Math.max(120,Math.floor(viewport*.92))
   const natural=contentHeight??(104+Math.max(1,optionCount)*56+Math.max(0,optionCount-1)*4)
   const max=Math.min(limit,natural)
-  const compact=Math.min(max,Math.max(Math.min(220,max),Math.floor(viewport*.65)))
+  const compact=max
   return {compact,max}
 }
 export function resolveSheetDrag(startHeight:number,endHeight:number,compact:number,max:number):SheetSnap|'dismiss'{
