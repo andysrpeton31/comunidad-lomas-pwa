@@ -33,8 +33,8 @@
 .booking-slot-row button{justify-self:center;border:0;background:#e5f0f9;border-radius:24px;color:var(--primary);font-size:14px;min-width:64px;min-height:34px;padding:5px 8px}
 .booking-slot-row button:disabled{background:none;color:#929292;text-decoration:line-through}
 .booking-slot-row button.selected:not(:disabled){background:var(--primary);color:white}
-.booking-legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--text);font-size:11px}
-.booking-legend>span{display:flex;gap:5px;align-items:center}
+.booking-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:flex-start;align-items:center;color:var(--text);font-size:12px}
+.booking-legend>span{display:flex;gap:4px;align-items:center;flex:none;white-space:nowrap}
 .booking-legend i{width:12px;height:12px;border-radius:50%;display:block;flex:none}
 .legend-0{background:#e5f0f9}.legend-1{background:#cbd1d6}.legend-2{background:var(--primary)}
 .booking-summary{border:1px solid #dbdbdb;border-radius:16px;padding:4px 16px;color:#6d6d6d}
@@ -50,7 +50,7 @@
 .booking-management small{color:#6d6d6d;font-size:12px}
 .booking-status{background:#effaf2;color:#187f3a;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:600}
 .booking-status.cancelled{background:#f1f1f1;color:#777}
-@media(max-width:350px){.booking-content{padding-inline:20px}.booking-slot-row button{min-width:52px;font-size:12px}.booking-summary strong{font-size:14px}.booking-legend{font-size:10px}}
+@media(max-width:350px){.booking-content{padding-inline:20px}.booking-slot-row button{min-width:52px;font-size:12px}.booking-summary strong{font-size:14px}}
 
 .booking-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .booking-categories button{flex-direction:column;justify-content:center;align-items:center;min-height:170px;gap:16px;font-weight:500}
@@ -78,7 +78,7 @@
 .booking-court-list i{width:20px;height:20px;border:1.5px solid var(--primary);border-radius:100%;flex:none}
 .booking-court-list .selected{border-width:2px}
 .booking-court-list .selected i{background:var(--primary);box-shadow:inset 0 0 0 4px var(--primary-50)}
-@media(max-width:350px){.booking-hour-grid{gap:5px}.booking-date-section .booking-legend{font-size:10px}}
+@media(max-width:350px){.booking-hour-grid{gap:5px}}
 
 /* Exploraciones — reference screen cards, player choice, receipt */
 .booking-categories{gap:8px;margin-top:0}
@@ -90,7 +90,7 @@
 .booking-content .booking-date-section p{font-size:14px;line-height:1.15}
 .booking-actions{gap:8px}
 .booking-date-grid,.booking-hour-grid{margin-top:12px}
-.booking-date-section .booking-legend{margin-top:12px;gap:8px}
+.booking-date-section .booking-legend{margin-top:12px}
 .booking-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .booking-game-grid button{min-height:128px;border-radius:16px;border:1px solid var(--primary);background:var(--primary-50);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;font-weight:600}
 .booking-game-grid strong{font-size:48px;line-height:1;font-weight:700}

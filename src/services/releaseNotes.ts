@@ -1,5 +1,6 @@
 // Includes pending changes since last successful deployment (6CC).
 export const releaseNotes=[
+ {title:'Tarjetas completas y leyenda de horarios',description:'Toda la tarjeta de Cartelera y Agenda abre el detalle con un único control accesible. Leyenda de horarios alineada a izquierda: 4 px entre punto y texto, 16 px entre referencias, salto de línea si no entran.'},
  {title:'Espacios de imagen y calendario de Cartelera',description:'Se reservan las proporciones originales de imagen de las seis tarjetas (350:154), detalle (352:198) y galería de Tita & Rhodesia (288:180). Fondo gris mientras falten las fotos y calendario blanco de 74 × 79 px sobre cada tarjeta, con fecha real del catálogo.'},
  {title:'Pop-up de confirmación común',description:'Ícono y título centrados, texto a la izquierda. Misma estructura para cancelaciones de reservas, entradas, turnos, suscripción, abandono de gestiones y eliminación de cuenta; variante neutra para cerrar sesión e ingreso con Google de prueba.'},
  {title:'Entradas QR y confirmación de cancelación individual',description:'Advertencia con nombre del acompañante antes de cancelar una entrada. Visor independiente de QR de prueba, uno por entrada vigente, con titular, DNI, contador y navegación horizontal. Los QR cancelados no se muestran.'},

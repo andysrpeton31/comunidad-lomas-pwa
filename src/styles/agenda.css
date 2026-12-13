@@ -66,9 +66,11 @@
 /* Mobile adaptation of Santiago's Agenda reference; preserve the PWA design tokens. */
 .agenda-banner,.agenda-detail-image,.agenda-coffee{border-radius:16px}
 .agenda-detail-image{aspect-ratio:400/224;object-fit:cover}
-.agenda-card{position:relative;isolation:isolate;border-radius:16px;border-color:#e7e7e7}
-.agenda-card-hit{position:absolute;inset:0;z-index:1;border:0;background:transparent;padding:0;width:100%;height:100%;cursor:pointer;border-radius:16px}
-.agenda-card-hit:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
+.agenda-card{border-radius:16px;border-color:#e7e7e7}
+/* The entire activity card is one accessible button, not nested controls. */
+.activity-card{position:relative;isolation:isolate;cursor:pointer}
+.activity-card-hit{position:absolute;inset:0;z-index:2;border:0;background:transparent;padding:0;width:100%;height:100%;cursor:pointer;border-radius:16px}
+.activity-card-hit:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
 .agenda-card-image{aspect-ratio:auto;height:154px}
 .agenda-card-content{gap:16px}
 .agenda-card-heading{display:flex;flex-direction:column;gap:8px;min-width:0}
