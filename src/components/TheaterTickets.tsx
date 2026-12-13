@@ -1,3 +1,4 @@
+import {theaterDateLabel} from '../screens/TheaterFlow'
 import {useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
 import {QRCodeSVG} from 'qrcode.react'
@@ -43,7 +44,7 @@ export function TheaterTicketViewer({booking,onClose}:{booking:TheaterBooking;on
  return <TicketDialog title="Mis entradas" onClose={onClose}>
   <header className="theater-ticket-header"><h2>Mis entradas</h2><button type="button" aria-label="Cerrar entradas" data-safe-focus onClick={onClose}><MaterialIcon name="close"/></button></header>
   <div className="theater-ticket-main">
-   <div className="theater-ticket-intro"><h3>{booking.title}</h3><p>{booking.date} · {booking.time} h</p><p>Teatro Municipal</p></div>
+   <div className="theater-ticket-intro"><h3>{booking.title}</h3><p>{theaterDateLabel(booking)} · {booking.time} HS</p><p>Teatro Municipal</p></div>
    <p className="theater-ticket-instruction">Mostrá el código QR de cada entrada al ingresar.</p>
    {entries.length>0?<><div className="theater-ticket-counter" aria-live="polite">Entrada {active+1} de {entries.length}</div>
    <div className="theater-ticket-rail" ref={rail} onScroll={updateIndex} role="region" aria-label="Entradas vigentes" tabIndex={0} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}}}>
