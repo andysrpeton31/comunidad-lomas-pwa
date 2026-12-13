@@ -1,7 +1,10 @@
 /* Global confirmation and destructive-action pattern. */
-.confirmation-dialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 32px),400px);max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);box-sizing:border-box;border:0;border-radius:16px;background:#fff;color:#3d3d3d;padding:24px;gap:16px;overflow-y:auto;overscroll-behavior:contain;font:inherit}
-.confirmation-dialog[open]{display:flex;flex-direction:column}
-.confirmation-dialog::backdrop{background:rgba(0,0,0,.48)}
+.confirmation-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;max-height:92dvh;box-sizing:border-box;border:0;border-radius:24px 24px 0 0;background:#fff;color:#3d3d3d;padding:0 24px calc(24px + env(safe-area-inset-bottom,0px));gap:16px;overflow-y:auto;overscroll-behavior:contain;font:inherit}
+.confirmation-dialog[open]{display:flex;flex-direction:column;animation:kit-sheet-in 260ms cubic-bezier(.22,.72,.2,1) both}
+.confirmation-dialog.is-expanded{height:92dvh}
+.confirmation-dialog>.kit-sheet-grabber{margin-bottom:-8px}
+@media(prefers-reduced-motion:reduce){.confirmation-dialog[open]{animation:none}}
+.confirmation-dialog::backdrop{background:rgba(0,0,0,.48);animation:kit-backdrop-in 220ms ease both}
 .confirmation-heading{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .confirmation-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#b42334;background:#ffeded;flex:none}
 .confirmation-neutral .confirmation-icon{background:var(--primary-100);color:var(--primary)}
@@ -11,4 +14,4 @@
 .confirmation-copy .confirmation-error{color:var(--kit-error)}
 .confirmation-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .confirmation-actions button{width:100%;min-height:48px;height:auto;padding:12px 8px;white-space:normal;overflow-wrap:anywhere;line-height:22px}
-.confirmation-actions .confirmation-danger-button{background:var(--kit-error);border-color:var(--kit-error);color:#fff}
+.confirmation-actions .confirmation-danger-button{background:#fff;border-color:#b42334;color:#b42334}

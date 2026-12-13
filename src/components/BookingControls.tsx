@@ -3,7 +3,7 @@ import {DiscardManagementDialog} from './ConfirmationDialog'
 
 export function BookingActions({primary,onPrimary,secondary,onSecondary,disabled=false,secondaryDanger=false,primaryDanger=false,confirmDiscard=false}:{primary:string;onPrimary:()=>void;secondary?:string;onSecondary?:()=>void;disabled?:boolean;secondaryDanger?:boolean;primaryDanger?:boolean;confirmDiscard?:boolean}){
  const [discard,setDiscard]=useState(false)
- return <div className="booking-actions"><button className={primaryDanger?"primary booking-danger-primary":"primary"} type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className={secondaryDanger?"secondary booking-danger":"secondary"} type="button" onClick={confirmDiscard?()=>setDiscard(true):onSecondary}>{secondary}</button>}{discard&&confirmDiscard&&<DiscardManagementDialog onClose={()=>setDiscard(false)} onConfirm={()=>{setDiscard(false);onSecondary?.()}}/>}</div>
+ return <div className="booking-actions"><button className={primaryDanger?"primary booking-danger-primary":"primary"} type="button" disabled={disabled} onClick={onPrimary}>{primary}</button>{secondary&&<button className={secondaryDanger?"booking-cancel-link theater-cancel-guest":"secondary"} type="button" onClick={confirmDiscard?()=>setDiscard(true):onSecondary}>{secondary}</button>}{discard&&confirmDiscard&&<DiscardManagementDialog onClose={()=>setDiscard(false)} onConfirm={()=>{setDiscard(false);onSecondary?.()}}/>}</div>
 }
 
 export function BookingDates({days,selected,onSelect,description}:{days:string[];selected:string;onSelect:(day:string)=>void;description:string}){
