@@ -105,9 +105,9 @@ try{
   const onboarding=page.locator('.onboarding')
   const concepts=['services','culture','account']
   const titles=['Tus gestiones, en un solo lugar','Disfrutá todo lo que pasa en Lomas','Tu cuenta, siempre con vos']
-  const rail=onboarding.locator('.onboard-rail')
-  const track=rail.locator('.onboard-track')
-  await rail.waitFor()
+  const onboardingRail=onboarding.locator('.onboard-rail')
+  const track=onboardingRail.locator('.onboard-track')
+  await onboardingRail.waitFor()
   async function settled(index){
    await page.waitForFunction(i=>{const rail=document.querySelector('.onboard-rail');if(!rail)return false;const track=rail.querySelector('.onboard-track'),r=rail.getBoundingClientRect(),s=track.children[i].getBoundingClientRect();return !track.classList.contains('is-dragging')&&Math.abs(r.left-s.left)<1&&track.children[i].dataset.active==='true'},index)
   }
@@ -130,7 +130,7 @@ try{
    if(i<2)await onboarding.getByRole('button',{name:'Siguiente pantalla',exact:true}).click()
   }
   async function swipeSlider(direction,expectIndex,checkDrag=true){
-   const r=await rail.boundingBox(),y=Math.round(r.y+Math.min(90,r.height/3)),x=Math.round(r.x+r.width*(direction<0?.8:.2))
+   const r=await onboardingRail.boundingBox(),y=Math.round(r.y+Math.min(90,r.height/3)),x=Math.round(r.x+r.width*(direction<0?.8:.2))
    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
    for(let step=1;step<=5;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:Math.round(x+direction*r.width*.5*step/5),y}]})
    if(checkDrag){
@@ -151,7 +151,7 @@ try{
   await swipeSlider(-1,1)
   await onboarding.getByRole('button',{name:'Paso 1',exact:true}).click()
   await settled(0)
-  await rail.press('ArrowRight')
+  await onboardingRail.press('ArrowRight')
   await settled(1)
   await onboarding.getByRole('button',{name:'Paso 1',exact:true}).click()
   await settled(0)
