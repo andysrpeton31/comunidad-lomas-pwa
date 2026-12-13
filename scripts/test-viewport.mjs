@@ -343,6 +343,10 @@ try{
   assert.deepEqual(cgmGeometry,{top:1,right:1,bottom:1,separate:true})
   assert.equal(await profilePane.getByRole('button',{name:/Menú DEV/}).count(),1)
   assert.equal(await profilePane.getByRole('button',{name:'Cerrar sesión',exact:true}).count(),1)
+  assert.ok(await profilePane.locator('.account-new').evaluate(el=>{
+   const items=Array.from(el.children).slice(-4),names=items.map(n=>n.querySelector('strong')?.textContent.trim()),rects=items.map(n=>n.getBoundingClientRect()),gap=parseFloat(getComputedStyle(el).rowGap)
+   return JSON.stringify(names)===JSON.stringify(['Términos y condiciones','Versión de la app','Menú DEV','Cerrar sesión'])&&items.every(n=>n.classList.contains('account-card')&&n.classList.contains('account-link')&&!n.querySelector('p'))&&Math.abs(rects[2].top-rects[1].bottom-gap)<1&&Math.abs(rects[3].top-rects[2].bottom-gap*3)<1
+  }), 'Perfil: orden, estilo de fila y separación triple de cerrar sesión')
   await page.setViewportSize({width,height:height-70})
   await check(width+' Perfil con viewport reducido')
   await page.setViewportSize({width,height})
@@ -357,7 +361,7 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),4)
+  assert.equal(await devSheet.locator('.dev-release-item').count(),2)
   assert.deepEqual(await devSheet.locator('.dev-actions button').allTextContents().then(a=>a.map(v=>v.trim())),['Simular primer ingreso','Ir al Home de prueba','Simular notificación push'])
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()
@@ -683,7 +687,7 @@ try{
   await page.locator('.management-list-card:visible').click()
   await page.getByText('Resumen de gestión',{exact:true}).waitFor()
   assert.equal(await page.locator('.management-detail-card .management-number').count(),1)
-  assert.ok(await page.locator('.management-number').evaluate(el=>{const [icon,label,value]=el.children,r=el.getBoundingClientRect(),l=label.getBoundingClientRect(),v=value.getBoundingClientRect();return el.parentElement.classList.contains('management-rows')&&getComputedStyle(el).gap==='8px'&&Math.abs(v.right-r.right)<1&&Math.abs((l.top+l.bottom)/2-(v.top+v.bottom)/2)<1&&value.scrollWidth<=value.clientWidth+1}))
+  assert.ok(await page.locator('.management-number').evaluate(el=>{const [icon,label,value]=el.children,r=el.getBoundingClientRect(),l=label.getBoundingClientRect(),v=value.getBoundingClientRect();return el.parentElement.classList.contains('management-detail-card')&&el.nextElementSibling.classList.contains('management-rows')&&getComputedStyle(el.nextElementSibling).borderTopWidth==='1px'&&getComputedStyle(el).gap==='8px'&&[el,icon,label,value].every(n=>getComputedStyle(n).color==='rgb(35, 105, 153)')&&Math.abs(v.right-r.right)<1&&Math.abs((l.top+l.bottom)/2-(v.top+v.bottom)/2)<1&&value.scrollWidth<=value.clientWidth+1}))
   assert.equal(await page.locator('.management-detail-heading .management-state-chip').innerText(),'Reservado')
   assert.equal(await page.locator('.management-detail-card .management-rows').getByText('Estado',{exact:true}).count(),0)
   assert.deepEqual(await page.locator('.management-location-section h2').evaluate(el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight]),['18px','700'])
