@@ -437,6 +437,8 @@ try{
   const logoutDialog=page.getByRole('dialog',{name:'Cerrar sesión',exact:true})
   async function verifyConfirmation(dialog){
    await dialog.waitFor()
+   // Check final sheet geometry after the entrance animation.
+   await dialog.evaluate(async el=>{await Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{})))})
    assert.ok(await dialog.evaluate(el=>{
     const heading=el.querySelector('.confirmation-heading'),icon=el.querySelector('.confirmation-icon'),title=heading.querySelector('h2'),copy=el.querySelector('.confirmation-copy'),h=heading.getBoundingClientRect(),i=icon.getBoundingClientRect(),r=el.getBoundingClientRect()
     return el.classList.contains('confirmation-dialog')&&Math.abs(h.left+h.width/2-i.left-i.width/2)<1&&getComputedStyle(title).textAlign==='center'&&getComputedStyle(copy).textAlign==='left'&&r.width<=innerWidth+1&&r.height<=innerHeight*.92+2&&Math.abs(r.bottom-innerHeight)<=2&&el.scrollWidth<=el.clientWidth+1&&document.activeElement===el.querySelector('[data-safe-focus]')
