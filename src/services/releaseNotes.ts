@@ -1,6 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Cuenta creada',description:'Se elimina el acceso DEV de la confirmación de registro. Continuar queda anclado al pie de la pantalla, respetando el área segura.'},
- {title:'Menú DEV en Perfil',description:'Se conserva la tarjeta estándar y se distingue con fondo Primary 100, celeste suave.'},
- {title:'Onboarding ilustrado',description:'Tres pantallas conceptuales con ilustraciones vectoriales propias: gestiones y servicios, cultura y actividades, perfil digital. Sin fragmentos de UI, con logo, indicadores y controles estables.'}
+ {title:'Onboarding · Ilustraciones Fluent 3D',description:'Las tres ilustraciones aprobadas de gestiones, cultura y perfil digital reemplazan los vectores anteriores. Recursos WebP de 768 × 768 px alojados en GitHub, sin recortes ni cambios de copy o navegación.'}
 ] as const

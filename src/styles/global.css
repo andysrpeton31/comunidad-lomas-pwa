@@ -252,3 +252,6 @@ img{max-width:100%}
 .onboard-actions-final>.text-button:first-child{visibility:visible}
 @media(max-height:700px){.new-onboarding{gap:12px}.onboarding .onboard-visual{height:clamp(148px,32dvh,240px)}.onboarding .onboard-title h1{font-size:24px;line-height:30px}.onboarding .onboard-description p{font-size:14px;line-height:20px}}
 @media(max-width:350px){.onboarding .onboard-title{min-height:90px}.onboarding .onboard-description{min-height:60px}}
+
+/* Fluent 3D artwork: keep the original square composition intact. */
+.onboarding .onboard-visual>.onboarding-art{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;flex:none}

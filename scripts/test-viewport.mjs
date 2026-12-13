@@ -107,9 +107,13 @@ try{
   const titles=['Tus gestiones, en un solo lugar','Disfrutá todo lo que pasa en Lomas','Tu cuenta, siempre con vos']
   let stable=null
   for(let i=0;i<3;i++){
-   await onboarding.locator('svg[data-concept="'+concepts[i]+'"]').waitFor()
+   const art=onboarding.locator('img.onboarding-art[data-concept="'+concepts[i]+'"]')
+   await art.waitFor()
+   await art.evaluate(el=>el.decode())
+   assert.ok(await art.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return el.naturalWidth===768&&el.naturalHeight===768&&el.currentSrc.includes('.webp')&&Math.abs(r.width-r.height)<1&&r.width<=p.width+1&&r.height<=p.height+1&&getComputedStyle(el).objectFit==='contain'}))
    assert.equal(await onboarding.locator('h1').innerText(),titles[i])
-   assert.equal(await onboarding.locator('.onboard-visual img,.onboard-profile-preview').count(),0)
+   assert.equal(await onboarding.locator('.onboard-visual img').count(),1)
+   assert.equal(await onboarding.locator('.onboard-profile-preview,.onboard-visual svg').count(),0)
    assert.equal(await onboarding.locator('.dots button').count(),3)
    assert.equal(await onboarding.locator('.dots button[aria-current="step"]').getAttribute('aria-label'),'Paso '+(i+1))
    const layout=await onboarding.evaluate(el=>{const r=el.getBoundingClientRect(),nodes=['.auth-logo','.onboard-visual','.onboard-actions'].map(s=>el.querySelector(s).getBoundingClientRect());return {positions:nodes.map(n=>Math.round(n.top-r.top)),fits:nodes.every(n=>n.left>=r.left&&n.right<=r.right+1)&&nodes[2].bottom<=r.bottom+1}})
@@ -381,7 +385,7 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),3)
+  assert.equal(await devSheet.locator('.dev-release-item').count(),1)
   assert.deepEqual(await devSheet.locator('.dev-actions button').allTextContents().then(a=>a.map(v=>v.trim())),['Simular primer ingreso','Ir al Home de prueba','Simular notificación push'])
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()
