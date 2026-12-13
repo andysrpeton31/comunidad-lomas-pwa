@@ -1,5 +1,6 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Perfil · orden y menú DEV',description:'Términos y condiciones sin descripción. Orden final: Términos y condiciones, Versión de la app, Menú DEV y Cerrar sesión. Menú DEV vuelve a la tarjeta estándar solo en Perfil. Cerrar sesión tiene 36 px de separación.'},
- {title:'Número de gestión',description:'Se recupera el color Primary 600 y su posición por encima del separador. Ícono, label y número en una línea, con separación de 8 px y número alineado a derecha.'}
+ {title:'Cuenta creada',description:'Se elimina el acceso DEV de la confirmación de registro. Continuar queda anclado al pie de la pantalla, respetando el área segura.'},
+ {title:'Menú DEV en Perfil',description:'Se conserva la tarjeta estándar y se distingue con fondo Primary 100, celeste suave.'},
+ {title:'Onboarding ilustrado',description:'Tres pantallas conceptuales con ilustraciones vectoriales propias: gestiones y servicios, cultura y actividades, perfil digital. Sin fragmentos de UI, con logo, indicadores y controles estables.'}
 ] as const

@@ -102,7 +102,24 @@ try{
   // Verify first-entry replay and complete the real registration flow with dummy values.
   await page.getByRole('button',{name:/Menú DEV/}).click()
   await page.getByRole('button',{name:'Simular primer ingreso',exact:true}).click()
-  await page.getByRole('button',{name:'Omitir',exact:true}).click()
+  const onboarding=page.locator('.onboarding')
+  const concepts=['services','culture','account']
+  const titles=['Tus gestiones, en un solo lugar','Disfrutá todo lo que pasa en Lomas','Tu cuenta, siempre con vos']
+  let stable=null
+  for(let i=0;i<3;i++){
+   await onboarding.locator('svg[data-concept="'+concepts[i]+'"]').waitFor()
+   assert.equal(await onboarding.locator('h1').innerText(),titles[i])
+   assert.equal(await onboarding.locator('.onboard-visual img,.onboard-profile-preview').count(),0)
+   assert.equal(await onboarding.locator('.dots button').count(),3)
+   assert.equal(await onboarding.locator('.dots button[aria-current="step"]').getAttribute('aria-label'),'Paso '+(i+1))
+   const layout=await onboarding.evaluate(el=>{const r=el.getBoundingClientRect(),nodes=['.auth-logo','.onboard-visual','.onboard-actions'].map(s=>el.querySelector(s).getBoundingClientRect());return {positions:nodes.map(n=>Math.round(n.top-r.top)),fits:nodes.every(n=>n.left>=r.left&&n.right<=r.right+1)&&nodes[2].bottom<=r.bottom+1}})
+   assert.ok(layout.fits)
+   if(stable)assert.deepEqual(layout.positions,stable)
+   stable=layout.positions
+   if(i<2)await onboarding.getByRole('button',{name:'Siguiente pantalla',exact:true}).click()
+  }
+  await onboarding.getByRole('button',{name:'Paso 1',exact:true}).click()
+  await onboarding.getByRole('button',{name:'Omitir',exact:true}).click()
   await page.getByRole('button',{name:'Registrate',exact:true}).click()
   await page.getByRole('checkbox',{name:/Acepto los términos/}).check()
   await page.getByRole('button',{name:'Continuar',exact:true}).click()
@@ -121,6 +138,8 @@ try{
   await page.getByRole('button',{name:'Crear cuenta',exact:true}).click()
   await page.getByRole('heading',{name:'¡Cuenta creada con éxito!',exact:true}).waitFor()
   assert.equal(await page.locator('.auth-account-success .booking-success').count(),1)
+  assert.equal(await page.getByRole('button',{name:/Menú DEV/}).count(),0)
+  assert.ok(await page.locator('.auth-created-frame').evaluate(el=>{const b=el.querySelector('.auth-account-success>.primary').getBoundingClientRect(),r=el.getBoundingClientRect();return Math.abs(r.bottom-b.bottom-parseFloat(getComputedStyle(el).paddingBottom))<1&&Math.abs(r.bottom-el.closest('.app-screen-content').getBoundingClientRect().bottom)<1}))
   assert.equal(await page.locator('.created-mascot,.account-created-hero').count(),0)
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('lomas.demo.bookings')).length),3)
   await check(width+' Cuenta creada')
@@ -347,6 +366,7 @@ try{
    const items=Array.from(el.children).slice(-4),names=items.map(n=>n.querySelector('strong')?.textContent.trim()),rects=items.map(n=>n.getBoundingClientRect()),gap=parseFloat(getComputedStyle(el).rowGap)
    return JSON.stringify(names)===JSON.stringify(['Términos y condiciones','Versión de la app','Menú DEV','Cerrar sesión'])&&items.every(n=>n.classList.contains('account-card')&&n.classList.contains('account-link')&&!n.querySelector('p'))&&Math.abs(rects[2].top-rects[1].bottom-gap)<1&&Math.abs(rects[3].top-rects[2].bottom-gap*3)<1
   }), 'Perfil: orden, estilo de fila y separación triple de cerrar sesión')
+  assert.ok(await profilePane.locator('.profile-dev-item').evaluate(el=>{const s=getComputedStyle(el),n=getComputedStyle(el.previousElementSibling);return s.backgroundColor==='rgb(229, 240, 249)'&&s.backgroundColor!==n.backgroundColor&&s.borderRadius===n.borderRadius}))
   await page.setViewportSize({width,height:height-70})
   await check(width+' Perfil con viewport reducido')
   await page.setViewportSize({width,height})
@@ -361,7 +381,7 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),2)
+  assert.equal(await devSheet.locator('.dev-release-item').count(),3)
   assert.deepEqual(await devSheet.locator('.dev-actions button').allTextContents().then(a=>a.map(v=>v.trim())),['Simular primer ingreso','Ir al Home de prueba','Simular notificación push'])
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()

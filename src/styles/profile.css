@@ -174,3 +174,7 @@
 .profile-dev-tail{display:flex;align-items:center;gap:8px;flex:none}
 .profile-dev-tail i{display:block;width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
 .profile-logout-item{margin-top:24px}
+
+/* DEV is still a profile row, subtly distinguished from the regular white cards. */
+.account-new .profile-dev-item{background:var(--primary-100);border-color:#d0e3f2}
+.account-new .profile-dev-item .account-card-icon{background:#fff}
