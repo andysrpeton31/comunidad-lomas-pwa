@@ -20,7 +20,8 @@
 .password-wrap .visibility:disabled{opacity:.45}
 .kit-select{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;color:var(--primary-400)}
 .kit-select>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kit-select.is-open .kit-icon{transform:rotate(180deg)}
+.kit-select .kit-icon{transform-box:view-box;transform-origin:50% 50%;transition:transform 160ms ease}.kit-select.is-open .kit-icon{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.kit-select .kit-icon{transition:none}}
 .kit-select.is-open:not(.is-filled){color:var(--primary)}
 .kit-dropdown.compact{position:relative}
 .kit-dropdown.compact .kit-select{padding:0 8px;gap:3px;font-weight:400}
