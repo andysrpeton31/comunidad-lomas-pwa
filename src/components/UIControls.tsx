@@ -29,7 +29,7 @@ export function Dropdown({label,placeholder='Seleccionar',value,options,onChange
   </div>
 }
 export function VerificationCode({value,onChange,length,label,error=false}:{value:string;onChange:(v:string)=>void;length:number;label:string;error?:boolean}){
-  return <div className={'kit-otp'+(error?' is-error':'')} style={{gridTemplateColumns:'repeat('+length+',minmax(0,1fr))'}}><input aria-label={label} aria-invalid={error} autoComplete="one-time-code" inputMode="numeric" maxLength={length} value={value} onChange={e=>onChange(e.target.value.replace(/\D/g,'').slice(0,length))}/>{Array.from({length},(_,i)=><span key={i} className={value[i]?'filled':i===value.length?'next':''} aria-hidden="true">{value[i]||''}</span>)}</div>
+  return <div className={'kit-otp'+(error?' is-error':'')} data-code-length={length} style={{gridTemplateColumns:'repeat('+length+',minmax(0,1fr))'}}><input aria-label={label} aria-invalid={error} autoComplete="one-time-code" inputMode="numeric" maxLength={length} value={value} onChange={e=>onChange(e.target.value.replace(/\D/g,'').slice(0,length))}/>{Array.from({length},(_,i)=><span key={i} className={value[i]?'filled':i===value.length?'next':''} aria-hidden="true">{value[i]||''}</span>)}</div>
 }
 export function PasswordStrength({checks,requirements}:{checks:boolean[];requirements:string[]}){
   const complete=checks.every(Boolean)

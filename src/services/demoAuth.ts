@@ -6,6 +6,8 @@ export function markOnboarding() { localStorage.setItem(prefix + 'onboarding', '
 export function hasSession() { return localStorage.getItem(prefix + 'session') === '1' || sessionStorage.getItem(prefix + 'session') === '1' }
 export function signIn(remember = true, provider:'dni'|'google'='dni') { signOut(); const storage=remember?localStorage:sessionStorage;storage.setItem(prefix + 'session', '1');storage.setItem(prefix+'provider',provider);markOnboarding() }
 export function signOut() { localStorage.removeItem(prefix + 'session'); sessionStorage.removeItem(prefix + 'session');localStorage.removeItem(prefix+'provider');sessionStorage.removeItem(prefix+'provider') }
+/** Replay onboarding without deleting confirmed demo gestiones or profile data. */
+export function simulateFirstEntry(){signOut();localStorage.removeItem(prefix+'onboarding');restoreDemoAccount()}
 export function resetDemo() { signOut(); localStorage.removeItem(prefix + 'onboarding'); localStorage.removeItem(prefix + 'profile'); localStorage.removeItem(prefix+'bookings');localStorage.removeItem(prefix+'reports');localStorage.removeItem(prefix+'castrations');localStorage.removeItem(prefix+'castrationNotice');localStorage.removeItem(prefix+'favorites'); localStorage.removeItem(prefix+'bookingCooldown'); restoreDemoAccount() }
 export function isDemoDeleted(){return localStorage.getItem(prefix+'deleted')==='1'}
 export function restoreDemoAccount(){localStorage.removeItem(prefix+'deleted')}

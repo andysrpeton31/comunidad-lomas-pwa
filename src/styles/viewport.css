@@ -108,3 +108,10 @@ button{touch-action:manipulation}
 .home-screen :is(.home-content,.home-procedures,.home-assistance,.home-placeholder,.profile-content,.booking-content,.agenda-content,.home-push-panel-inner){padding-block-start:var(--screen-top)}
 
 .app-shell .dev-overlay>.dev-sheet.is-compact{height:min(80%,640px)}
+
+/* Four-digit verification code: four 56px square fields, centered, with standard focus. */
+.kit-otp[data-code-length="4"]{width:254px;max-width:100%;margin-left:auto;margin-right:auto;align-self:center;gap:10px}
+.auth-code-form .kit-otp[data-code-length="4"],.profile-form .kit-otp[data-code-length="4"]{margin-inline:auto}
+.kit-otp[data-code-length="4"]>span{width:56px;height:56px;min-height:56px;font-size:24px;font-weight:700;border-width:1px;background:#fff;box-sizing:border-box}
+.kit-otp[data-code-length="4"]:focus-within>span.next{border:1px solid var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.kit-otp[data-code-length="4"].is-error>span{border-color:var(--kit-error);box-shadow:inset 0 0 0 1px var(--kit-error)}

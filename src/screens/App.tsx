@@ -1,5 +1,4 @@
 import {DevAutofill} from '../components/UIControls'
-import {ConfirmationDialog} from '../components/ConfirmationDialog'
 import {MaterialIcon} from '../components/MaterialIcon'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { Brand } from '../components/Brand'
@@ -9,7 +8,7 @@ import { Home } from './Home'
 import {TextField, Field, Dropdown, KitIcon, PasswordField as KitPassword, PasswordStrength, VerificationCode } from '../components/UIControls'
 import { DevTools } from '../components/DevTools'
 import { useBuild } from '../hooks/useBuild'
-import { DEMO, isDemoDeleted, restoreDemoAccount, deleteDemoAccount, hasSession, markOnboarding, passwordChecks, readOnboarding, resetDemo, signIn, signOut } from '../services/demoAuth'
+import { DEMO, isDemoDeleted, restoreDemoAccount, deleteDemoAccount, hasSession, markOnboarding, passwordChecks, readOnboarding, simulateFirstEntry, signIn, signOut } from '../services/demoAuth'
 
 type Screen = 'splash'|'onboarding'|'entry'|'login'|'terms'|'register'|'registerEmail'|'code'|'password'|'success'|'recover'|'home'
 const slides = [
@@ -38,11 +37,10 @@ export function App() {
   const [screen,setScreen]=useState<Screen>('splash')
   const buildInfo=useBuild()
   const [devOpen,setDevOpen]=useState(false)
-  const [googleConfirm,setGoogleConfirm]=useState(false)
   const devTrigger=useRef<HTMLElement|null>(null)
   function openDev(){devTrigger.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setDevOpen(true)}
   function closeDev(){setDevOpen(false);requestAnimationFrame(()=>{if(devTrigger.current?.isConnected)devTrigger.current.focus({preventScroll:true})})}
-  const devEntry=<button className="text-button dev-auth-link" type="button" onClick={openDev}>Menú DEV · {buildInfo.build}{buildInfo.status==='available'?' ●':''}</button>
+  const devEntry=<button className="dev-menu-trigger dev-auth-link" type="button" onClick={openDev}><MaterialIcon name="code" size={16}/>Menú DEV · {buildInfo.build}{buildInfo.status==='available'?' ●':''}</button>
   const [homeRevision,setHomeRevision]=useState(0)
   const [slide,setSlide]=useState(0)
   const [dni,setDni]=useState('')
@@ -65,9 +63,8 @@ export function App() {
   useLayoutEffect(()=>{screenScrollRef.current?.scrollTo({top:0,left:0,behavior:'instant'})},[screen])
   function go(next:Screen){setDevOpen(false);setError('');setScreen(next)}
   function clean(){setDni('');setPassword('');setConfirm('');setEmail('');setCode('');setAccepted(false);setRemember(false);setSeconds(0);setRegistration({sex:'',prefix:'',suffix:'',emailConfirm:'',phone:'',facebook:'',instagram:'',district:'',locality:'',street:'',number:'',floor:'',apartment:''})}
-  function first(){resetDemo();clean();setReturningLogin(false);setSlide(0);go('splash')}
+  function first(){simulateFirstEntry();clean();setReturningLogin(false);setSlide(0);go('splash')}
   function demo(){restoreDemoAccount();setHomeRevision(v=>v+1);signIn(true);clean();go('home')}
-  function logout(){signOut();clean();go('login')}
   function profileLogout(){signOut();clean();setReturningLogin(true);go('login')}
   function profileDelete(){deleteDemoAccount();clean();setReturningLogin(true);go('login');setError('Tu cuenta fue eliminada correctamente.')}
   function register(){signOut();clean();setPurpose('register');go('terms')}
@@ -96,7 +93,6 @@ export function App() {
       <Primary type="submit" disabled={dni.length!==8||!password||!!error}>Iniciar sesión</Primary>
       <button type="button" className="text-button auth-forgot" onClick={()=>{clean();setPurpose('recover');go('recover')}}>¿Olvidaste tu contraseña?</button>
       <div className="auth-separator"><span>o</span></div>
-      <Secondary onClick={()=>setGoogleConfirm(true)}>Iniciar con Google</Secondary>{googleConfirm&&<ConfirmationDialog label="Ingreso con Google" title="¿Continuar con Google?" tone="neutral" icon="info" confirmLabel="Continuar" cancelLabel="Cancelar" onClose={()=>setGoogleConfirm(false)} onConfirm={()=>{setGoogleConfirm(false);restoreDemoAccount();signIn(true,'google');clean();go('home')}}><p>El ingreso con Google es simulado. No se conectará ninguna cuenta real.</p></ConfirmationDialog>}
       <div className="auth-register-link">¿No tenés una cuenta? <button type="button" className="text-button" onClick={register}>Registrate</button></div>
       {devEntry}{error==='Tu cuenta fue eliminada correctamente.'&&<div className="auth-snackbar" role="status">{error}</div>}
     </form></AuthFrame>;break
@@ -120,10 +116,10 @@ export function App() {
     case 'recover':content=<AuthFrame back={()=>go('login')}><form className="auth-form" data-node-id={error?'1694:29923':email?'1694:29910':'1694:29897'} onSubmit={e=>{e.preventDefault();if(email!==DEMO.email){setError('El correo electrónico no está registrado');return}setCode('');go('code')}}><div className="auth-intro"><h1>Recuperar contraseña</h1><p>Ingresá tu correo electrónico y te enviaremos un código de 4 dígitos para restablecer tu contraseña.</p></div><DevAutofill onFill={()=>{setEmail(DEMO.email);setError('')}}/><Field label="Correo electrónico" error={error||undefined}><TextField type="email" aria-invalid={!!error} placeholder="Ingresar correo electrónico" value={email} onChange={e=>{setEmail(e.target.value);setError('')}}/></Field><Primary type="submit" disabled={!email||!!error}>Enviar código</Primary></form></AuthFrame>;break
     case 'code':content=<AuthFrame back={()=>go(purpose==='register'?'password':'recover')}><form className="auth-form auth-code-form" data-node-id={purpose==='register'?(code.length===4?'1694:30107':seconds===0?'1694:30076':'1694:30060'):(code.length===4?'1694:29880':seconds===0?'1694:29847':'1694:29830')} onSubmit={verify}><div className="auth-intro"><h1>{purpose==='register'?'Verificación de cuenta':'Ingresar código'}</h1><p>Ingresá el código de 4 dígitos que enviamos a:<br/><strong>{email.replace(/(^.{2}).*(@.*$)/,'$1••••$2')}</strong></p></div><DevAutofill onFill={()=>{setCode(DEMO.code);setError('')}}/><VerificationCode length={4} label="Código de verificación" value={code} error={!!error} onChange={v=>{setCode(v);setError('')}}/><small className="demo-inline auth-demo-code">Código de prueba: {DEMO.code}</small>{error&&<Message error>{error}</Message>}<p className="auth-timer">Podés solicitar un nuevo código en 00:{String(seconds).padStart(2,'0')}</p><button type="button" className="text-button auth-resend" disabled={seconds>0} onClick={()=>{setCode('');setSeconds(30);setError('')}}>Reenviar código</button><Primary type="submit" disabled={code.length!==4}>{purpose==='register'?'Crear cuenta':'Recuperar contraseña'}</Primary></form></AuthFrame>;break
     case 'password':content=<AuthFrame back={()=>go(purpose==='register'?'registerEmail':'code')}><form className="auth-form" data-node-id={purpose==='register'?'1694:30243':'1694:30303'} onSubmit={finishPassword}><div className="auth-intro">{purpose==='register'?<><p>Creá una contraseña segura para proteger tu cuenta.</p><span className="step">Paso 3 de 3</span></>:<><h1>Crear nueva contraseña</h1><p>Ingresá tu nueva contraseña para restablecer tu acceso.</p></>}</div><DevAutofill onFill={()=>{setPassword(DEMO.password);setConfirm(DEMO.password);setError('')}}/><PasswordField value={password} setValue={setPassword} invalid={!!password&&!passwordChecks(password).every(Boolean)}/><PasswordStrength checks={passwordChecks(password)} requirements={['Tener al menos 8 caracteres.','Incluir al menos una letra mayúscula.','Incluir al menos una letra minúscula.','Incluir al menos un número.']}/><PasswordField label="Confirmar contraseña" value={confirm} setValue={setConfirm} error={confirm&&confirm!==password?'Las contraseñas no coinciden.':undefined}/><small className="demo-inline">Prueba local · usá {DEMO.password} para volver a ingresar.</small>{error&&<Message error>{error}</Message>}<Primary type="submit" disabled={!passwordChecks(password).every(Boolean)||!confirm||confirm!==password}>{'Crear contraseña'}</Primary></form></AuthFrame>;break
-    case 'success':content=purpose==='register'?<section className="account-created" data-node-id="1694:30123"><div className="account-created-hero"><Brand white className="created-logo"/><h1><strong>Cuenta<br/>creada</strong><span>con<br/>éxito</span></h1><img className="created-mascot" src={import.meta.env.BASE_URL+'explorations/mascot.png'} alt="MiniMuni"/><div className="loader" aria-hidden="true"><img src={import.meta.env.BASE_URL+'brand/splash-loading.png'} alt=""/></div></div><div className="created-actions"><Primary onClick={demo}>Continuar</Primary></div></section>:<AuthFrame><div className="auth-form success"><ExplorationIcon name="success"/><h1>¡Contraseña actualizada!</h1><p>La operación de prueba finalizó correctamente.</p><Primary onClick={()=>{clean();go('login')}}>Volver al login</Primary></div></AuthFrame>;break
+    case 'success':content=purpose==='register'?<AuthFrame><div className="auth-form auth-account-success" data-node-id="1694:30123"><section className="newsletter-success booking-success" role="status"><ExplorationIcon name="success"/><h2>¡Cuenta creada con éxito!</h2><p>Tu perfil digital ya está listo. Ahora podés acceder a los servicios y gestiones de Comunidad Lomas.</p><small>Cuenta de prueba · No se registra en el Municipio.</small></section><Primary onClick={demo}>Continuar</Primary>{devEntry}</div></AuthFrame>:<AuthFrame><div className="auth-form auth-account-success"><section className="newsletter-success booking-success" role="status"><ExplorationIcon name="success"/><h2>¡Contraseña actualizada!</h2><p>La operación de prueba finalizó correctamente.</p></section><Primary onClick={()=>{clean();go('login')}}>Volver al login</Primary>{devEntry}</div></AuthFrame>;break
     case 'home':content=<Home key={homeRevision} firstName={DEMO.firstName} onLogout={profileLogout} onDelete={profileDelete} onOpenDev={openDev} onCloseDev={closeDev} devBuild={buildInfo.build} devUpdateAvailable={buildInfo.status==='available'} onUpdate={buildInfo.reload} devOpen={devOpen}/>;break
   }
-  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div ref={screenScrollRef} className="app-screen-content" inert={devOpen||buildInfo.updating}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen&&!buildInfo.updating} onClose={closeDev} buildInfo={buildInfo} onDemo={demo} onFirst={first} onRegister={register} onLogin={logout} onReset={first} onHome={demo}/>}
+  return <div className={'app-shell'+(screen==='home'?' app-shell-home':'')}><div ref={screenScrollRef} className="app-screen-content" inert={devOpen||buildInfo.updating}>{content}</div>{screen!=='splash'&&<DevTools open={devOpen&&!buildInfo.updating} onClose={closeDev} buildInfo={buildInfo} onFirst={first} onHome={demo}/>}
   {buildInfo.updating&&<section className="splash update-splash" role="status" aria-label="Actualizando aplicación" style={{position:'absolute',inset:0,zIndex:100}}><Brand white className="splash-logo"/><span className="splash-version">{buildInfo.build}</span></section>}
   {!buildInfo.updating&&buildInfo.updateError&&<div className="auth-snackbar" role="status">{buildInfo.updateError}</div>}</div>
 }

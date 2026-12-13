@@ -230,3 +230,11 @@ img{max-width:100%}
 
 /* Shared DEV-only form helper. Does not change production controls. */
 .dev-autofill{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;max-width:100%;min-height:36px;padding:6px 12px;border:1px dashed var(--primary-400);border-radius:16px;background:var(--primary-50);color:var(--primary);font:inherit;font-size:12px;font-weight:500;line-height:20px;cursor:pointer}.dev-autofill:disabled{opacity:.5;cursor:not-allowed}.dev-autofill:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+.auth-form>.dev-autofill{align-self:center}
+.auth-login-form .auth-forgot{text-align:left;align-self:stretch}
+.dev-menu-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:center;min-height:36px;max-width:100%;padding:6px 12px;border:1px dashed #888;border-radius:16px;background:#f5f5f5;color:#6d6d6d;font:inherit;font-size:12px;font-weight:500;line-height:20px;cursor:pointer}
+.dev-menu-trigger:focus-visible{outline:2px solid #888;outline-offset:2px}
+.auth-account-success .booking-success{padding:24px 16px;min-height:196px}
+.auth-account-success .booking-success h2{font-size:24px;line-height:1.2;font-weight:700}
+.auth-account-success .booking-success p{font-size:14px;line-height:1.3;color:#3d3d3d}
