@@ -750,7 +750,7 @@ try{
   assert.equal(await page.locator('.management-detail-card .management-rows').getByText('Estado',{exact:true}).count(),0)
   assert.deepEqual(await page.locator('.management-location-section h2').evaluate(el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight]),['18px','700'])
   await check(width+' Resumen de gestión')
-  assert.equal(await page.getByRole('button',{name:'Cancelar reserva',exact:true}).evaluate(el=>getComputedStyle(el).color),'rgb(180, 35, 52)')
+  assert.equal(await page.getByRole('button',{name:'Cancelar reserva',exact:true}).evaluate(el=>getComputedStyle(el).color),'rgb(255, 52, 79)')
   await page.getByRole('button',{name:'Cancelar reserva',exact:true}).click()
   const padelCancel=page.getByRole('dialog',{name:'Cancelar reserva',exact:true})
   await verifyConfirmation(padelCancel)
