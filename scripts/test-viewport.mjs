@@ -769,10 +769,14 @@ try{
   async function verifyHourLegend(){
    const legend=page.locator('.booking-legend:visible')
    assert.deepEqual(await legend.locator('span').allTextContents(),['Disponible','No disponible','Seleccionado'])
-   assert.ok(await legend.evaluate(el=>{
+   await legend.waitFor({state:'visible'})
+   const geometry=await legend.evaluate(el=>{
     const s=getComputedStyle(el),r=el.getBoundingClientRect(),items=Array.from(el.children),rects=items.map(n=>n.getBoundingClientRect())
-    return s.justifyContent==='flex-start'&&s.columnGap==='16px'&&items.every(n=>getComputedStyle(n).columnGap==='4px')&&Math.abs(rects[0].left-r.left)<1&&rects.every((b,i)=>i===0||(Math.abs(b.top-rects[i-1].top)<1?Math.abs(b.left-rects[i-1].right-16)<1:Math.abs(b.left-r.left)<1))
-   }))
+    return {justify:s.justifyContent,between:s.columnGap,inside:items.map(n=>getComputedStyle(n).columnGap),first:rects[0].left-r.left,rows:rects.map((b,i)=>({left:b.left-r.left,top:b.top-r.top,width:b.width,height:b.height,gap:i?b.left-rects[i-1].right:0}))}
+   })
+   assert.deepEqual([geometry.justify,geometry.between,geometry.inside],['flex-start','16px',['4px','4px','4px']],JSON.stringify(geometry))
+   assert.ok(Math.abs(geometry.first)<1,JSON.stringify(geometry))
+   for(let i=1;i<geometry.rows.length;i++){const b=geometry.rows[i],prev=geometry.rows[i-1];const sameRow=b.top<prev.top+prev.height&&b.top+b.height>prev.top;assert.ok(sameRow?Math.abs(b.gap-16)<1:Math.abs(b.left)<1,JSON.stringify(geometry))}
   }
   async function chooseSlot(){
    await verifyHourLegend()
