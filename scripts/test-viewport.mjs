@@ -105,24 +105,56 @@ try{
   const onboarding=page.locator('.onboarding')
   const concepts=['services','culture','account']
   const titles=['Tus gestiones, en un solo lugar','Disfrutá todo lo que pasa en Lomas','Tu cuenta, siempre con vos']
-  let stable=null
+  const rail=onboarding.locator('.onboard-rail')
+  const track=rail.locator('.onboard-track')
+  await rail.waitFor()
+  async function settled(index){
+   await page.waitForFunction(i=>{const rail=document.querySelector('.onboard-rail');if(!rail)return false;const track=rail.querySelector('.onboard-track'),r=rail.getBoundingClientRect(),s=track.children[i].getBoundingClientRect();return !track.classList.contains('is-dragging')&&Math.abs(r.left-s.left)<1&&track.children[i].dataset.active==='true'},index)
+  }
+  const fixedLayout=()=>onboarding.evaluate(el=>['.auth-logo','.onboard-rail','.onboard-actions'].map(s=>{const r=el.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)}))
+  await settled(0)
+  const stable=await fixedLayout()
+  assert.equal(await track.locator('.onboard-slide').count(),3)
+  assert.equal(await onboarding.locator('.onboard-visual img').count(),3)
   for(let i=0;i<3;i++){
-   const art=onboarding.locator('img.onboarding-art[data-concept="'+concepts[i]+'"]')
-   await art.waitFor()
+   await settled(i)
+   const active=track.locator('.onboard-slide[data-active="true"]')
+   const art=active.locator('img.onboarding-art[data-concept="'+concepts[i]+'"]')
    await art.evaluate(el=>el.decode())
    assert.ok(await art.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return el.naturalWidth===768&&el.naturalHeight===768&&el.currentSrc.includes('.webp')&&Math.abs(r.width-r.height)<1&&r.width<=p.width+1&&r.height<=p.height+1&&getComputedStyle(el).objectFit==='contain'}))
-   assert.equal(await onboarding.locator('h1').innerText(),titles[i])
-   assert.equal(await onboarding.locator('.onboard-visual img').count(),1)
+   assert.equal(await active.locator('h1').innerText(),titles[i])
    assert.equal(await onboarding.locator('.onboard-profile-preview,.onboard-visual svg').count(),0)
    assert.equal(await onboarding.locator('.dots button').count(),3)
    assert.equal(await onboarding.locator('.dots button[aria-current="step"]').getAttribute('aria-label'),'Paso '+(i+1))
-   const layout=await onboarding.evaluate(el=>{const r=el.getBoundingClientRect(),nodes=['.auth-logo','.onboard-visual','.onboard-actions'].map(s=>el.querySelector(s).getBoundingClientRect());return {positions:nodes.map(n=>Math.round(n.top-r.top)),fits:nodes.every(n=>n.left>=r.left&&n.right<=r.right+1)&&nodes[2].bottom<=r.bottom+1}})
-   assert.ok(layout.fits)
-   if(stable)assert.deepEqual(layout.positions,stable)
-   stable=layout.positions
+   assert.deepEqual(await fixedLayout(),stable,'Logo, rail and controls remain fixed')
    if(i<2)await onboarding.getByRole('button',{name:'Siguiente pantalla',exact:true}).click()
   }
+  async function swipeSlider(direction,expectIndex,checkDrag=true){
+   const r=await rail.boundingBox(),y=Math.round(r.y+Math.min(90,r.height/3)),x=Math.round(r.x+r.width*(direction<0?.8:.2))
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+   for(let step=1;step<=5;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:Math.round(x+direction*r.width*.5*step/5),y}]})
+   if(checkDrag){
+    await page.waitForFunction(()=>document.querySelector('.onboard-track')?.classList.contains('is-dragging'))
+    const delta=await track.evaluate(el=>{const r=el.parentElement.getBoundingClientRect(),a=el.querySelector('[data-active="true"]').getBoundingClientRect();return a.left-r.left})
+    assert.ok(direction*delta>40,'Content follows the finger before release')
+    assert.deepEqual(await fixedLayout(),stable,'Static UI stays fixed during swipe')
+   }
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+   await settled(expectIndex)
+   assert.deepEqual(await fixedLayout(),stable)
+  }
+  // Swiping beyond the last slide must not complete onboarding.
+  await swipeSlider(-1,2,false)
+  assert.equal(await onboarding.getByRole('button',{name:'Empezar',exact:true}).count(),1)
+  await swipeSlider(1,1)
+  await swipeSlider(1,0)
+  await swipeSlider(-1,1)
   await onboarding.getByRole('button',{name:'Paso 1',exact:true}).click()
+  await settled(0)
+  await rail.press('ArrowRight')
+  await settled(1)
+  await onboarding.getByRole('button',{name:'Paso 1',exact:true}).click()
+  await settled(0)
   await onboarding.getByRole('button',{name:'Omitir',exact:true}).click()
   await page.getByRole('button',{name:'Registrate',exact:true}).click()
   await page.getByRole('checkbox',{name:/Acepto los términos/}).check()

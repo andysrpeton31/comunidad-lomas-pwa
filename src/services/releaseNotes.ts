@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Onboarding · Ilustraciones Fluent 3D',description:'Las tres ilustraciones aprobadas de gestiones, cultura y perfil digital reemplazan los vectores anteriores. Recursos WebP de 768 × 768 px alojados en GitHub, sin recortes ni cambios de copy o navegación.'}
+ {title:'Onboarding · Slider horizontal',description:'Ilustración, título y descripción se desplazan juntos siguiendo el gesto táctil, con transición al usar flecha o indicadores. Logo y controles inferiores permanecen fijos. Se puede avanzar y retroceder; solo Empezar u Omitir finalizan el onboarding.'}
 ] as const

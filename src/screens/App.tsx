@@ -2,7 +2,8 @@ import {DevAutofill} from '../components/UIControls'
 import {MaterialIcon} from '../components/MaterialIcon'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { Brand } from '../components/Brand'
-import {OnboardingIllustration,type OnboardingConcept} from '../components/OnboardingIllustration'
+import type {OnboardingConcept} from '../components/OnboardingIllustration'
+import {OnboardingSlider} from '../components/OnboardingSlider'
 import { ExplorationIcon } from '../components/ExplorationIcon'
 import { ProfileTerms } from './ProfileTerms'
 import { Home } from './Home'
@@ -55,7 +56,6 @@ export function App() {
   function reg<K extends keyof typeof registration>(key:K,value:string){setRegistration(p=>({...p,[key]:value}))}
   useEffect(()=>{if(screen==='code')setSeconds(30)},[screen])
   useEffect(()=>{if(seconds<=0)return;const t=window.setTimeout(()=>setSeconds(v=>v-1),1000);return()=>window.clearTimeout(t)},[seconds])
-  const touchX=useRef<number|null>(null)
   const screenScrollRef=useRef<HTMLDivElement>(null)
   useLayoutEffect(()=>{screenScrollRef.current?.scrollTo({top:0,left:0,behavior:'instant'})},[screen])
   function go(next:Screen){setDevOpen(false);setError('');setScreen(next)}
@@ -70,15 +70,15 @@ export function App() {
     const timer=window.setTimeout(()=>{try{setScreen(hasSession()?'home':readOnboarding()?'login':'onboarding')}catch{setScreen('login')}},1400)
     return ()=>window.clearTimeout(timer)
   },[screen])
-  function nextSlide(){if(slide<slides.length-1)setSlide(s=>s+1);else{markOnboarding();go('login')}}
+  function nextSlide(){if(slide<slides.length-1)setSlide(s=>Math.min(s+1,slides.length-1));else{markOnboarding();go('login')}}
   function login(e:FormEvent){e.preventDefault();if(dni!==DEMO.dni||isDemoDeleted()){setError('Usuario no registrado');return}if(password!==DEMO.password){setError('Contraseña incorrecta');return}signIn(remember);clean();go('home')}
   function verify(e:FormEvent){e.preventDefault();if(code!==DEMO.code){setError('El código ingresado es incorrecto.');return}setPassword('');setConfirm('');if(purpose==='register'){restoreDemoAccount();go('success')}else go('password')}
   function finishPassword(e:FormEvent){e.preventDefault();if(!passwordChecks(password).every(Boolean)||password!==confirm){setError('Revisá los requisitos y la confirmación de contraseña.');return}setPassword('');setConfirm('');if(purpose==='register'){setCode('');go('code')}else go('success')}
   let content:ReactNode
   switch(screen){
     case 'splash':content=<section className="splash" data-node-id="1694:29776"><Brand white className="splash-logo"/><span className="splash-version" aria-label={'Versión '+buildInfo.build}>{buildInfo.build}</span></section>;break
-    case 'onboarding':content=<section className="onboarding" data-onboarding-concept={slides[slide].visual} onTouchStart={e=>{touchX.current=e.changedTouches[0].clientX}} onTouchEnd={e=>{if(touchX.current===null)return;const dx=e.changedTouches[0].clientX-touchX.current;touchX.current=null;if(dx < -40)nextSlide();else if(dx>40&&slide>0)setSlide(s=>s-1)}}>
-      <div className="onboard-body new-onboarding"><Brand className="auth-logo"/><div className="onboard-visual"><OnboardingIllustration concept={slides[slide].visual}/></div><div className="onboard-title"><h1>{slides[slide].title}</h1></div><div className="onboard-description"><p>{slides[slide].description}</p></div>
+    case 'onboarding':content=<section className="onboarding" data-onboarding-concept={slides[slide].visual}>
+      <div className="onboard-body new-onboarding"><Brand className="auth-logo"/><OnboardingSlider slides={slides} active={slide} onChange={setSlide}/>
       <div className={'onboard-actions'+(slide===slides.length-1?' onboard-actions-final':'')}><button type="button" className="text-button" onClick={()=>{markOnboarding();go('login')}}>Omitir</button><div className="dots" aria-label="Paso del onboarding">{slides.map((_,i)=><button key={i} type="button" className={i===slide?'active':''} onClick={()=>setSlide(i)} aria-label={'Paso '+(i+1)} aria-current={i===slide?'step':undefined}/>)}</div>{slide===slides.length-1?<button className="primary onboard-start" type="button" onClick={nextSlide}>Empezar</button>:<button className="onboard-arrow text-button" type="button" aria-label="Siguiente pantalla" onClick={nextSlide}><ExplorationIcon name="back"/></button>}</div></div>
     </section>;break
     case 'entry':
