@@ -9,7 +9,6 @@ export function ConfirmationDialog({title,label,children,confirmLabel,cancelLabe
  const ref=useRef<HTMLDialogElement>(null)
  const safe=useRef<HTMLButtonElement>(null)
  const [error,setError]=useState('')
- const [expanded,setExpanded]=useState(false)
  const busy=useRef(false)
  useLayoutEffect(()=>{
   const el=ref.current
@@ -24,8 +23,8 @@ export function ConfirmationDialog({title,label,children,confirmLabel,cancelLabe
   busy.current=true
   try{onConfirm()}catch{setError('No pudimos completar la acción. Intentá nuevamente.');busy.current=false}
  }
- return createPortal(<dialog className={'confirmation-dialog confirmation-'+tone+(expanded?' is-expanded':'')} ref={ref} aria-label={label??title} onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)onClose()}}>
-  <SheetHandle onClose={onClose} onExpand={()=>setExpanded(v=>!v)}/>
+ return createPortal(<dialog className={'confirmation-dialog confirmation-'+tone} ref={ref} aria-label={label??title} onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)onClose()}}>
+  <SheetHandle onClose={onClose}/>
   <div className="confirmation-heading"><div className="confirmation-icon"><MaterialIcon name={icon} size={32} aria-hidden="true"/></div><h2>{title}</h2></div>
   <div className="confirmation-copy">{children}{error&&<p role="alert" className="confirmation-error">{error}</p>}</div>
   <div className="confirmation-actions"><button className="primary" ref={safe} data-safe-focus type="button" onClick={onClose}>{cancelLabel}</button><button className={'secondary'+(tone==='danger'?' confirmation-danger-button':'')} type="button" onClick={confirm}>{confirmLabel}</button></div>

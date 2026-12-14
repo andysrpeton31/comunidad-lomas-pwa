@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Cartelera teatral · Mis entradas',description:'Visor de entradas en drawer blanco inferior con jerarquía editorial, datos del espectáculo fijos, tarjetas QR deslizables y barras de navegación.'}
+ {title:'Drawers · Control unificado',description:'Todos los drawers comparten un manejador con arrastre vertical, ajuste de altura, cierre y oscurecimiento progresivo del fondo, incluido el menú DEV y Mis entradas.'}
 ] as const

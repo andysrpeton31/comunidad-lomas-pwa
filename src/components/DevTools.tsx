@@ -7,9 +7,8 @@ import type { useBuild } from '../hooks/useBuild'
 import { sendTestNotification } from '../services/testNotification'
 export function DevTools({open,onClose,buildInfo,onFirst,onHome}: {open:boolean;onClose:()=>void;buildInfo:ReturnType<typeof useBuild>;onFirst:()=>void;onHome:()=>void}) {
   const {build,status,check,reload} = buildInfo
-  const [expanded,setExpanded]=useState(true)
   const [detailsOpen,setDetailsOpen]=useState(false)
-  useEffect(()=>{if(open){setExpanded(true);setDetailsOpen(false)}},[open])
+  useEffect(()=>{if(open){setDetailsOpen(false)}},[open])
   const dialogRef=useRef<HTMLElement>(null)
   const closeRef=useRef(onClose)
   closeRef.current=onClose
@@ -41,11 +40,11 @@ export function DevTools({open,onClose,buildInfo,onFirst,onHome}: {open:boolean;
   const action = (fn:()=>void) => {onClose();fn()}
   return <>
     {open && <div className="dev-overlay" onClick={()=>onClose()}>
-      <section ref={dialogRef} tabIndex={-1} className={'dev-sheet'+(expanded?'':' is-compact')} role="dialog" aria-modal="true" aria-label="Herramientas DEV" onClick={e=>e.stopPropagation()}>
-        <SheetHandle onClose={onClose} onExpand={()=>setExpanded(v=>!v)} label="Ajustar altura de herramientas DEV"/>
+      <section ref={dialogRef} tabIndex={-1} className={'dev-sheet'} role="dialog" aria-modal="true" aria-label="Herramientas DEV" onClick={e=>e.stopPropagation()}>
+        <SheetHandle onClose={onClose} label="Ajustar altura de herramientas DEV"/>
         <div className="dev-head"><div><strong>Herramientas DEV</strong><small>Entorno de prueba · {build}</small></div><button className="text-button" onClick={()=>onClose()} aria-label="Cerrar"><MaterialIcon name="close"/></button></div>
         <div className="dev-credentials" aria-label="Credenciales de prueba"><span>DNI <b>{DEMO.dni}</b></span><span>Contraseña <b>{DEMO.password}</b></span><span>Código <b>{DEMO.code}</b></span></div>
-        <button type="button" className="dev-detail-toggle" aria-expanded={detailsOpen} aria-controls="dev-release-details" onClick={()=>{setDetailsOpen(v=>!v);if(!expanded)setExpanded(true)}}><span>{detailsOpen?'Ocultar detalle':'Mostrar detalle'}</span><MaterialIcon name="expand_more" className={'dev-detail-chevron'+(detailsOpen?' expanded':'')}/></button>
+        <button type="button" className="dev-detail-toggle" aria-expanded={detailsOpen} aria-controls="dev-release-details" onClick={()=>{setDetailsOpen(v=>!v)}}><span>{detailsOpen?'Ocultar detalle':'Mostrar detalle'}</span><MaterialIcon name="expand_more" className={'dev-detail-chevron'+(detailsOpen?' expanded':'')}/></button>
         <div className="dev-scroll">
         {detailsOpen&&<section className="dev-release-details" id="dev-release-details" aria-label="Detalle de implementación"><h3>Detalle de implementación · {build}</h3>{releaseNotes.map(item=><div className="dev-release-item" key={item.title}><strong>{item.title}</strong><p>{item.description}</p></div>)}</section>}
         <div className="dev-actions">

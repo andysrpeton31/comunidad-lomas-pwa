@@ -4,6 +4,7 @@ import {createPortal} from 'react-dom'
 import {QRCodeSVG} from 'qrcode.react'
 import {MaterialIcon} from './MaterialIcon'
 import {DEMO} from '../services/demoAuth'
+import {SheetHandle} from './SheetHandle'
 import {ConfirmationDialog} from './ConfirmationDialog'
 import type {TheaterBooking} from '../screens/TheaterFlow'
 
@@ -20,7 +21,7 @@ function TicketDialog({title,onClose,children}:{title:string;onClose:()=>void;ch
   return()=>{if(el.open)el.close();document.body.style.overflow=oldOverflow;if(previous?.isConnected)previous.focus({preventScroll:true});else document.querySelector<HTMLElement>('.theater-open-tickets')?.focus({preventScroll:true})}
  },[])
  return createPortal(<dialog ref={ref} className="theater-ticket-dialog theater-ticket-sheet" aria-label={title} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)onClose()}}} onCancel={e=>{e.preventDefault();onClose()}}>
-  <div className="theater-ticket-handle" aria-hidden="true"><span/></div>
+  <SheetHandle onClose={onClose}/>
   {children}
  </dialog>,document.body)
 }

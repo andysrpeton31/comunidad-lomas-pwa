@@ -127,3 +127,18 @@
 .kit-sheet-options::-webkit-scrollbar-thumb,.agenda-filter-scroll::-webkit-scrollbar-thumb{background:#c7c7c7;border-radius:4px}
 .kit-sheet-options button,.kit-sheet-options button:last-child{border:0;padding:12px;border-radius:12px}
 .kit-sheet-options button[aria-checked=true]{background:var(--primary-50);padding:12px}
+
+/* Shared bottom-sheet motion, including native dialogs and custom overlays. */
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet,.dev-sheet,.home-sheet){max-height:92dvh;transition:height 240ms cubic-bezier(.22,.72,.2,1),transform 180ms ease-out}
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet)::backdrop{background:rgba(0,0,0,var(--sheet-shade,.48));transition:background 180ms ease}
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet).shared-sheet-moving,:is(.dev-sheet,.home-sheet).shared-sheet-moving{animation:none!important;transition:none!important}
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet).shared-sheet-moving::backdrop{animation:none!important;transition:none!important}
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet).shared-sheet-dismiss{animation:none!important;pointer-events:none}
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet).shared-sheet-dismiss::backdrop{animation:none!important}
+:is(.dev-overlay,.home-overlay){background:rgba(0,0,0,var(--sheet-shade,.48));animation:kit-backdrop-in 220ms ease;transition:background 180ms ease}
+:is(.dev-sheet,.home-sheet){animation:kit-sheet-in 260ms cubic-bezier(.22,.72,.2,1)}
+:is(.dev-overlay,.home-overlay):has(.shared-sheet-moving){animation:none;transition:none}
+:is(.dev-overlay,.home-overlay):has(.shared-sheet-dismiss){animation:none}
+.shared-sheet-moving .kit-sheet-grabber{cursor:grabbing}
+.theater-ticket-sheet>.kit-sheet-grabber{height:24px;min-height:24px}
+@media(prefers-reduced-motion:reduce){:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet,.dev-sheet,.home-sheet),:is(.dev-overlay,.home-overlay),:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet)::backdrop{animation:none!important;transition:none!important}}

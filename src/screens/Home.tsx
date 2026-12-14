@@ -87,8 +87,6 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   }
   function undoFavorite(){if(favoriteNotice)changeFavorite(favoriteNotice.title,!favoriteNotice.saved,false)}
   const [sheet,setSheet]=useState<string|null>(null)
-  const [sheetExpanded,setSheetExpanded]=useState(false)
-  useEffect(()=>{if(!sheet)setSheetExpanded(false)},[sheet])
   const [read,setRead]=useState<string[]>([])
   const [expandedNotification,setExpandedNotification]=useState<string|null>(null)
   const stageRef=useRef<HTMLDivElement>(null)
@@ -342,8 +340,8 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
     {backNotice&&<div className="favorite-toast" role="status"><span>Presioná Atrás otra vez para salir.</span></div>}
     {favoriteNotice&&!backNotice&&<div className="favorite-toast" role="status"><span>{favoriteNotice.saved?'Agregado a favoritos':'Eliminado de favoritos'}</span><button type="button" onClick={undoFavorite}>Deshacer</button></div>}
     {sheet&&<div className="home-overlay" onClick={close}>
-      <section ref={sheetRef} tabIndex={-1} className={'home-sheet'+(sheetExpanded?' is-expanded':'')} role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
-        <SheetHandle onClose={close} onExpand={()=>setSheetExpanded(v=>!v)}/><div className="home-sheet-heading"><h2>{sheet}</h2></div>
+      <section ref={sheetRef} tabIndex={-1} className={'home-sheet'} role="dialog" aria-modal="true" aria-label={sheet} onClick={e=>e.stopPropagation()}>
+        <SheetHandle onClose={close}/><div className="home-sheet-heading"><h2>{sheet}</h2></div>
         <p>{sheet.startsWith('Buscar:')?'El buscador completo se incorporará en una próxima etapa.':'Este módulo se encuentra en preparación dentro del prototipo.'}</p><button className="secondary" type="button" onClick={close}>Volver al inicio</button>
       </section>
     </div>}
