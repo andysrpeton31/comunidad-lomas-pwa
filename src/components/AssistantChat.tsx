@@ -39,12 +39,15 @@ export function AssistantChat({onProcedure,onBrowse,onManagement}:{onProcedure:(
  const [listening,setListening]=useState(false)
  const [voiceStatus,setVoiceStatus]=useState('')
  const list=useRef<HTMLDivElement>(null)
+ const [scrollEdges,setScrollEdges]=useState({up:false,down:false})
+ function updateScrollEdges(){const el=list.current;if(!el)return;const up=el.scrollTop>1,down=el.scrollTop+el.clientHeight<el.scrollHeight-1;setScrollEdges(old=>old.up===up&&old.down===down?old:{up,down})}
  const input=useRef<HTMLInputElement>(null)
  const recognition=useRef<Recognition|null>(null)
  const last=useRef<Procedure[]>([])
  const voiceWindow=window as unknown as {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition}
  const Voice=voiceWindow.SpeechRecognition??voiceWindow.webkitSpeechRecognition
- useEffect(()=>{const el=list.current;if(el)el.scrollTop=el.scrollHeight},[messages])
+ useEffect(()=>{const el=list.current;if(el){el.scrollTop=el.scrollHeight;updateScrollEdges()}},[messages])
+ useEffect(()=>{const el=list.current;if(!el)return;const observer=new ResizeObserver(updateScrollEdges);observer.observe(el);return()=>observer.disconnect()},[])
  useEffect(()=>()=>{recognition.current?.abort()},[])
  function send(value:string){
   const text=value.trim().slice(0,500);if(!text)return
@@ -61,9 +64,9 @@ export function AssistantChat({onProcedure,onBrowse,onManagement}:{onProcedure:(
   try{const r=new Voice();recognition.current=r;r.lang='es-AR';r.interimResults=false;r.onresult=e=>{setDraft(old=>(old+' '+e.results[0][0].transcript).trim().slice(0,500));input.current?.focus()};r.onerror=()=>{setVoiceStatus('No pudimos usar el micrófono. Escribí tu consulta.');setListening(false)};r.onend=()=>setListening(false);setVoiceStatus('');r.start();setListening(true)}catch{setVoiceStatus('El micrófono no está disponible.')}
  }
  function submit(e:FormEvent){e.preventDefault();send(draft)}
- return <main className="home-assistance assistant-chat">
+ return <main className="home-assistance assistant-chat" data-can-scroll-up={scrollEdges.up} data-can-scroll-down={scrollEdges.down}>
   <header className="assistant-identity"><span className="assistant-avatar" aria-hidden="true" dangerouslySetInnerHTML={{__html:botIcon}}/><div><strong>Mini Muni</strong><span>Asistente virtual del Municipio</span></div><button type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo" onClick={reset} dangerouslySetInnerHTML={{__html:restartIcon}}/></header>
-  <div className="assistant-messages" ref={list} role="log" aria-label="Conversación con Mini Muni" aria-live="polite">
+  <div className="assistant-messages" ref={list} onScroll={updateScrollEdges} role="log" aria-label="Conversación con Mini Muni" aria-live="polite">
    {messages.map((m,i)=><div key={i} className={'assistant-message assistant-'+m.role}><div className="assistant-bubble">{m.text}</div>{m.results?.map(item=><div key={item.title} className="assistant-result"><strong>{item.title}</strong><p>{item.description}</p>{procedureFlows[item.title]?<button type="button" className="primary" onClick={()=>onProcedure(item.title)}>Ir al trámite <MaterialIcon name="chevron_right" size={18}/></button>:<span className="assistant-unavailable">No disponible en esta versión</span>}</div>)}{m.choices&&<div className="assistant-suggestions">{m.choices.map(c=><button type="button" key={c} onClick={()=>choose(c)}>{c}</button>)}</div>}</div>)}
    {messages.length===1&&<div className="assistant-suggestions"><strong>Consultas frecuentes</strong>{suggestions.map(c=><button key={c} type="button" onClick={()=>send(c)}>{c}</button>)}</div>}
   </div>

@@ -793,6 +793,9 @@ try{
   assert.equal(await page.locator('.home-header .home-internal-title').innerText(),'Asistencia')
   assert.equal(await page.locator('.home-assistance h1').count(),0)
   const assistant=page.locator('.assistant-chat')
+  assert.ok(await assistant.evaluate(el=>[el,...el.querySelectorAll('.assistant-identity,.assistant-messages,.assistant-compose')].every(node=>getComputedStyle(node).backgroundColor==='rgb(255, 255, 255)')))
+  assert.ok(await assistant.evaluate(el=>{const h=el.querySelector('.assistant-identity'),f=el.querySelector('.assistant-compose');return getComputedStyle(h,'::after').backgroundImage.includes('linear-gradient')&&getComputedStyle(f,'::before').backgroundImage.includes('linear-gradient')&&getComputedStyle(h,'::after').pointerEvents==='none'&&getComputedStyle(f,'::before').pointerEvents==='none'}))
+
   assert.ok(await assistant.evaluate(el=>Math.abs(el.querySelector('.assistant-identity').getBoundingClientRect().top-document.querySelector('.home-header').getBoundingClientRect().bottom)<1))
   const chatInput=assistant.getByRole('textbox',{name:'Escribí tu consulta'})
   const idleField=await chatInput.evaluate(el=>{const s=getComputedStyle(el.parentElement);return {height:s.height,radius:s.borderRadius,border:s.borderColor}})
@@ -810,6 +813,13 @@ try{
   await assistant.getByRole('button',{name:'Castración de mascotas',exact:true}).click()
   await assistant.getByRole('button',{name:'Ir al trámite',exact:true}).waitFor()
   assert.ok((await assistant.locator('.assistant-result').innerText()).includes('Hospital de animales'))
+  const chatBounds=await assistant.evaluate(el=>{const h=el.querySelector('.assistant-identity'),f=el.querySelector('.assistant-compose');return [h.getBoundingClientRect().top,f.getBoundingClientRect().bottom]})
+  for(let i=0;i<4;i++){await chatInput.fill('Gracias');await assistant.getByRole('button',{name:'Enviar consulta',exact:true}).click()}
+  await page.waitForFunction(()=>document.querySelector('.assistant-chat').dataset.canScrollUp==='true')
+  await assistant.locator('.assistant-messages').evaluate(el=>{el.scrollTop=0})
+  await page.waitForFunction(()=>document.querySelector('.assistant-chat').dataset.canScrollDown==='true')
+  assert.deepEqual(await assistant.evaluate(el=>[el.querySelector('.assistant-identity').getBoundingClientRect().top,el.querySelector('.assistant-compose').getBoundingClientRect().bottom]),chatBounds)
+
   await assistant.getByRole('button',{name:'Empezar de nuevo',exact:true}).click()
   await assistant.getByRole('textbox',{name:'Escribí tu consulta'}).fill('licencia de manejar')
   await assistant.getByRole('button',{name:'Enviar consulta',exact:true}).click()
