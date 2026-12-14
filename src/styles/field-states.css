@@ -10,7 +10,7 @@
  --field-readonly-surface:var(--primary-50);
  --field-inline:24px;
 }
-:root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.agenda-filter-trigger.kit-control,.booking-select){
+:root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.assistant-input,.agenda-filter-trigger.kit-control,.booking-select){
  box-sizing:border-box;width:100%;min-width:0;height:var(--kit-field-height);min-height:var(--kit-field-height);
  border:1px solid var(--field-border);border-radius:var(--kit-radius);background:var(--field-surface);
  color:var(--primary);font-family:var(--font-family);font-size:var(--kit-field-font);font-weight:400;
@@ -27,9 +27,9 @@
 :root .kit-dropdown .kit-control.is-open:not(.is-filled){color:var(--primary)}
 :root .kit-dropdown:not(.compact) .kit-control{padding-inline:var(--field-inline);gap:8px}
 @media(hover:hover){
- :root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.agenda-filter-trigger.kit-control,.booking-select):not(:disabled):hover{border-color:var(--field-active)}
+ :root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.assistant-input,.agenda-filter-trigger.kit-control,.booking-select):not(:disabled):hover{border-color:var(--field-active)}
 }
-:root :is(input.text-field:not(.text-field-embedded):focus,.kit-dropdown .kit-control:focus-visible,.kit-dropdown .kit-control.is-open,.home-search:focus-within,.agenda-filter-trigger.kit-control:focus-visible,.agenda-filter-trigger.kit-control[aria-expanded=true],.booking-select:focus-visible){
+:root :is(input.text-field:not(.text-field-embedded):focus,.kit-dropdown .kit-control:focus-visible,.kit-dropdown .kit-control.is-open,.home-search:focus-within,.assistant-input:focus-within,.agenda-filter-trigger.kit-control:focus-visible,.agenda-filter-trigger.kit-control[aria-expanded=true],.booking-select:focus-visible){
  border:1px solid var(--field-active);box-shadow:inset 0 0 0 1px var(--field-active);outline:none;background:#fff
 }
 /* Native inputs without placeholder must not be mistaken for completed fields. */
@@ -63,4 +63,10 @@
 :root .kit-sheet-options button{font-weight:400}
 :root .kit-sheet-options button[aria-checked=true]{font-weight:700;background:var(--primary-50);color:var(--primary)}
 @media(hover:hover){:root .kit-sheet-options button:not(:disabled):not([aria-checked=true]):hover{background:var(--primary-50)}}
-@media(prefers-reduced-motion:reduce){:root :is(input.text-field,.kit-dropdown .kit-control,.home-search,.agenda-filter-trigger.kit-control){transition:none}}
+@media(prefers-reduced-motion:reduce){:root :is(input.text-field,.kit-dropdown .kit-control,.home-search,.assistant-input,.agenda-filter-trigger.kit-control){transition:none}}
+
+:root .assistant-input{display:flex;align-items:center;flex:1 1 0;width:auto;padding-inline:16px 4px;gap:4px}
+:root .assistant-input input.text-field-embedded{border:0;background:transparent;box-shadow:none;outline:none;color:var(--primary);font-family:var(--font-family);font-size:var(--kit-field-font);font-weight:400;flex:1;min-width:0;width:100%;height:100%;padding:0}
+:root .assistant-input input.text-field-embedded:is(:focus,:focus-visible){outline:none;box-shadow:none;border:0}
+:root .assistant-input button{color:var(--primary);border-radius:var(--kit-radius)}
+:root .assistant-input button:focus-visible{outline:2px solid var(--field-active);outline-offset:-3px}

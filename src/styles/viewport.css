@@ -121,3 +121,5 @@ button{touch-action:manipulation}
 .auth-created-frame>.auth-body{flex:1;min-height:0}
 .auth-created-frame .auth-account-success{flex:1;gap:24px}
 .auth-created-frame .auth-account-success>.primary{margin-top:auto;flex:none}
+
+.home-screen .home-assistance.assistant-chat{padding-block-start:0}
