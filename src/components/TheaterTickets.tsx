@@ -42,21 +42,54 @@ export function TheaterTicketViewer({booking,onClose}:{booking:TheaterBooking;on
  ]
  const rail=useRef<HTMLDivElement>(null)
  const [active,setActive]=useState(0)
- function go(index:number){const el=rail.current;if(!el)return;const next=Math.max(0,Math.min(entries.length-1,index));el.scrollTo({left:next*el.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});setActive(next)}
- function updateIndex(){const el=rail.current;if(el?.clientWidth)setActive(Math.min(entries.length-1,Math.max(0,Math.round(el.scrollLeft/el.clientWidth))))}
- useLayoutEffect(()=>{const el=rail.current;if(!el)return;const observer=new ResizeObserver(()=>{el.scrollTo({left:Math.max(0,Math.round(el.scrollLeft/el.clientWidth))*el.clientWidth,behavior:'instant'})});observer.observe(el);return()=>observer.disconnect()},[])
+ const settled=useRef(0)
+ const requested=useRef<number|null>(null)
+ const timeout=useRef<number|undefined>(undefined)
+ function finishScroll(){
+  const el=rail.current
+  if(!el?.clientWidth)return
+  const index=Math.max(0,Math.min(entries.length-1,Math.round(el.scrollLeft/el.clientWidth)))
+  if(Math.abs(el.scrollLeft-index*el.clientWidth)>2)return
+  window.clearTimeout(timeout.current)
+  requested.current=null
+  settled.current=index
+  setActive(index)
+ }
+ function go(index:number){
+  const el=rail.current
+  if(!el?.clientWidth)return
+  const next=Math.max(0,Math.min(entries.length-1,index))
+  requested.current=next
+  if(Math.abs(el.scrollLeft-next*el.clientWidth)<=1){finishScroll();return}
+  el.scrollTo({left:next*el.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ function updateIndex(){
+  window.clearTimeout(timeout.current)
+  timeout.current=window.setTimeout(finishScroll,140)
+ }
+ useLayoutEffect(()=>{
+  const el=rail.current
+  if(!el)return
+  const observer=new ResizeObserver(()=>{
+   const target=requested.current??settled.current
+   if(el.clientWidth&&Math.abs(el.scrollLeft-target*el.clientWidth)>2)el.scrollTo({left:target*el.clientWidth,behavior:'instant'})
+  })
+  el.addEventListener('scrollend',finishScroll)
+  observer.observe(el)
+  return()=>{observer.disconnect();el.removeEventListener('scrollend',finishScroll);window.clearTimeout(timeout.current)}
+ },[entries.length])
  return <TicketDialog title="Mis entradas" onClose={onClose}>
   <header className="theater-ticket-header"><h2>Mis entradas</h2><button type="button" aria-label="Cerrar entradas" data-safe-focus onClick={onClose}><MaterialIcon name="close"/></button></header>
   <div className="theater-ticket-main">
    <div className="theater-ticket-intro"><h3>{booking.title}</h3><p>{theaterDateLabel(booking)} · {booking.time} h</p><p>Teatro Municipal</p></div>
    <p className="theater-ticket-instruction">Mostrá el código QR de cada entrada al ingresar.</p>
    {entries.length>0?<><div className="theater-ticket-counter" aria-live="polite">Entrada {active+1} de {entries.length}</div>
-   <div className="theater-ticket-rail" ref={rail} onScroll={updateIndex} role="region" aria-label="Entradas vigentes" tabIndex={0} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}}}>
+   <div className="theater-ticket-rail" ref={rail} onScroll={updateIndex} role="region" aria-label="Entradas vigentes" tabIndex={0} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go((requested.current??settled.current)+(e.key==='ArrowRight'?1:-1))}}}>
     {entries.map((entry,index)=><article key={entry.slot} className="theater-qr-slide" data-ticket-slot={entry.slot} aria-label={'Entrada '+(index+1)+' de '+entries.length}>
       <div className="theater-qr-card"><span className="theater-qr-role">{entry.role}</span><h3>{entry.name}</h3><p>DNI {entry.dni}</p><div className="theater-qr-image"><QRCodeSVG value={'LOMAS-DEMO:TEATRO:'+booking.id+':'+entry.slot} level="M" size={320} marginSize={4} bgColor="#FFFFFF" fgColor="#000000" title={'QR de prueba · '+entry.role} data-ticket-qr={entry.slot}/></div><span className="theater-qr-demo">ENTRADA DE PRUEBA · NO VÁLIDA</span></div>
     </article>)}
    </div>
-   {entries.length>1&&<div className="theater-ticket-navigation"><button type="button" aria-label="Entrada anterior" disabled={active===0} onClick={()=>go(active-1)}><MaterialIcon name="arrow_back"/></button><div className="theater-ticket-bars">{entries.map((entry,index)=><button type="button" key={entry.slot} aria-label={'Ir a entrada '+(index+1)} aria-current={index===active?'true':undefined} onClick={()=>go(index)}><span/></button>)}</div><button type="button" aria-label="Entrada siguiente" disabled={active===entries.length-1} onClick={()=>go(active+1)}><MaterialIcon name="arrow_forward"/></button></div>}
+   {entries.length>1&&<div className="theater-ticket-navigation"><button type="button" aria-label="Entrada anterior" disabled={active===0} onClick={()=>go((requested.current??settled.current)-1)}><MaterialIcon name="arrow_back"/></button><div className="theater-ticket-bars">{entries.map((entry,index)=><button type="button" key={entry.slot} aria-label={'Ir a entrada '+(index+1)} aria-current={index===active?'true':undefined} onClick={()=>go(index)}><span/></button>)}</div><button type="button" aria-label="Entrada siguiente" disabled={active===entries.length-1} onClick={()=>go((requested.current??settled.current)+1)}><MaterialIcon name="arrow_forward"/></button></div>}
    {entries.length>1&&<p className="theater-ticket-instruction">Deslizá hacia los costados para ver las demás entradas.</p>}</>:<p>No hay entradas vigentes.</p>}
   </div>
  </TicketDialog>

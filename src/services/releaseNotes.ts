@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Drawers · Control unificado',description:'Todos los drawers comparten un manejador con arrastre vertical, ajuste de altura, cierre y oscurecimiento progresivo del fondo, incluido el menú DEV y Mis entradas.'}
+ {title:'Mis entradas · Carrusel y alineación',description:'Datos de la obra centrados sin cambiar jerarquías. Contador, barras y navegación se sincronizan al terminar el desplazamiento. Incluye el controlador compartido de drawers.'}
 ] as const
