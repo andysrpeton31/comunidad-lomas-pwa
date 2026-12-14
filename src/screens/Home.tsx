@@ -1,3 +1,4 @@
+import {AssistantChat} from '../components/AssistantChat'
 import {MaterialIcon} from '../components/MaterialIcon'
 import { useEffect, useLayoutEffect, useReducer, useRef, useState, type FormEvent, type AnimationEvent } from 'react'
 import {SheetHandle} from '../components/SheetHandle'
@@ -327,9 +328,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
             <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete} onOpenDev={onOpenDev} devBuild={devBuild} devUpdateAvailable={devUpdateAvailable} devOpen={devOpen}/>
           </section>
           <section className="home-tab-pane" data-tab-index={TAB.asistencia} aria-label="Asistencia" {...viewProps(TAB.asistencia)}>
-            <main className="home-assistance">
-              <div className="message"><ExplorationIcon name="info"/><div>Este módulo se encuentra en preparación dentro del prototipo.</div></div>
-            </main>
+            <AssistantChat onProcedure={activateProcedure} onBrowse={()=>showProcedures()} onManagement={()=>showBooking('gestiones')}/>
           </section>
     </div>
     {tab===TAB.tramites&&!side&&!profileOpen&&!agendaOpen&&!motion&&!sheet&&showProcedureTop&&<button className="procedure-scroll-top" type="button" aria-label="Volver arriba" onClick={()=>stageRef.current?.querySelector<HTMLElement>(`[data-tab-index="${TAB.tramites}"]`)?.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}><MaterialIcon name="arrow_upward"/></button>}
