@@ -1,2 +1,2 @@
 // Only changes in the current release.
-export const releaseNotes=[{title:'Mini Muni · Aviso compacto',description:'Aviso de privacidad reducido a una línea debajo del campo de consulta.'}] as const
+export const releaseNotes=[{title:'Mis gestiones · Tarjetas compactas',description:'Estado arriba a la derecha en lugar del chevrón, título con salto de línea natural y eliminación de la fila inferior y su divisor. Toda la tarjeta sigue siendo clickeable, tanto en En trámite como en Historial.'}] as const

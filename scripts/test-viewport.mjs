@@ -750,6 +750,8 @@ try{
   const padelPreview=page.locator('[data-management-kind="padel"]:visible')
   assert.equal(await padelPreview.locator('.management-number').count(),0)
   assert.equal(await padelPreview.locator('.management-preview-highlight').innerText(),'Cancha 2 · 2 jugadores')
+  assert.ok(await padelPreview.evaluate(el=>{const row=el.querySelector('.management-list-title'),title=row.querySelector('strong'),chip=row.querySelector('.management-status');if(!chip)return false;const a=title.getBoundingClientRect(),b=chip.getBoundingClientRect(),r=row.getBoundingClientRect();return el.tagName==='BUTTON'&&row.children.length===2&&!el.querySelector('.management-list-status')&&Math.abs(b.top-r.top)<1&&Math.abs(b.right-r.right)<1&&a.right<=b.left&&getComputedStyle(title).whiteSpace==='normal'}))
+
   assert.ok((await padelPreview.locator('.management-preview-meta').innerText()).includes('16:00 a 17:00 HS'))
   assert.equal(await padelPreview.locator('.management-state-chip').innerText(),'Reservado')
   assert.deepEqual(await page.locator('.management-list-title strong:visible').first().evaluate(el=>[getComputedStyle(el).fontSize,getComputedStyle(el).fontWeight]),['18px','700'])
