@@ -1,4 +1,2 @@
 // Only changes in the current release.
-export const releaseNotes=[
- {title:'Mini Muni · Avatar oficial',description:'La imagen de Mini Muni con auriculares reemplaza al robot provisional. Se conserva el avatar circular centrado de 48 px.'}
-] as const
+export const releaseNotes=[{title:'Mini Muni · Aviso compacto',description:'Aviso de privacidad reducido a una línea debajo del campo de consulta.'}] as const

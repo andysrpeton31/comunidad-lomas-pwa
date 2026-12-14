@@ -810,7 +810,7 @@ try{
   assert.equal(activeField.innerOutline,'none')
   assert.equal(activeField.innerShadow,'none')
   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.assistant-input')).boxShadow.includes('inset'))
-  assert.equal(await assistant.locator('.assistant-compose small').innerText(),'Asistente virtual: puede equivocarse. No compartas datos personales ni de tarjetas.')
+  assert.equal(await assistant.locator('.assistant-compose small').innerText(),'No compartas datos personales ni de tarjetas.')
 
   await assistant.getByRole('button',{name:'Quiero sacar un turno',exact:true}).click()
   await assistant.getByRole('button',{name:'Castración de mascotas',exact:true}).click()
