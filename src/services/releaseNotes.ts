@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Mis gestiones · Cancelación segura',description:'Cancelar reserva y Cancelar turno se presentan como enlaces Error 500 separados del botón de retorno. Las confirmaciones pasan a drawers inferiores con la acción segura primero. Para reservas: Sí, quiero cancelar la reserva.'}
+ {title:'Cartelera teatral · Mis entradas',description:'Visor de entradas en drawer blanco inferior con jerarquía editorial, datos del espectáculo fijos, tarjetas QR deslizables y barras de navegación.'}
 ] as const

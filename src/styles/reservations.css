@@ -293,31 +293,37 @@
 .theater-ticket-dialog{border:0;background:#fff;color:#3d3d3d;box-sizing:border-box;overflow:hidden;padding:0;font:inherit}
 .theater-ticket-dialog::backdrop{background:rgba(0,0,0,.48)}
 .theater-ticket-dialog[open]{display:flex;flex-direction:column}
-.theater-ticket-full{position:fixed;inset:0;margin:auto;width:min(100%,480px);max-width:100%;height:100%;height:100dvh;max-height:100dvh;background:var(--primary-50)}
-.theater-ticket-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#fff;color:var(--primary);border-bottom:1px solid var(--primary-100)}
-.theater-ticket-header h2{margin:0;font-size:18px;font-weight:700;line-height:24px}
-.theater-ticket-header button,.theater-ticket-navigation>button{border:0;border-radius:50%;background:var(--primary-100);color:var(--primary);display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;flex:none}
-.theater-ticket-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:16px 0 calc(24px + env(safe-area-inset-bottom));scrollbar-width:none}
+.theater-ticket-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,480px);max-width:100%;height:auto;max-height:92dvh;background:#fff;border-radius:24px 24px 0 0;animation:kit-sheet-in 260ms ease-out}
+.theater-ticket-handle{display:grid;place-items:center;height:24px;flex:none}
+.theater-ticket-handle span{width:36px;height:4px;border-radius:2px;background:#b0b0b0}
+.theater-ticket-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:#fff;color:var(--primary)}
+.theater-ticket-header h2{margin:0;font-size:20px;font-weight:700;line-height:28px}
+.theater-ticket-header button,.theater-ticket-navigation>button{border:0;background:transparent;color:var(--primary);display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;flex:none}
+.theater-ticket-main{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:8px 0 calc(16px + env(safe-area-inset-bottom));scrollbar-width:none}
 .theater-ticket-main::-webkit-scrollbar,.theater-ticket-rail::-webkit-scrollbar{display:none}
-.theater-ticket-intro{display:grid;gap:4px;text-align:center;padding:0 16px}
-.theater-ticket-intro h3{color:var(--primary);font-size:20px;font-weight:700;line-height:28px;margin:0;overflow-wrap:anywhere}
-.theater-ticket-intro p,.theater-ticket-instruction{margin:0;color:#3d3d3d;font-size:14px;line-height:20px;text-align:center;padding:0 16px}
-.theater-ticket-counter{text-align:center;color:var(--primary);font-weight:600;font-size:16px;line-height:24px}
+.theater-ticket-intro{display:grid;gap:8px;text-align:left;padding:0 24px 4px}
+.theater-ticket-intro h3{color:var(--primary);font-size:24px;font-weight:700;line-height:32px;margin:0;overflow-wrap:anywhere}
+.theater-ticket-intro p{margin:0;color:#3d3d3d;font-size:16px;font-weight:600;line-height:22px}
+.theater-ticket-intro p:last-child{color:#6d6d6d;font-size:14px;font-weight:400;line-height:20px}
+.theater-ticket-instruction{margin:0;color:#3d3d3d;font-size:14px;line-height:20px;text-align:center;padding:0 24px}
+.theater-ticket-counter{text-align:center;color:var(--primary);font-weight:600;font-size:14px;line-height:20px}
 .theater-ticket-rail{display:flex;flex:none;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
-.theater-qr-slide{flex:0 0 100%;min-width:0;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 16px;display:flex;align-items:flex-start}
-.theater-qr-card{background:#fff;border:1px solid var(--primary-100);border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-width:0;text-align:center}
-.theater-qr-role{font-size:14px;font-weight:700;color:var(--primary);text-transform:uppercase;line-height:20px}
-.theater-qr-card h3{margin:0;font-size:20px;font-weight:700;line-height:28px;overflow-wrap:anywhere;max-width:100%;color:#3d3d3d}
-.theater-qr-card p{margin:0;font-size:16px;line-height:24px;color:#3d3d3d}
-.theater-qr-image{width:min(100%,320px);aspect-ratio:1;max-width:100%;background:#fff}
+.theater-qr-slide{flex:0 0 100%;min-width:0;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 24px;display:flex;align-items:flex-start}
+.theater-qr-card{background:#fff;border:1px solid #d1d1d1;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;min-width:0;text-align:center}
+.theater-qr-role{font-size:12px;font-weight:600;color:var(--primary);line-height:17px}
+.theater-qr-card h3{margin:0;font-size:16px;font-weight:700;line-height:22px;overflow-wrap:anywhere;max-width:100%;color:#3d3d3d}
+.theater-qr-card p{margin:0;font-size:13px;line-height:18px;color:#6d6d6d}
+.theater-qr-image{width:min(100%,190px);aspect-ratio:1;max-width:100%;background:#fff}
 .theater-qr-image svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
-.theater-qr-demo{font-size:12px;line-height:18px;font-weight:600;color:#6d6d6d}
-.theater-ticket-navigation{padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.theater-qr-demo{font-size:10px;line-height:14px;font-weight:500;color:#6d6d6d}
+.theater-ticket-navigation{padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .theater-ticket-navigation>button:disabled{opacity:.35;cursor:default}
-.theater-ticket-dots{display:flex;justify-content:center;align-items:center;gap:4px}
-.theater-ticket-dots button{display:grid;place-items:center;border:0;background:none;width:32px;height:44px;padding:0}
-.theater-ticket-dots button span{width:8px;height:8px;border-radius:50%;background:#b6cadb}
-.theater-ticket-dots button[aria-current=true] span{width:12px;height:12px;background:var(--primary)}
+.theater-ticket-bars{display:flex;justify-content:center;align-items:center;gap:6px;flex:0 1 160px;min-width:0}
+.theater-ticket-bars button{display:grid;place-items:center;border:0;background:none;flex:1;min-width:0;height:44px;padding:0}
+.theater-ticket-bars button span{width:100%;height:4px;border-radius:2px;background:#d1d1d1}
+.theater-ticket-bars button[aria-current=true] span{background:var(--primary)}
+.theater-ticket-navigation+.theater-ticket-instruction{font-size:12px;line-height:17px;color:#6d6d6d}
+@media(prefers-reduced-motion:reduce){.theater-ticket-sheet{animation:none}}
 
 /* Original Figma image slots: list 350×154, work 352×198, gallery 288×180. */
 .theater-card{padding:0;gap:0;overflow:hidden;min-width:0}

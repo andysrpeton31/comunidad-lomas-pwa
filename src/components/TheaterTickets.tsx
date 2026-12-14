@@ -13,11 +13,14 @@ function TicketDialog({title,onClose,children}:{title:string;onClose:()=>void;ch
   const el=ref.current
   if(!el)return
   const previous=document.activeElement instanceof HTMLElement?document.activeElement:null
+  const oldOverflow=document.body.style.overflow
+  document.body.style.overflow="hidden"
   el.showModal()
   el.querySelector<HTMLElement>('[data-safe-focus]')?.focus({preventScroll:true})
-  return()=>{if(el.open)el.close();if(previous?.isConnected)previous.focus({preventScroll:true});else document.querySelector<HTMLElement>('.theater-open-tickets')?.focus({preventScroll:true})}
+  return()=>{if(el.open)el.close();document.body.style.overflow=oldOverflow;if(previous?.isConnected)previous.focus({preventScroll:true});else document.querySelector<HTMLElement>('.theater-open-tickets')?.focus({preventScroll:true})}
  },[])
- return createPortal(<dialog ref={ref} className="theater-ticket-dialog theater-ticket-full" aria-label={title} onCancel={e=>{e.preventDefault();onClose()}}>
+ return createPortal(<dialog ref={ref} className="theater-ticket-dialog theater-ticket-sheet" aria-label={title} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)onClose()}}} onCancel={e=>{e.preventDefault();onClose()}}>
+  <div className="theater-ticket-handle" aria-hidden="true"><span/></div>
   {children}
  </dialog>,document.body)
 }
@@ -44,7 +47,7 @@ export function TheaterTicketViewer({booking,onClose}:{booking:TheaterBooking;on
  return <TicketDialog title="Mis entradas" onClose={onClose}>
   <header className="theater-ticket-header"><h2>Mis entradas</h2><button type="button" aria-label="Cerrar entradas" data-safe-focus onClick={onClose}><MaterialIcon name="close"/></button></header>
   <div className="theater-ticket-main">
-   <div className="theater-ticket-intro"><h3>{booking.title}</h3><p>{theaterDateLabel(booking)} · {booking.time} HS</p><p>Teatro Municipal</p></div>
+   <div className="theater-ticket-intro"><h3>{booking.title}</h3><p>{theaterDateLabel(booking)} · {booking.time} h</p><p>Teatro Municipal</p></div>
    <p className="theater-ticket-instruction">Mostrá el código QR de cada entrada al ingresar.</p>
    {entries.length>0?<><div className="theater-ticket-counter" aria-live="polite">Entrada {active+1} de {entries.length}</div>
    <div className="theater-ticket-rail" ref={rail} onScroll={updateIndex} role="region" aria-label="Entradas vigentes" tabIndex={0} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}}}>
@@ -52,7 +55,7 @@ export function TheaterTicketViewer({booking,onClose}:{booking:TheaterBooking;on
       <div className="theater-qr-card"><span className="theater-qr-role">{entry.role}</span><h3>{entry.name}</h3><p>DNI {entry.dni}</p><div className="theater-qr-image"><QRCodeSVG value={'LOMAS-DEMO:TEATRO:'+booking.id+':'+entry.slot} level="M" size={320} marginSize={4} bgColor="#FFFFFF" fgColor="#000000" title={'QR de prueba · '+entry.role} data-ticket-qr={entry.slot}/></div><span className="theater-qr-demo">ENTRADA DE PRUEBA · NO VÁLIDA</span></div>
     </article>)}
    </div>
-   {entries.length>1&&<div className="theater-ticket-navigation"><button type="button" aria-label="Entrada anterior" disabled={active===0} onClick={()=>go(active-1)}><MaterialIcon name="arrow_back"/></button><div className="theater-ticket-dots">{entries.map((entry,index)=><button type="button" key={entry.slot} aria-label={'Ir a entrada '+(index+1)} aria-current={index===active?'true':undefined} onClick={()=>go(index)}><span/></button>)}</div><button type="button" aria-label="Entrada siguiente" disabled={active===entries.length-1} onClick={()=>go(active+1)}><MaterialIcon name="arrow_forward"/></button></div>}
+   {entries.length>1&&<div className="theater-ticket-navigation"><button type="button" aria-label="Entrada anterior" disabled={active===0} onClick={()=>go(active-1)}><MaterialIcon name="arrow_back"/></button><div className="theater-ticket-bars">{entries.map((entry,index)=><button type="button" key={entry.slot} aria-label={'Ir a entrada '+(index+1)} aria-current={index===active?'true':undefined} onClick={()=>go(index)}><span/></button>)}</div><button type="button" aria-label="Entrada siguiente" disabled={active===entries.length-1} onClick={()=>go(active+1)}><MaterialIcon name="arrow_forward"/></button></div>}
    {entries.length>1&&<p className="theater-ticket-instruction">Deslizá hacia los costados para ver las demás entradas.</p>}</>:<p>No hay entradas vigentes.</p>}
   </div>
  </TicketDialog>
