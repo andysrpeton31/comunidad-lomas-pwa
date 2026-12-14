@@ -793,6 +793,9 @@ try{
   assert.equal(await page.locator('.home-header .home-internal-title').innerText(),'Asistencia')
   assert.equal(await page.locator('.home-assistance h1').count(),0)
   const assistant=page.locator('.assistant-chat')
+  await page.waitForFunction(()=>{const img=document.querySelector('.assistant-avatar img');return img?.complete&&img.naturalWidth>0})
+  assert.ok(await assistant.locator('.assistant-avatar img').evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return Math.abs(r.width-48)<1&&Math.abs(r.height-48)<1&&s.borderRadius==='50%'&&s.objectFit==='cover'}))
+
   assert.ok(await assistant.evaluate(el=>[el,...el.querySelectorAll('.assistant-identity,.assistant-messages,.assistant-compose')].every(node=>getComputedStyle(node).backgroundColor==='rgb(255, 255, 255)')))
   assert.ok(await assistant.evaluate(el=>{const h=el.querySelector('.assistant-identity'),f=el.querySelector('.assistant-compose');return getComputedStyle(h,'::after').backgroundImage.includes('linear-gradient')&&getComputedStyle(f,'::before').backgroundImage.includes('linear-gradient')&&getComputedStyle(h,'::after').pointerEvents==='none'&&getComputedStyle(f,'::before').pointerEvents==='none'}))
 

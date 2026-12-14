@@ -3,7 +3,7 @@ import {TextField} from './UIControls'
 import {MaterialIcon} from './MaterialIcon'
 import {procedureItems,procedureFlows,type Procedure} from '../services/procedureCatalog'
 import {normalizeSearch,procedureSearchScore} from '../services/procedureSearch'
-import botIcon from '@material-symbols/svg-400/outlined/smart_toy.svg?raw'
+import miniMuniAvatar from '../assets/mini-muni-avatar.webp'
 import micIcon from '@material-symbols/svg-400/outlined/mic.svg?raw'
 import sendIcon from '@material-symbols/svg-400/outlined/send.svg?raw'
 import restartIcon from '@material-symbols/svg-400/outlined/restart_alt.svg?raw'
@@ -65,7 +65,7 @@ export function AssistantChat({onProcedure,onBrowse,onManagement}:{onProcedure:(
  }
  function submit(e:FormEvent){e.preventDefault();send(draft)}
  return <main className="home-assistance assistant-chat" data-can-scroll-up={scrollEdges.up} data-can-scroll-down={scrollEdges.down}>
-  <header className="assistant-identity"><span className="assistant-avatar" aria-hidden="true" dangerouslySetInnerHTML={{__html:botIcon}}/><div><strong>Mini Muni</strong><span>Asistente virtual del Municipio</span></div><button type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo" onClick={reset} dangerouslySetInnerHTML={{__html:restartIcon}}/></header>
+  <header className="assistant-identity"><span className="assistant-avatar" aria-hidden="true"><img src={miniMuniAvatar} alt="" width={48} height={48}/></span><div><strong>Mini Muni</strong><span>Asistente virtual del Municipio</span></div><button type="button" aria-label="Empezar de nuevo" title="Empezar de nuevo" onClick={reset} dangerouslySetInnerHTML={{__html:restartIcon}}/></header>
   <div className="assistant-messages" ref={list} onScroll={updateScrollEdges} role="log" aria-label="Conversación con Mini Muni" aria-live="polite">
    {messages.map((m,i)=><div key={i} className={'assistant-message assistant-'+m.role}><div className="assistant-bubble">{m.text}</div>{m.results?.map(item=><div key={item.title} className="assistant-result"><strong>{item.title}</strong><p>{item.description}</p>{procedureFlows[item.title]?<button type="button" className="primary" onClick={()=>onProcedure(item.title)}>Ir al trámite <MaterialIcon name="chevron_right" size={18}/></button>:<span className="assistant-unavailable">No disponible en esta versión</span>}</div>)}{m.choices&&<div className="assistant-suggestions">{m.choices.map(c=><button type="button" key={c} onClick={()=>choose(c)}>{c}</button>)}</div>}</div>)}
    {messages.length===1&&<div className="assistant-suggestions"><strong>Consultas frecuentes</strong>{suggestions.map(c=><button key={c} type="button" onClick={()=>send(c)}>{c}</button>)}</div>}

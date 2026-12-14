@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Mini Muni · Fondo blanco y scroll difuminado',description:'Identidad, conversación y campo de consulta sobre blanco. Bordes superior e inferior de la conversación se difuminan al desplazarse bajo las superficies fijas, sin tapar los mensajes en los extremos.'}
+ {title:'Mini Muni · Avatar oficial',description:'La imagen de Mini Muni con auriculares reemplaza al robot provisional. Se conserva el avatar circular centrado de 48 px.'}
 ] as const
