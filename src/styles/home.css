@@ -264,7 +264,7 @@
 .procedure-swipe-reveal.is-filled{background:var(--primary);border-color:var(--primary);color:#fff}
 .home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
 .home-content .home-quick-section .favorite-card{position:relative}
-.home-content @media(prefers-reduced-motion:reduce){.procedure-swipe-reveal,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}
+@media(prefers-reduced-motion:reduce){.procedure-swipe-reveal,.home-procedures .procedure-swipe.is-confirming .procedure-swipe-button{transition:none}}
 
 /* Star pulses at the confirmation threshold, then settles with the card. */
 .procedure-swipe.is-returning .procedure-swipe-star .favorite-icon{transform:scale(1);transition:transform 420ms cubic-bezier(.2,.75,.25,1)}
