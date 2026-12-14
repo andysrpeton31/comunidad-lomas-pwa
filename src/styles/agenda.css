@@ -114,3 +114,8 @@
 .agenda-detail-actions{align-items:center;justify-content:space-between}
 .agenda-detail .agenda-intro p,.agenda-detail .agenda-location p,.agenda-detail .agenda-meta{color:#3d3d3d}
 .agenda-detail .agenda-location-card h3{color:#3d3d3d}
+
+/* Consistent icon column and text inset in all agenda metadata rows. */
+.agenda-card .agenda-meta{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;align-items:start}
+.agenda-card .agenda-meta>.agenda-icon{width:24px;height:24px;margin:0;justify-self:start}
+.agenda-card .agenda-meta>:not(.agenda-icon){min-width:0;margin:0}

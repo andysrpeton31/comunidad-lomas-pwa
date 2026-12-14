@@ -321,6 +321,9 @@ try{
    return {heading:size('h1'),intro:size('.agenda-intro p'),title:size('.agenda-card h3'),label:size('.agenda-kind'),meta:size('.agenda-meta'),link:size('.agenda-card .agenda-link'),chip:size('.agenda-tags span'),icon:[icon.width,icon.height]}
   })
   assert.deepEqual(agendaType,{heading:'24px',intro:'18px',title:'20px',label:'14px',meta:'18px',link:'16px',chip:'12px',icon:[24,24]})
+  const artistRows=await page.locator('.agenda-card .agenda-meta:has([data-material-icon="group"])').evaluateAll(rows=>rows.map(row=>{const icon=row.querySelector('.agenda-icon').getBoundingClientRect(),label=row.querySelector('span').getBoundingClientRect();const reference=row.parentElement.querySelector('.agenda-meta .agenda-icon').getBoundingClientRect();return Math.abs(icon.width-24)<1&&Math.abs(icon.height-24)<1&&Math.abs(label.left-icon.right-8)<1&&Math.abs(icon.left-reference.left)<1}))
+  assert.ok(artistRows.length>0&&artistRows.every(Boolean),'Agenda cast icon and spacing')
+  assert.equal(await page.locator('.agenda-card .agenda-meta [data-material-icon="theater_comedy"]').count(),0)
   await page.getByRole('button',{name:'Más filtros',exact:true}).click()
   const agendaDialog=page.getByRole('dialog',{name:'Filtrar actividades'})
   await agendaDialog.waitFor()
@@ -701,6 +704,8 @@ try{
   await page.locator('.home-header').getByRole('button',{name:'Volver',exact:true}).click()
   await page.locator('[data-tab-index="1"][data-motion-role="current"]').waitFor()
   await procedures.getByRole('button',{name:'Hospital de animales',exact:true}).click()
+  await page.locator('[data-castration-page="castrationEntry"]').waitFor()
+  assert.equal(await page.locator('[data-castration-page="castrationEntry"] .castration-banner').count(),0)
   await page.getByRole('button',{name:'Sacar turno',exact:true}).click()
   const species=page.locator('[data-castration-page="castrationAnimal"] .castration-option-grid')
   await species.waitFor()
@@ -813,6 +818,7 @@ try{
   assert.equal(activeField.innerShadow,'none')
   await page.waitForFunction(()=>getComputedStyle(document.querySelector('.assistant-input')).boxShadow.includes('inset'))
   assert.equal(await assistant.locator('.assistant-compose small').innerText(),'No compartas datos personales ni de tarjetas.')
+  assert.equal(await assistant.locator('.assistant-compose small').evaluate(el=>getComputedStyle(el).textAlign),'center')
 
   await assistant.getByRole('button',{name:'Quiero sacar un turno',exact:true}).click()
   await assistant.getByRole('button',{name:'Castración de mascotas',exact:true}).click()
