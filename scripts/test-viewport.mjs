@@ -457,6 +457,18 @@ try{
   await page.mouse.move(gripBox.x+gripBox.width/2,gripBox.y+gripBox.height/2,{steps:5})
   await page.mouse.up()
   await logoutDialog.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
+  // Upward drag is elastic only: the content height must not change.
+  const upGrip=await drawerGrip.boundingBox()
+  const upBefore=await logoutDialog.boundingBox()
+  await page.mouse.move(upGrip.x+upGrip.width/2,upGrip.y+upGrip.height/2)
+  await page.mouse.down()
+  await page.mouse.move(upGrip.x+upGrip.width/2,upGrip.y+upGrip.height/2-70,{steps:5})
+  const upDuring=await logoutDialog.boundingBox()
+  assert.ok(Math.abs(upDuring.height-upBefore.height)<1&&upBefore.y-upDuring.y>=0&&upBefore.y-upDuring.y<=13)
+  await page.mouse.up()
+  await page.waitForFunction(y=>Math.abs(document.querySelector('.confirmation-dialog[open]').getBoundingClientRect().y-y)<1,upBefore.y)
+  assert.ok(Math.abs((await logoutDialog.boundingBox()).height-upBefore.height)<1)
+
   await logoutDialog.getByRole('button',{name:'Seguir conectado',exact:true}).click()
   await logoutDialog.waitFor({state:'detached'})
   await profilePane.getByRole('button',{name:/Suscripción al newsletter/i}).click()

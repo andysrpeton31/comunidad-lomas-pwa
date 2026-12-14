@@ -142,3 +142,8 @@
 .shared-sheet-moving .kit-sheet-grabber{cursor:grabbing}
 .theater-ticket-sheet>.kit-sheet-grabber{height:24px;min-height:24px}
 @media(prefers-reduced-motion:reduce){:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet,.dev-sheet,.home-sheet),:is(.dev-overlay,.home-overlay),:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet)::backdrop{animation:none!important;transition:none!important}}
+
+/* Never replay the entrance animation after a grip gesture. */
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet,.dev-sheet,.home-sheet).shared-sheet-interacted{animation:none!important}
+:is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet).shared-sheet-interacted::backdrop{animation:none!important}
+:is(.dev-overlay,.home-overlay):has(.shared-sheet-interacted){animation:none!important}

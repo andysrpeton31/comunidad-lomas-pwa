@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Mis entradas · Carrusel y alineación',description:'Datos de la obra centrados sin cambiar jerarquías. Contador, barras y navegación se sincronizan al terminar el desplazamiento. Incluye el controlador compartido de drawers.'}
+ {title:'Drawers · Altura natural y cierre gestual',description:'Todos los drawers conservan la altura de su contenido. El arrastre hacia arriba tiene resistencia elástica limitada; hacia abajo desplaza y aclara el fondo hasta cerrar. Incluye la alineación centrada y sincronización del carrusel de Mis entradas.'}
 ] as const
