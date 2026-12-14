@@ -50,7 +50,7 @@ export function AssistantChat({onProcedure,onBrowse,onManagement}:{onProcedure:(
   const answer=reply(text,last.current)
   if(answer.results)last.current=answer.results
   const safeText=/\d{7,}/.test(text)?'[Dato personal omitido]':text
-  setMessages(old=>[...old,{role:'user',text:safeText},answer].slice(-81));setDraft('')
+  setMessages(old=>[...old,{role:'user' as const,text:safeText},answer].slice(-81));setDraft('')
  }
  function reset(){recognition.current?.abort();setMessages([welcome]);last.current=[];setDraft('');setVoiceStatus('')}
  function choose(value:string){if(value==='Buscar trámites')onBrowse();else if(value==='Abrir Mis gestiones')onManagement();else send(value)}
