@@ -1,7 +1,7 @@
 /* Etapa 2: shared Home header/footer; system status bar remains native. */
 .profile-screen-main{background:#f3f7fc}
 .profile-content{display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary);min-height:calc(100dvh - var(--home-footer) - 130px)}
-.profile-content>h1{font-size:24px;line-height:1.2;font-weight:700}
+.profile-content>h1{font-size:var(--page-title-size);line-height:var(--page-title-line);font-weight:var(--page-title-weight)}
 .profile-main{min-height:calc(100dvh - var(--home-footer) - 160px)}
 .profile-section{display:flex;flex-direction:column;gap:16px}
 .profile-section h2{font-size:16px;line-height:1.25;font-weight:600;margin:0}

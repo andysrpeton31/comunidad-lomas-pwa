@@ -1,6 +1,6 @@
 /* Stage 3: Figma 1498:8164. Reuses existing application shell, buttons, labels, icons and tokens. */
 .booking-content{min-height:calc(100dvh - var(--home-footer) - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary)}
-.booking-content h1{font-size:24px;line-height:1.2;font-weight:700}
+.booking-content h1{font-size:var(--page-title-size);line-height:var(--page-title-line);font-weight:var(--page-title-weight)}
 .booking-content h2{font-size:20px;line-height:1.25;color:#3d3d3d;margin:0;font-weight:700}
 .booking-content h3{font-size:16px;line-height:1.4;color:var(--primary);margin:0;font-weight:500}
 .booking-content p{font-size:16px;line-height:1.2;color:#6d6d6d}
@@ -55,7 +55,7 @@
 .booking-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .booking-categories button{flex-direction:column;justify-content:center;align-items:center;min-height:170px;gap:16px;font-weight:500}
 .booking-categories button>span{flex:0}
-.booking-content h1{font-size:24px}
+
 .booking-date-section{display:flex;flex-direction:column;gap:4px}
 .booking-date-section h2{font-size:18px;line-height:1.25;color:#3d3d3d;font-weight:700}
 .booking-date-section p{font-size:14px;line-height:1.2;color:#6d6d6d}
@@ -155,7 +155,7 @@
 .report-progress span.filled{background:var(--primary)}
 .report-step-heading{display:flex;flex-direction:column;gap:4px}
 .report-step-heading>span{font-size:14px;font-weight:500;color:var(--primary)}
-.booking-content .report-step-heading h1{font-size:24px;line-height:32px;margin:0}
+.booking-content .report-step-heading h1{margin:0}
 .report-intro{font-size:14px;line-height:20px;margin:0;color:#3d3d3d}
 .report-fields{display:flex;flex-direction:column;gap:16px;min-width:0}
 .report-flow .booking-actions{gap:16px}
@@ -203,7 +203,7 @@
 .castration-flow{gap:24px;padding-bottom:24px}
 .castration-banner{display:block;width:100%;height:auto;aspect-ratio:352/148;object-fit:contain;border-radius:12px}
 .castration-intro,.castration-info,.castration-selection{display:flex;flex-direction:column;gap:12px}
-.castration-intro h1{line-height:32px;margin:0}
+.castration-intro h1{margin:0}
 .castration-flow p{line-height:24px;color:#3d3d3d;margin:0}
 .castration-status,.castration-type{align-self:flex-start;border-radius:20px;padding:6px 12px;font-size:14px;line-height:20px;font-weight:500;background:#e2edff;color:#066fff}
 .castration-status.closed{background:#fff9df;color:#d48700}

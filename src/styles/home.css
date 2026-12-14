@@ -91,7 +91,7 @@
 .home-tab-pane .profile-fill{min-height:0}
 .home-tab-pane .profile-snack{position:sticky;bottom:12px;left:auto;transform:none;width:100%;align-self:center;flex:none}
 .home-assistance{min-height:100%;display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary)}
-.home-assistance h1{font-size:24px;line-height:1.2;font-weight:700}
+.home-assistance h1{font-size:var(--page-title-size);line-height:var(--page-title-line);font-weight:var(--page-title-weight)}
 .home-assistance>.secondary{margin-top:auto}
 .home-footer .home-nav-current{filter:brightness(0) saturate(100%) invert(35%) sepia(47%) saturate(1055%) hue-rotate(161deg) brightness(94%) contrast(91%)}
 
@@ -127,7 +127,7 @@
 .home-category-grid button>span:last-child{width:100%;min-width:0}
 .home-category-square{display:grid;place-items:center;width:52px;max-width:100%;height:52px;border-radius:16px;background:#e8f2f8}
 .home-procedures{display:flex;flex-direction:column;gap:24px;padding:var(--screen-top) 24px 32px;color:var(--primary);min-width:0}
-.home-procedures h1{font-size:20px}
+
 .home-procedures .home-search{border-color:var(--primary)}
 .procedure-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .procedure-filters label,.procedure-filters button{min-width:0;width:100%;height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;background:white;color:var(--primary);font-size:var(--kit-field-font)}
@@ -174,7 +174,7 @@
 .home-quick-card:disabled .exploration-icon{filter:grayscale(1);opacity:.65}
 
 /* Trámites: one full-width filter, compact search stack and category accordion cards. */
-.home-procedures h1{font-size:24px;line-height:30px;font-weight:700}
+.home-procedures h1{font-size:var(--page-title-size);line-height:var(--page-title-line);font-weight:var(--page-title-weight)}
 .home-procedures .procedure-search-controls{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
 .home-procedures .procedure-search-controls>.home-search{width:100%;margin:0;min-width:0}
 .home-procedures .procedure-filters{display:block;width:100%;min-width:0}

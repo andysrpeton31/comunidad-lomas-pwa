@@ -8,7 +8,8 @@ button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid #8cc8ee;outline-offset:3px}
 button:disabled{cursor:not-allowed}
-h1{font-size:24px;line-height:1.25;margin:0;font-weight:700}
+:root{--page-title-size:24px;--page-title-weight:700;--page-title-line:1.2}
+h1{font-size:var(--page-title-size);line-height:var(--page-title-line);margin:0;font-weight:var(--page-title-weight)}
 p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .app-shell{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;position:relative}
 .brand-logo{display:block;max-width:100%;height:auto;object-fit:contain}
