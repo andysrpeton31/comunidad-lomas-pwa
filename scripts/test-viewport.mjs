@@ -1106,6 +1106,7 @@ try{
   assert.equal(artworkGeometry.length,6)
   for(const a of artworkGeometry){assert.ok(Math.abs(a.ratio-350/154)<.02);assert.equal(a.gray,'rgb(222, 222, 222)');assert.deepEqual([a.w,a.h,a.left,a.bottom],[74,79,16,16])}
   assert.equal(artworkGeometry.filter(a=>a.day==='24'&&a.month==='MAR').length,1)
+  assert.ok(await page.locator('.theater-card').evaluateAll(cards=>cards.length>0&&cards.every(card=>{const rows=[...card.querySelectorAll('.activity-schedule')];return rows.length===2&&rows.every(row=>{const t=row.querySelector('strong'),c=getComputedStyle(row);return t&&getComputedStyle(t).fontWeight==='700'&&c.fontSize==='18px'&&c.lineHeight==='26px'&&c.color==='rgb(61, 61, 61)'&&c.columnGap==='8px'})})))
   assert.deepEqual(await page.locator('.theater-card').first().evaluate(el=>{const k=getComputedStyle(el.querySelector('.agenda-kind'));return [k.fontSize,k.fontWeight,k.textTransform,getComputedStyle(el.querySelector('h2')).fontSize,getComputedStyle(el.querySelector('.management-status')).fontSize,getComputedStyle(el.querySelector('.activity-schedule')).fontSize,getComputedStyle(el.querySelector('.agenda-link')).fontSize]}),['14px','700','uppercase','20px','12px','18px','16px'])
   await page.getByRole('searchbox',{name:'Buscar por obra o categoría'}).fill('El bosque')
   const bosqueCard=page.locator('.theater-card:visible')

@@ -121,5 +121,6 @@
 .agenda-card .agenda-meta>:not(.agenda-icon){min-width:0;margin:0}
 
 /* Location uses the same typography and geometry as date and time. */
-.agenda-card .agenda-meta.activity-schedule{font-size:18px;line-height:26px;color:#3d3d3d;font-weight:400}
-.agenda-card .agenda-meta.activity-schedule strong{font-weight:700;color:inherit}
+.activity-card .agenda-meta.activity-schedule{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-size:18px;line-height:26px;color:#3d3d3d;font-weight:400}
+.activity-card .agenda-meta.activity-schedule strong{font-weight:700;color:inherit;min-width:0;overflow-wrap:anywhere}
+.activity-card .agenda-meta.activity-schedule>svg{width:24px;height:24px;margin:0;flex:none}
