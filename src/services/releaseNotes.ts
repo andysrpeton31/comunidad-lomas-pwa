@@ -1,2 +1,2 @@
 // Only changes in the current release.
-export const releaseNotes=[{title:'Agenda y Cartelera · Ordenar',description:'Ambos listados comparten el drawer de orden predeterminado, alfabético A-Z y Z-A. Disparador de texto con icono Material Symbols sin caja ni borde.'}] as const
+export const releaseNotes=[{title:'Pádel y Teatro · Participantes',description:'Módulo compartido de jugadores y acompañantes, edición individual mediante drawer, cancelación individual con confirmación y actualización de datos y cantidades en Mis gestiones. Las reservas de pádel nuevas conservan los datos localmente.'}] as const

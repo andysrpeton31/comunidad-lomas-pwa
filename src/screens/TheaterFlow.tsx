@@ -1,5 +1,5 @@
 import {ActivitySortTrigger,ActivitySortSheet,sortActivities,type ActivityOrder} from '../components/ActivitySort'
-import {ManagementSection} from '../components/ManagementSection'
+import {ParticipantSummary,validGuest} from '../components/Participants'
 import {useState,useRef} from 'react'
 import {AgendaIcon as Icon} from '../components/AgendaIcon'
 import {ActivityFilterSheet} from '../components/ActivityFilterSheet'
@@ -45,10 +45,11 @@ const emptyTheaterFilters=():TheaterFilters=>({category:[],date:[],available:[]}
 const theaterGroups=[{key:'category',label:'Categoría',options:['Humor','Infantil','Misterio','Musical']},{key:'date',label:'Fecha',options:['Marzo','Julio']}] as const
 const dateMonth=(w:Work)=>w.date.endsWith('marzo')?'Marzo':'Julio'
 type Guest={dni:string;firstName:string;lastName:string}
+export function updateTheaterGuest(id:string,index:number,guest:Guest){const bookings=loadTheaterBookings(),b=bookings.find(x=>x.id===id);if(!b||b.status!=='active'||index<0||index>=b.guests||(b.cancelledGuests??[]).includes(index)||!validGuest(guest,(b.guestDetails??[]).filter((g,i)=>i!==index&&!(b.cancelledGuests??[]).includes(i)&&!!g)))return false;const guestDetails=[...(b.guestDetails??[])];guestDetails[index]=guest;localStorage.setItem(KEY,JSON.stringify(bookings.map(x=>x.id===id?{...x,guestDetails}:x)));return true}
 const empty=():Guest=>({dni:'',firstName:'',lastName:''})
 function Notice({title,children}:{title:string;children?:string}){return <div className="message booking-notice"><ExplorationIcon name="info"/><div><strong>{title}</strong>{children&&<p>{children}</p>}</div></div>}
 function Status({label,kind}:{label:string;kind:'active'|'pending'|'cancelled'}){return <span className={'management-status status-'+kind}>{label}</span>}
-export function TheaterGuestsSummary({count,guests=[],cancelled=[],allCancelled=false,onCancel}:{count:number;guests?:Guest[];cancelled?:number[];allCancelled?:boolean;onCancel?:(index:number)=>void}){return <ManagementSection className="theater-guests-summary" title={'Acompañantes ('+count+')'}>{count===0?<p>Sin acompañantes</p>:Array.from({length:count},(_,i)=>{const g=guests[i],inactive=allCancelled||cancelled.includes(i);return <div className="theater-guest-summary-row" key={i}><div className="theater-guest-heading"><h3>Acompañante {i+1}</h3>{inactive&&<span className="management-status management-state-chip status-cancelled">Cancelada</span>}</div>{g?<dl><div><dt>Nombre y apellido</dt><dd>{g.firstName} {g.lastName}</dd></div><div><dt>DNI</dt><dd>{g.dni}</dd></div></dl>:<p>Datos no disponibles en esta reserva anterior.</p>}{onCancel&&!inactive&&<button type="button" className="theater-cancel-guest" aria-label={'Cancelar entrada del acompañante '+(i+1)} onClick={()=>onCancel(i)}>Cancelar entrada</button>}</div>})}</ManagementSection>}
+export const TheaterGuestsSummary=ParticipantSummary
 export function TheaterFlow({page,onNavigate,onHome,onBrowse,booking,onComplete,onDetail}:{page:TheaterPage;onNavigate:(p:TheaterPage)=>void;onHome:()=>void;onBrowse:()=>void;booking?:TheaterBooking;onComplete:(b:TheaterBooking)=>void;onDetail:()=>void}){
  const [sold,setSold]=useState(false),[notice,setNotice]=useState(()=>localStorage.getItem('lomas.demo.theaterNotice')==='1')
  const [query,setQuery]=useState(''),[filters,setFilters]=useState<TheaterFilters>(emptyTheaterFilters),[sheet,setSheet]=useState<'category'|'more'|'sort'|null>(null),[draftAvailable,setDraftAvailable]=useState(false),[sort,setSort]=useState<ActivityOrder>('default')
