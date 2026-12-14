@@ -1,4 +1,4 @@
 // Only changes in the current release.
 export const releaseNotes=[
- {title:'Drawers · Altura natural y cierre gestual',description:'Todos los drawers conservan la altura de su contenido. El arrastre hacia arriba tiene resistencia elástica limitada; hacia abajo desplaza y aclara el fondo hasta cerrar. Incluye la alineación centrada y sincronización del carrusel de Mis entradas.'}
+ {title:'Confirmaciones · Acciones plenas',description:'En los drawers de cancelación, la confirmación roja Error 500 aparece arriba con el texto Sí, quiero… y la opción de conservar aparece abajo como botón primario azul. Se conserva el enlace inicial y la altura natural del drawer.'}
 ] as const

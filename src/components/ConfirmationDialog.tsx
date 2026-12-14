@@ -27,10 +27,10 @@ export function ConfirmationDialog({title,label,children,confirmLabel,cancelLabe
   <SheetHandle onClose={onClose}/>
   <div className="confirmation-heading"><div className="confirmation-icon"><MaterialIcon name={icon} size={32} aria-hidden="true"/></div><h2>{title}</h2></div>
   <div className="confirmation-copy">{children}{error&&<p role="alert" className="confirmation-error">{error}</p>}</div>
-  <div className="confirmation-actions"><button className="primary" ref={safe} data-safe-focus type="button" onClick={onClose}>{cancelLabel}</button><button className={'secondary'+(tone==='danger'?' confirmation-danger-button':'')} type="button" onClick={confirm}>{confirmLabel}</button></div>
+  <div className="confirmation-actions">{tone==='danger'&&<button className="primary confirmation-danger-button" type="button" onClick={confirm}>{confirmLabel}</button>}<button className="primary" ref={safe} data-safe-focus type="button" onClick={onClose}>{cancelLabel}</button>{tone==='neutral'&&<button className="secondary" type="button" onClick={confirm}>{confirmLabel}</button>}</div>
  </dialog>,document.body)
 }
 
 export function DiscardManagementDialog({onClose,onConfirm}:{onClose:()=>void;onConfirm:()=>void}){
- return <ConfirmationDialog title="¿Cancelar esta gestión?" label="Cancelar gestión" confirmLabel="Confirmar cancelación" cancelLabel="Continuar gestión" onClose={onClose} onConfirm={onConfirm}><p>Si cancelás ahora, se perderán los datos que completaste y no se registrará la gestión.</p><p>Podés continuar y revisar los datos antes de enviarla.</p></ConfirmationDialog>
+ return <ConfirmationDialog title="¿Cancelar esta gestión?" label="Cancelar gestión" confirmLabel="Sí, quiero cancelar la gestión" cancelLabel="Continuar gestión" onClose={onClose} onConfirm={onConfirm}><p>Si cancelás ahora, se perderán los datos que completaste y no se registrará la gestión.</p><p>Podés continuar y revisar los datos antes de enviarla.</p></ConfirmationDialog>
 }

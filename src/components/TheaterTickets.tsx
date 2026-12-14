@@ -29,7 +29,7 @@ function TicketDialog({title,onClose,children}:{title:string;onClose:()=>void;ch
 export function TheaterGuestCancellation({booking,index,onClose,onConfirm}:{booking:TheaterBooking;index:number;onClose:()=>void;onConfirm:()=>void}){
  const guest=booking.guestDetails?.[index]
  const name=guest?[guest.firstName,guest.lastName].join(' '):'Acompañante '+(index+1)
- return <ConfirmationDialog title="¿Cancelar esta entrada?" label="Cancelar entrada" confirmLabel="Confirmar cancelación" cancelLabel="Conservar entrada" onClose={onClose} onConfirm={onConfirm}>
+ return <ConfirmationDialog title="¿Cancelar esta entrada?" label="Cancelar entrada" confirmLabel="Sí, quiero cancelar la entrada" cancelLabel="Conservar entrada" onClose={onClose} onConfirm={onConfirm}>
   <p>Estás por cancelar la entrada de <strong>{name}</strong>{guest?<> (DNI {guest.dni})</>:null} para <strong>{booking.title}</strong>.</p>
   <p>Esta acción no se puede deshacer. Su código QR quedará inhabilitado. Tu entrada y las demás entradas vigentes no se modificarán.</p>
  </ConfirmationDialog>

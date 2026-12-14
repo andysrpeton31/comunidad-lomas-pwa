@@ -14,4 +14,4 @@
 .confirmation-copy .confirmation-error{color:var(--kit-error)}
 .confirmation-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .confirmation-actions button{width:100%;min-height:48px;height:auto;padding:12px 8px;white-space:normal;overflow-wrap:anywhere;line-height:22px}
-.confirmation-actions .confirmation-danger-button{background:#fff;border-color:var(--kit-error);color:var(--kit-error)}
+.confirmation-actions .confirmation-danger-button{background:var(--kit-error);border-color:var(--kit-error);color:#fff}.confirmation-actions .confirmation-danger-button:hover,.confirmation-actions .confirmation-danger-button:active{background:var(--kit-error);border-color:var(--kit-error);color:#fff}
