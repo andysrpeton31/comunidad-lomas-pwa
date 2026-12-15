@@ -865,6 +865,10 @@ try{
   assert.equal(await page.locator('.home-header .home-internal-title').innerText(),'Asistencia')
   assert.equal(await page.locator('.home-assistance h1').count(),0)
   const assistant=page.locator('.assistant-chat')
+  const navAvatar=page.locator('.home-footer').getByRole('button',{name:'Asistencia',exact:true}).locator('img.home-nav-assistant-avatar')
+  await page.waitForFunction(()=>{const img=document.querySelector('.home-nav-assistant-avatar');return img?.complete&&img.naturalWidth>0})
+  assert.equal(await navAvatar.getAttribute('src'),await assistant.locator('.assistant-avatar img').getAttribute('src'))
+  assert.deepEqual(await navAvatar.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return [r.width,r.height,s.borderRadius,s.objectFit,s.filter]}),[28,28,'50%','cover','none'])
   await page.waitForFunction(()=>{const img=document.querySelector('.assistant-avatar img');return img?.complete&&img.naturalWidth>0})
   assert.ok(await assistant.locator('.assistant-avatar img').evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return Math.abs(r.width-48)<1&&Math.abs(r.height-48)<1&&s.borderRadius==='50%'&&s.objectFit==='cover'}))
 

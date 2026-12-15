@@ -123,3 +123,6 @@ button{touch-action:manipulation}
 .auth-created-frame .auth-account-success>.primary{margin-top:auto;flex:none}
 
 .home-screen .home-assistance.assistant-chat{padding-block-start:0}
+
+/* Mini Muni retains the original avatar artwork in both nav states. */
+.home-screen .home-footer>button>img.home-nav-assistant-avatar{width:28px;height:28px;flex:0 0 28px;border-radius:50%;object-fit:cover;object-position:center;filter:none}
