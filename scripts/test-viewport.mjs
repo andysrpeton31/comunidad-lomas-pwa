@@ -459,7 +459,7 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),1)
+  assert.equal(await devSheet.locator('.dev-release-item').count(),2)
   assert.deepEqual(await devSheet.locator('.dev-actions button').allTextContents().then(a=>a.map(v=>v.trim())),['Simular primer ingreso','Ir al Home de prueba','Simular notificación push'])
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()
