@@ -23,3 +23,8 @@ El build muestra su identificador de commit. En la versión publicada, el botón
 
 ## Pendientes técnicos
 Confirmar compilación y despliegue en GitHub Actions, generar y versionar package-lock.json, validar instalación en Android e iOS y acordar publicación de la versión estable con el equipo.
+
+
+## Dependencias reproducibles
+
+El `package-lock.json` forma parte del repositorio. Las compilaciones usan `npm ci` y no resuelven nuevas versiones automáticamente. Playwright también forma parte del lockfile. El job de inicialización solo crea el lockfile si todavía no existe, y valida su instalación antes de guardarlo. Para actualizar dependencias de manera intencional, regenerar el lockfile con Node 22.23.5, revisar el diff y ejecutar todas las pruebas. No eliminar el lockfile ni actualizar paquetes como parte de un cambio de interfaz. Si una dependencia deja de estar disponible, la compilación debe detenerse sin publicar una versión no validada.

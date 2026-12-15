@@ -11,7 +11,38 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  lock-dependencies:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.lock.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Resolve and persist dependency lock (first run only)
+        id: lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          npm install --package-lock-only --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          git commit -m 'Fijar árbol de dependencias npm reproducible'
+          git push origin HEAD:refs/heads/dev
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
+    needs: lock-dependencies
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -20,28 +51,31 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.lock-dependencies.outputs.revision }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - uses: actions/cache@v4
         with:
           path: ~/.npm
           key: npm-${{ runner.os }}-${{ hashFiles('package.json', 'package-lock.json') }}
-          restore-keys: npm-${{ runner.os }}-
       - name: Install dependencies
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+          test -f package-lock.json
+          npm ci --no-audit --no-fund
+          git diff --exit-code -- package.json package-lock.json
       - name: Build
         env:
           VITE_BASE_PATH: /comunidad-lomas-pwa/
         run: |
-          export VITE_BUILD_ID="${GITHUB_SHA:0:7}"
+          export VITE_BUILD_ID="$(git rev-parse --short=7 HEAD)"
           npm run build
       - name: Test viewport in Chromium
         env:
           TEST_WIDTH: ${{ matrix.width }}
         run: |
-          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
           CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
           if [ -z "$CHROMIUM_PATH" ]; then npx playwright install chromium --with-deps; fi
           CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-viewport.mjs
