@@ -1053,9 +1053,18 @@ try{
   }
   async function goStart(){await page.locator('.home-footer').getByRole('button',{name:'Inicio',exact:true}).click();await currentTab(0)}
   await openProcedure('Reserva de cancha de pádel')
+  async function checkEntryStatus(label){
+    const row=page.locator('.booking-entry-status:visible')
+    await row.waitFor()
+    assert.equal(await row.locator(':scope > *').count(),1,'Entry status contains only the chip')
+    assert.equal(await row.locator(':scope > .management-status').innerText(),label)
+    assert.ok(await row.evaluate(el=>{const chip=el.firstElementChild,r=el.getBoundingClientRect(),c=chip.getBoundingClientRect(),s=getComputedStyle(el),cs=getComputedStyle(chip);return Math.abs(c.left-r.left)<1&&Math.abs(c.height-32)<1&&c.width<r.width&&s.borderBottomWidth==='0px'&&s.paddingBottom==='0px'&&cs.marginLeft==='0px'&&cs.fontSize==='14px'}),'Status chip must be left aligned, content-sized, and without divider')
+  }
   await page.getByText('Turnos disponibles',{exact:true}).waitFor()
+  await checkEntryStatus('Turnos disponibles')
   await page.getByRole('button',{name:'DEV · Simular turnos agotados',exact:true}).click()
   await page.getByText('Turnos agotados',{exact:true}).waitFor()
+  await checkEntryStatus('Turnos agotados')
   assert.equal(await nextStep().count(),0)
   const padelNotice=page.getByRole('switch',{name:'Avisame cuando se habiliten'})
   await padelNotice.click()
@@ -1079,6 +1088,7 @@ try{
   await currentTab(0)
   await openProcedure('Reserva de cancha de pádel')
   await page.getByText('Ya tenés una reserva vigente',{exact:true}).waitFor()
+  await checkEntryStatus('Reserva vigente')
   assert.equal(await page.getByRole('button',{name:'Continuar',exact:true}).count(),0)
   await page.getByRole('button',{name:'Ver la gestión',exact:true}).click()
   await page.getByRole('button',{name:'Cancelar reserva',exact:true}).click()
@@ -1150,8 +1160,10 @@ try{
   await currentTab(0)
   await openProcedure('Cartelera teatral')
   await page.getByText('Obras disponibles',{exact:true}).waitFor()
+  await checkEntryStatus('Obras disponibles')
   await page.getByRole('button',{name:'DEV · Simular obras agotadas',exact:true}).click()
   await page.getByText('Obras agotadas',{exact:true}).waitFor()
+  await checkEntryStatus('Obras agotadas')
   await page.getByRole('button',{name:'DEV · Simular obras disponibles',exact:true}).click()
   await nextStep().click()
   const theaterSearch=page.locator('.theater-search')
