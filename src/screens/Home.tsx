@@ -20,7 +20,7 @@ const assets = import.meta.env.BASE_URL + 'home/'
 const categories = [
  ['doc','Documentación'],['health','Salud'],['payments','Pagos'],['sports','Actividades deportivas y recreativas'],['education','Educación y Empleo'],['community','Participación de la Comunidad'],['commerce','Comercios'],['consumer','Defensa al consumidor'],
 ] as const
-const nav = [['inicio','Inicio'],['tramites','Trámites'],['gestiones','Mis gestiones'],['asistencia','Asistencia']] as const
+const nav = [['inicio','Inicio'],['tramites','Trámites'],['gestiones','Mis gestiones'],['asistencia','Asistente']] as const
 // New artwork is bundled locally by Vite when the three WebP assets are present.
 const featuredArt=import.meta.glob<string>('../assets/featured/*.webp',{eager:true,query:'?url',import:'default'})
 const featuredNames:Record<string,string>={agenda:'agenda-comunidad',coffee:'recorrido-cafe',theater:'cartelera-teatral'}
@@ -79,7 +79,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
   const [assistantRequest,setAssistantRequest]=useState<{id:number;text:string}|null>(null)
   function hasCatalogMatch(value:string){return !!normalizeSearch(value)&&([...categories,['unclassified','Sin clasificar']] as const).some(([key,label])=>procedureItems[key].length>0&&(matchesSearch(value,label)||procedureItems[key].some(item=>matchesProcedure(value,item))))}
   function askAssistant(value:string){const text=value.trim();if(!text)return;setSearchFocused(false);setSuggestionIndex(-1);setAssistantRequest(old=>({id:(old?.id??0)+1,text}));showAssistance()}
-  function noResults(value:string){return <div className="search-no-results"><p role="status">No encontramos resultados para tu búsqueda.</p><p>Consultá a <button type="button" className="search-assistant-link" onPointerDown={e=>e.preventDefault()} onClick={()=>askAssistant(value)}>Mini Muni, nuestro asistente virtual</button>, o presioná Enter para ir a Asistencia.</p></div>}
+  function noResults(value:string){return <div className="search-no-results"><p role="status">No encontramos resultados para tu búsqueda.</p><p>Consultá a <button type="button" className="search-assistant-link" onPointerDown={e=>e.preventDefault()} onClick={()=>askAssistant(value)}>Mini Muni, nuestro asistente virtual</button>, o presioná Enter para ir a Asistente.</p></div>}
   const showSuggestions=searchFocused&&normalizeSearch(query).replace(/ /g,'').length>=3
   const [homeCategoriesExpanded,setHomeCategoriesExpanded]=useState(false)
   const [favorites,setFavorites]=useState(readFavorites)
@@ -196,7 +196,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
     }
   },[tab,bookingPage])
   useLayoutEffect(()=>{if(profileOpen)stageRef.current?.querySelector<HTMLElement>('[data-profile-view]')?.scrollTo({top:0,left:0,behavior:'instant'})},[profileOpen,profilePage])
-  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===TAB.tramites?'Trámites':tab===TAB.asistencia?'Asistencia':tab===TAB.gestiones?(['gestiones','detail','reportDetail','castrationDetail','castrationCancel','theaterDetail','theaterCancel','cancel'].includes(bookingPage)?'Mis gestiones':bookingPage.startsWith('report')?'Reportes vecinales':bookingPage.startsWith('castration')?'Castración animal':bookingPage.startsWith('theater')?'Cartelera teatral':'Reserva de pádel'):''
+  const internalTitle=agendaOpen?'Agenda de la Comunidad':profileOpen?'Perfil':tab===TAB.tramites?'Trámites':tab===TAB.asistencia?'Asistente':tab===TAB.gestiones?(['gestiones','detail','reportDetail','castrationDetail','castrationCancel','theaterDetail','theaterCancel','cancel'].includes(bookingPage)?'Mis gestiones':bookingPage.startsWith('report')?'Reportes vecinales':bookingPage.startsWith('castration')?'Castración animal':bookingPage.startsWith('theater')?'Cartelera teatral':'Reserva de pádel'):''
   const headerBack=!!desiredSide||agendaOpen||profileOpen||tab!==TAB.inicio
   const navNeutral=agendaOpen||profileOpen||(tab===TAB.gestiones&&!['gestiones','detail','reportDetail','castrationDetail','castrationCancel','theaterDetail','theaterCancel','cancel'].includes(bookingPage))
   function goBack(){
@@ -332,7 +332,7 @@ export function Home({firstName,onLogout,onDelete,onOpenDev,onCloseDev,devBuild,
           <section id="home-profile" className="home-tab-pane home-tab-profile" data-profile-view aria-label="Perfil" {...viewProps('profile')}>
             <Profile firstName={firstName} page={profilePage} onNavigate={showProfile} onLogout={onLogout} onDelete={onDelete} onOpenDev={onOpenDev} devBuild={devBuild} devUpdateAvailable={devUpdateAvailable} devOpen={devOpen}/>
           </section>
-          <section className="home-tab-pane" data-tab-index={TAB.asistencia} aria-label="Asistencia" {...viewProps(TAB.asistencia)}>
+          <section className="home-tab-pane" data-tab-index={TAB.asistencia} aria-label="Asistente" {...viewProps(TAB.asistencia)}>
             <AssistantChat searchRequest={assistantRequest} onProcedure={activateProcedure} onBrowse={()=>showProcedures()} onManagement={()=>showBooking('gestiones')}/>
           </section>
     </div>

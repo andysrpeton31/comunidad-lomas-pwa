@@ -69,7 +69,7 @@ try{
    assert.ok(result.shellBottom<=result.visibleBottom+1,label+': shell fits visible viewport')
    assert.deepEqual(result.edges.filter(e=>Math.abs(e.left-16)>1||Math.abs(e.right-16)>1),[],label+': measured edge distances '+JSON.stringify(result.edges))
    if(result.navbar){const n=result.navbar;assert.equal(n.icons.length,4);assert.ok(n.icons.every(([w,h])=>Math.abs(w-28)<=1&&Math.abs(h-28)<=1),label+': navbar icons');assert.ok(n.targets.every(h=>h>=48),label+': navbar touch targets');assert.ok(Math.abs(n.height-n.paddingBottom-56)<=1,label+': compact navbar '+JSON.stringify(n))}
-   if(result.labels.length){assert.deepEqual(result.labels.map(l=>l.text),['Inicio','Trámites','Mis gestiones','Asistencia'],label+': global navbar order');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
+   if(result.labels.length){assert.deepEqual(result.labels.map(l=>l.text),['Inicio','Trámites','Mis gestiones','Asistente'],label+': global navbar order');assert.ok(result.labels.every(l=>l.visible),label+': labels visible '+JSON.stringify(result.labels))}
    assert.deepEqual(result.topInsets.filter(el=>el.top!==(el.name.includes('assistant-chat')?0:16)),[],label+': 16px top inset matching Inicio')
    assert.deepEqual(result.gutters.filter(g=>(g.name.includes('home-push-panel-inner')&&g.left===0&&g.right===0)?false:g.left!==16||g.right!==16),[],label+': 16px screen gutters')
    // Simulate a horizontal touch outside intentional carousels.
@@ -859,13 +859,13 @@ try{
   await padelCancel.waitFor({state:'detached'})
   await page.getByRole('button',{name:'Historial',exact:true}).waitFor()
   assert.equal(await page.locator('.management-list-card:visible').count(),3)
-  await page.locator('.home-footer').getByRole('button',{name:'Asistencia',exact:true}).click()
+  await page.locator('.home-footer').getByRole('button',{name:'Asistente',exact:true}).click()
   await page.locator('[data-tab-index="3"][data-motion-role="current"]').waitFor()
-  await check(width+' Asistencia')
-  assert.equal(await page.locator('.home-header .home-internal-title').innerText(),'Asistencia')
+  await check(width+' Asistente')
+  assert.equal(await page.locator('.home-header .home-internal-title').innerText(),'Asistente')
   assert.equal(await page.locator('.home-assistance h1').count(),0)
   const assistant=page.locator('.assistant-chat')
-  const navAvatar=page.locator('.home-footer').getByRole('button',{name:'Asistencia',exact:true}).locator('img.home-nav-assistant-avatar')
+  const navAvatar=page.locator('.home-footer').getByRole('button',{name:'Asistente',exact:true}).locator('img.home-nav-assistant-avatar')
   await page.waitForFunction(()=>{const img=document.querySelector('.home-nav-assistant-avatar');return img?.complete&&img.naturalWidth>0})
   assert.equal(await navAvatar.getAttribute('src'),await assistant.locator('.assistant-avatar img').getAttribute('src'))
   assert.deepEqual(await navAvatar.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return [r.width,r.height,s.borderRadius,s.objectFit,s.filter]}),[28,28,'50%','cover','none'])
