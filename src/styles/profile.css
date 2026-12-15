@@ -4,12 +4,12 @@
 .profile-content>h1{font-size:var(--page-title-size);line-height:var(--page-title-line);font-weight:var(--page-title-weight)}
 .profile-main{min-height:calc(100dvh - var(--home-footer) - 160px)}
 .profile-section{display:flex;flex-direction:column;gap:16px}
-.profile-section h2{font-size:16px;line-height:1.25;font-weight:600;margin:0}
+.profile-section h2{font-size:16px;line-height:1.25;font-weight:700;margin:0}
 .profile-group{border:1px solid var(--primary);background:white;border-radius:16px;padding:4px 23px}
 .profile-row{border:0;border-bottom:1px solid #6fa0c5;background:white;display:flex;align-items:center;gap:12px;min-height:56px;width:100%;padding:12px 0;text-align:left;color:var(--primary);font-size:14px;line-height:1.3}
 .profile-row:last-child{border-bottom:0}
 .profile-row>span{flex:1}
-.profile-row-icon{font-size:23px;width:22px;text-align:center;font-weight:600;flex:none;line-height:1}
+.profile-row-icon{font-size:23px;width:22px;text-align:center;font-weight:500;flex:none;line-height:1}
 .profile-chevron{font-size:26px;line-height:1;flex:none}
 .profile-row.danger{color:#ff5265}
 .profile-delete-link{display:flex;align-items:center;gap:12px;border:0;background:none;color:#5ba8d5;padding:0;font-size:14px;align-self:flex-start;min-height:32px}
@@ -22,7 +22,7 @@
 .profile-fields{display:flex;flex-direction:column;gap:12px}
 .profile-field{gap:5px}
 .profile-field input,.profile-field select{height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;padding:0 24px;width:100%;min-width:0;background:white;color:var(--primary);font:inherit;font-size:var(--kit-field-font)}
-.profile-field input:read-only{background:#f3f7fc;color:var(--primary);font-weight:600}
+.profile-field input:read-only{background:#f3f7fc;color:var(--primary);font-weight:500}
 .profile-field input:not(:placeholder-shown),.profile-field select{background:#f3f7fc}
 .profile-field select{padding-right:12px}
 .profile-field .password-wrap input{padding-right:54px}
@@ -85,7 +85,7 @@
 .profile-main{background:var(--primary-50)}
 .account-cards{display:flex;flex-direction:column;gap:12px}
 .account-card{border:1px solid #e5f0f9;background:#fff;border-radius:16px;padding:16px;width:100%;text-align:left;color:var(--primary);display:flex;flex-direction:column;gap:8px;min-width:0}
-.account-card strong{font-size:16px;font-weight:600;line-height:1.3;display:flex;align-items:center;gap:8px}
+.account-card strong{font-size:16px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:8px}
 .account-card p,.account-card small,.account-shortcuts button>span:last-child{font-size:14px;color:#6d6d6d;line-height:1.25;font-weight:400;overflow-wrap:anywhere}
 .account-identity{flex-direction:row;justify-content:space-between;align-items:flex-start}
 .account-identity>div{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -112,7 +112,7 @@
 .account-shortcuts .account-card{min-height:85px;border:0;gap:8px;border-radius:16px}
 .account-shortcuts button>span:last-child{line-height:1.25}
 .account-card p{margin:0;line-height:1.15}
-.account-card strong{font-weight:600}
+.account-card strong{font-weight:700}
 .account-cgm{gap:12px}
 .account-link>.exploration-icon{flex:none}
 .profile-content .profile-bottom-actions{gap:8px}
@@ -158,7 +158,7 @@
 .account-new .account-cgm-map,.profile-content .account-cgm-map{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);align-items:stretch;gap:0;padding:0;border-radius:16px;background:#fff;overflow:hidden;min-height:144px}
 .account-cgm-copy{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:16px 8px 16px 16px}
 .account-cgm-copy h2{font-size:18px;line-height:24px;font-weight:700;color:var(--primary);margin:0}
-.profile-content .account-cgm-copy strong{font-size:16px;line-height:20px;font-weight:600}
+.profile-content .account-cgm-copy strong{font-size:16px;line-height:20px;font-weight:700}
 .profile-content .account-cgm-copy p{font-size:14px;line-height:20px;margin:0;color:#555;overflow-wrap:normal}
 .account-cgm-preview{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--primary-100)}
 .account-cgm-map-link{position:absolute;inset:0;display:block;overflow:hidden;text-decoration:none;color:var(--primary)}

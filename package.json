@@ -17,7 +17,6 @@
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@fontsource-variable/montserrat": "5.2.8",
     "@material-symbols/svg-400": "0.47.5",
     "qrcode.react": "4.2.0"
   },

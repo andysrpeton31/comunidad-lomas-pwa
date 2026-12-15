@@ -5,7 +5,7 @@ import { resolve, extname } from 'node:path'
 import { chromium } from 'playwright'
 const base='/comunidad-lomas-pwa/'
 const root=resolve('dist')
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.ttf':'font/ttf','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
 const server=createServer(async(req,res)=>{
  try{
   const path=new URL(req.url,'http://localhost').pathname
@@ -39,7 +39,17 @@ try{
   await page.route('https://www.google.com/maps/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<html><body>Mapa de prueba</body></html>'}))
   await page.route('https://tile.openstreetmap.org/**',route=>route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e5e5e5"/></svg>'}))
   const cdp=await context.newCDPSession(page)
+  async function checkGotham(){
+   const fonts=await page.evaluate(async()=>{
+    const faces=await Promise.all([400,500,700].map(async weight=>{const loaded=await document.fonts.load(weight+' 16px Gotham','Comunidad Lomas áéíóú ñ');return {weight,loaded:loaded.some(f=>f.family.replace(/["']/g,'')==='Gotham'&&f.status==='loaded'&&f.weight===String(weight))}}))
+    return {family:getComputedStyle(document.documentElement).fontFamily,faces}
+   })
+   assert.ok(fonts.family.startsWith('Gotham'),'Gotham is the primary UI family')
+   assert.ok(fonts.faces.every(f=>f.loaded),'All three Gotham files must load: '+JSON.stringify(fonts))
+  }
+  let fontVerified=false
   async function check(label){
+   if(!fontVerified){await checkGotham();fontVerified=true}
    await page.waitForTimeout(360)
    const result=await page.evaluate(()=>{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)

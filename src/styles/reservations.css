@@ -7,7 +7,7 @@
 .booking-icon{display:block;object-fit:contain;flex:none}
 .booking-notice{align-items:center;font-weight:500}
 .booking-categories{display:flex;flex-direction:column;gap:12px}
-.booking-categories button{display:flex;align-items:center;gap:14px;min-height:84px;border:1px solid var(--primary);border-radius:16px;background:var(--primary-50);padding:16px;color:var(--primary);font-size:16px;font-weight:600;text-align:left}
+.booking-categories button{display:flex;align-items:center;gap:14px;min-height:84px;border:1px solid var(--primary);border-radius:16px;background:var(--primary-50);padding:16px;color:var(--primary);font-size:16px;font-weight:500;text-align:left}
 .booking-categories button>span{flex:1}
 .booking-content .profile-section h2{color:var(--primary);font-size:16px;font-weight:500}
 .booking-content .profile-row:disabled{opacity:.4}
@@ -18,7 +18,7 @@
 .booking-stack h2{color:var(--primary)}
 .booking-choice{display:flex;flex-direction:column;gap:24px}
 .booking-select{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;background:white;color:var(--primary-400);padding:0 12px 0 24px;text-align:left;font-size:var(--kit-field-font)}
-.booking-select.chosen{border-width:2px;background:var(--primary-50);color:var(--primary);font-weight:600}
+.booking-select.chosen{border-width:2px;background:var(--primary-50);color:var(--primary);font-weight:500}
 .booking-select:disabled,.booking-choice:has(.booking-select:disabled) .field>span{opacity:.45}
 .booking-options{display:flex;flex-direction:column;gap:0;border:1px solid var(--primary);border-radius:16px;background:var(--primary-50);padding:10px 23px}
 .booking-options button{border:0;background:none;color:var(--primary);text-align:left;font-size:14px;padding:10px 0;min-height:40px}
@@ -27,7 +27,7 @@
 .booking-days,.booking-slot-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;text-align:center}
 .booking-days{padding-bottom:18px;color:#111}
 .booking-days>div{display:flex;flex-direction:column;gap:8px}
-.booking-days strong,.booking-days span{font-size:16px;font-weight:600;text-transform:capitalize}
+.booking-days strong,.booking-days span{font-size:16px;font-weight:500;text-transform:capitalize}
 .booking-days span{color:#888}
 .booking-slots{max-height:288px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#777 #ededed;display:flex;flex-direction:column;gap:14px;padding-right:3px}
 .booking-slot-row button{justify-self:center;border:0;background:#e5f0f9;border-radius:24px;color:var(--primary);font-size:14px;min-width:64px;min-height:34px;padding:5px 8px}
@@ -40,7 +40,7 @@
 .booking-summary{border:1px solid #dbdbdb;border-radius:16px;padding:4px 16px;color:#6d6d6d}
 .booking-summary>div{display:flex;align-items:center;gap:8px;min-height:49px;border-bottom:1px solid #dbdbdb;padding:10px 0;font-size:14px}
 .booking-summary>div:last-child{border-bottom:0}
-.booking-summary strong{font-size:16px;font-weight:600;text-align:right;margin-left:auto}
+.booking-summary strong{font-size:16px;font-weight:700;text-align:right;margin-left:auto}
 .booking-success h2{color:#21bf5b;font-size:24px}
 .booking-success p{font-size:14px;color:#3d3d3d;line-height:1.25}
 .booking-demo-link{border:0;background:none;color:#6d6d6d;font-size:11px;align-self:flex-start;padding:4px 0;text-decoration:underline}
@@ -48,7 +48,7 @@
 .booking-management{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--primary);border-radius:16px;padding:16px;color:var(--primary);background:white;text-align:left;gap:8px}
 .booking-management>div,.booking-detail-head{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .booking-management small{color:#6d6d6d;font-size:12px}
-.booking-status{background:#effaf2;color:#187f3a;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:600}
+.booking-status{background:#effaf2;color:#187f3a;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:500}
 .booking-status.cancelled{background:#f1f1f1;color:#777}
 @media(max-width:350px){.booking-content{padding-inline:20px}.booking-slot-row button{min-width:52px;font-size:12px}.booking-summary strong{font-size:14px}}
 
@@ -82,7 +82,7 @@
 
 /* Exploraciones — reference screen cards, player choice, receipt */
 .booking-categories{gap:8px;margin-top:0}
-.booking-categories button{min-height:176px;gap:8px;text-align:center;font-size:16px;font-weight:600}
+.booking-categories button{min-height:176px;gap:8px;text-align:center;font-size:16px;font-weight:500}
 .booking-categories button:disabled{background:#f5f5f5;border-color:#ccc;color:#888;opacity:1;cursor:not-allowed}
 .booking-sport-grid,.booking-game-grid{margin-top:12px}
 .booking-category-intro{margin-top:-20px;margin-bottom:-8px;font-size:14px!important;line-height:1.2!important}
@@ -92,7 +92,7 @@
 .booking-date-grid,.booking-hour-grid{margin-top:12px}
 .booking-date-section .booking-legend{margin-top:12px}
 .booking-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.booking-game-grid button{min-height:128px;border-radius:16px;border:1px solid var(--primary);background:var(--primary-50);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;font-weight:600}
+.booking-game-grid button{min-height:128px;border-radius:16px;border:1px solid var(--primary);background:var(--primary-50);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;font-weight:500}
 .booking-game-grid strong{font-size:48px;line-height:1;font-weight:700}
 .booking-game-grid span{font-size:16px}
 .booking-game-grid .selected{color:#fff;background:var(--primary)}
@@ -139,7 +139,7 @@
 .management-location h2{display:flex;align-items:center;gap:8px;font-size:16px}
 .management-location p,.management-report p{font-size:16px;line-height:1.35}
 .management-report p{white-space:pre-wrap;overflow-wrap:anywhere}
-.management-location a{font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:6px}
+.management-location a{font-size:14px;font-weight:500;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:6px}
 .management-location a .management-icon{width:16px;height:16px}
 .management-list-card{gap:12px}
 .management-list-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;min-width:0}
@@ -179,9 +179,9 @@
 .report-verified h2{font-size:16px;line-height:24px;font-weight:500;color:var(--primary);margin:0}
 .report-flow .report-location{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);padding:0;gap:0;overflow:hidden;min-height:144px;border-radius:16px}
 .report-location-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:16px 8px 16px 16px;gap:8px;min-width:0}
-.report-location-copy strong{font-size:16px;line-height:20px;font-weight:600;color:var(--primary);overflow-wrap:anywhere}
+.report-location-copy strong{font-size:16px;line-height:20px;font-weight:700;color:var(--primary);overflow-wrap:anywhere}
 .report-location-copy p{font-size:14px;line-height:20px;margin:0;color:#555}
-.report-location-change{background:transparent;border:0;padding:0;color:var(--primary);text-decoration:underline;font-size:14px;font-weight:600;min-height:32px}
+.report-location-change{background:transparent;border:0;padding:0;color:var(--primary);text-decoration:underline;font-size:14px;font-weight:500;min-height:32px}
 .report-location-preview{position:relative;overflow:hidden;background:var(--primary-100);display:block;min-width:0}
 .report-map-reference{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .report-map-label{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.9);color:#444;font-size:9px;padding:2px 4px;line-height:12px}
@@ -243,7 +243,7 @@
 .booking-entry-subtitle{margin-top:-20px;line-height:24px!important}.booking-entry-status{display:flex;align-items:center;justify-content:flex-start;min-width:0}.booking-entry-status .management-status{margin-left:0;flex:0 0 auto;max-width:100%;box-sizing:border-box;padding:6px 12px;font-size:14px;line-height:20px;white-space:normal;text-align:center}.booking-entry-status .status-pending{background:#fff9df;color:#a65f00}.booking-content .booking-entry-status~.booking-stack h2{font-size:18px;color:#3d3d3d}.booking-content .booking-entry-status~.booking-stack .booking-copy p{line-height:24px}
 
 /* Cartelera teatral: reusa los controles de turnos, tarjetas y tokens globales. */
-.theater-content .theater-intro{display:grid;gap:4px}.theater-content .theater-intro h1{margin:0}.theater-content .theater-intro p{line-height:24px}.theater-search{display:grid;gap:12px}.theater-list{display:grid;gap:16px}.theater-card{border:1px solid #dbdbdb;border-radius:16px;padding:16px;display:grid;gap:12px;color:#3d3d3d}.theater-card h2{color:var(--primary);font-size:20px}.theater-card .management-status{margin-left:0;justify-self:start}.theater-card .agenda-link{justify-self:start}.theater-guest-options{display:grid;gap:16px}.theater-guest-options label{display:flex;align-items:center;gap:12px;color:#3d3d3d}.theater-guest-options input{accent-color:var(--primary);width:18px;height:18px}.theater-content details{border:1px solid #dbdbdb;border-radius:12px;padding:16px;color:var(--primary)}.theater-content details summary{cursor:pointer}.theater-content details p{margin-top:12px}.theater-content .theater-demo{color:#6d6d6d;font-size:12px;line-height:18px}.theater-content .theater-link{color:var(--primary);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.theater-content .theater-venue{border:1px solid #dbdbdb;border-radius:16px;padding:16px;display:grid;gap:8px}.theater-content .theater-venue h2{font-size:18px;color:var(--primary)}
+.theater-content .theater-intro{display:grid;gap:4px}.theater-content .theater-intro h1{margin:0}.theater-content .theater-intro p{line-height:24px}.theater-search{display:grid;gap:12px}.theater-list{display:grid;gap:16px}.theater-card{border:1px solid #dbdbdb;border-radius:16px;padding:16px;display:grid;gap:12px;color:#3d3d3d}.theater-card h2{color:var(--primary);font-size:20px}.theater-card .management-status{margin-left:0;justify-self:start}.theater-card .agenda-link{justify-self:start}.theater-guest-options{display:grid;gap:16px}.theater-guest-options label{display:flex;align-items:center;gap:12px;color:#3d3d3d}.theater-guest-options input{accent-color:var(--primary);width:18px;height:18px}.theater-content details{border:1px solid #dbdbdb;border-radius:12px;padding:16px;color:var(--primary)}.theater-content details summary{cursor:pointer}.theater-content details p{margin-top:12px}.theater-content .theater-demo{color:#6d6d6d;font-size:12px;line-height:18px}.theater-content .theater-link{color:var(--primary);font-weight:500;text-decoration:none;overflow-wrap:anywhere}.theater-content .theater-venue{border:1px solid #dbdbdb;border-radius:16px;padding:16px;display:grid;gap:8px}.theater-content .theater-venue h2{font-size:18px;color:var(--primary)}
 
 /* Entradas: misma tarjeta de resumen y ubicación compartida que las demás gestiones. */
 .theater-guests-summary{gap:16px;box-sizing:border-box}
@@ -257,7 +257,7 @@
 /* Mis gestiones: one sticky strip; list continues to use the page's existing scroll container. */
 .management-tabs{position:sticky;top:0;z-index:5;flex:none;background:#fff;padding-top:var(--screen-top);margin-top:calc(-1 * var(--screen-top))}
 .management-list-card{gap:12px}
-.management-list-card .management-preview-highlight{margin:0;font-size:16px;line-height:22px;font-weight:600;color:#3d3d3d;overflow-wrap:anywhere}
+.management-list-card .management-preview-highlight{margin:0;font-size:16px;line-height:22px;font-weight:700;color:#3d3d3d;overflow-wrap:anywhere}
 .management-preview-meta{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
 .management-preview-meta>div{display:flex;align-items:flex-start;gap:8px;color:#555;font-size:14px;line-height:20px;min-width:0}
 .management-preview-meta>div>span{min-width:0;overflow-wrap:anywhere}
@@ -265,7 +265,7 @@
 .management-detail-heading{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .management-detail-heading h2{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
 .management-detail-heading .management-status{margin-left:0}
-.management-state-chip{font-size:14px;font-weight:600;min-height:28px;line-height:20px;padding:4px 10px;max-width:100%}
+.management-state-chip{font-size:14px;font-weight:500;min-height:28px;line-height:20px;padding:4px 10px;max-width:100%}
 .management-state-chip.status-active,.management-state-chip.status-resolved{background:#e8f6ec;color:#18723d}
 .management-state-chip.status-registered{background:#e4efff;color:#1856a3}
 .management-state-chip.status-pending{background:#fff4d6;color:#855800}
@@ -278,12 +278,12 @@
 .theater-work-status{display:flex;justify-content:flex-start}
 .theater-content .theater-work-section h2,.theater-content .management-location-section h2{color:var(--primary);font-size:18px;line-height:24px;font-weight:700}
 .theater-content .theater-intro p,.theater-work-section strong,.theater-work-section p,.theater-work-section .agenda-meta{color:#3d3d3d}
-.theater-work-section strong{font-size:16px;font-weight:600}
+.theater-work-section strong{font-size:16px;font-weight:700}
 .theater-content .theater-guest-options{gap:12px}
 .theater-seat-icons{display:flex;justify-content:center;align-items:center;gap:0;max-width:100%;min-height:48px}
 .castration-option-grid .theater-seat-icons .material-icon{width:24px;height:24px;flex:0 1 24px;min-width:0}
 .theater-guest-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.theater-cancel-guest{align-self:flex-start;justify-self:start;background:none;border:0;padding:8px 0;min-height:44px;color:var(--kit-error);font-size:14px;font-weight:600;text-decoration:underline}
+.theater-cancel-guest{align-self:flex-start;justify-self:start;background:none;border:0;padding:8px 0;min-height:44px;color:var(--kit-error);font-size:14px;font-weight:500;text-decoration:underline}
 
 /* Theater tickets: separate, locally generated QR viewer and deliberate cancellation. */
 .theater-open-tickets{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;flex:none}
@@ -300,14 +300,14 @@
 .theater-ticket-main::-webkit-scrollbar,.theater-ticket-rail::-webkit-scrollbar{display:none}
 .theater-ticket-intro{display:grid;gap:8px;text-align:center;padding:0 24px 4px}
 .theater-ticket-intro h3{color:var(--primary);font-size:24px;font-weight:700;line-height:32px;margin:0;overflow-wrap:anywhere}
-.theater-ticket-intro p{margin:0;color:#3d3d3d;font-size:18px;font-weight:600;line-height:22px}
+.theater-ticket-intro p{margin:0;color:#3d3d3d;font-size:18px;font-weight:500;line-height:22px}
 .theater-ticket-intro p:last-child{color:#6d6d6d;font-size:16px;font-weight:400;line-height:22px}
 .theater-ticket-instruction{margin:0;color:#3d3d3d;font-size:14px;line-height:20px;text-align:center;padding:0 24px}
-.theater-ticket-counter{text-align:center;color:var(--primary);font-weight:600;font-size:16px;line-height:20px}
+.theater-ticket-counter{text-align:center;color:var(--primary);font-weight:500;font-size:16px;line-height:20px}
 .theater-ticket-rail{display:flex;flex:none;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 .theater-qr-slide{flex:0 0 100%;min-width:0;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 24px;display:flex;align-items:flex-start}
 .theater-qr-card{background:#fff;border:1px solid #d1d1d1;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;min-width:0;text-align:center}
-.theater-qr-role{font-size:12px;font-weight:600;color:var(--primary);line-height:17px}
+.theater-qr-role{font-size:12px;font-weight:500;color:var(--primary);line-height:17px}
 .theater-qr-card h3{margin:0;font-size:16px;font-weight:700;line-height:22px;overflow-wrap:anywhere;max-width:100%;color:#3d3d3d}
 .theater-qr-card p{margin:0;font-size:14px;line-height:18px;color:#6d6d6d}
 .theater-qr-image{width:min(100%,190px);aspect-ratio:1;max-width:100%;background:#fff}
@@ -330,7 +330,7 @@
 .theater-artwork-card{width:100%;aspect-ratio:350 / 154}
 .theater-artwork-detail{width:100%;aspect-ratio:352 / 198;border-radius:16px}
 .theater-date-badge{position:absolute;left:16px;bottom:16px;width:74px;height:79px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:8px;background:#fff;color:#3d3d3d}
-.theater-date-badge strong{font-size:34px;font-weight:800;line-height:36px}
+.theater-date-badge strong{font-size:34px;font-weight:700;line-height:36px}
 .theater-date-badge span{font-size:18px;font-weight:700;line-height:22px;color:#ef284c}
 .theater-gallery{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;min-width:0;max-width:100%;touch-action:pan-x pan-y pinch-zoom}
 .theater-gallery::-webkit-scrollbar{display:none}
@@ -346,9 +346,9 @@
 .theater-guests-summary .theater-guest-summary-row:first-child{border-top:0;padding-top:0}
 
 /* Destructive links in management details: same visual style as guest cancellation. */
-.booking-actions .booking-cancel-link{align-self:center;min-height:44px;margin-top:16px;width:auto;padding:8px 16px;background:transparent;border:0;color:var(--kit-error);text-decoration:underline;font-size:14px;font-weight:600;box-shadow:none}
+.booking-actions .booking-cancel-link{align-self:center;min-height:44px;margin-top:16px;width:auto;padding:8px 16px;background:transparent;border:0;color:var(--kit-error);text-decoration:underline;font-size:14px;font-weight:500;box-shadow:none}
 .booking-actions .booking-cancel-link:focus-visible{outline:2px solid var(--kit-error);outline-offset:2px}
 
 .management-list-title .management-status{flex:0 0 auto;margin-left:0;align-self:flex-start}
 
-.participant-actions{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:nowrap;min-width:0}.participant-actions>button{flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:8px 0;white-space:nowrap;text-align:left;line-height:20px;align-self:center}.participant-edit{background:none;border:0;padding:8px 0;min-height:44px;color:var(--primary);font-size:14px;font-weight:600;text-decoration:underline}.participant-edit-sheet>h2{font-size:20px;line-height:28px;font-weight:700;color:var(--primary);margin:0;outline:none}.participant-edit-form{min-width:0}.participant-edit-form .confirmation-actions{margin-top:0}.participant-edit-form [role=alert]{color:var(--kit-error);font-size:14px}
+.participant-actions{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:nowrap;min-width:0}.participant-actions>button{flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:8px 0;white-space:nowrap;text-align:left;line-height:20px;align-self:center}.participant-edit{background:none;border:0;padding:8px 0;min-height:44px;color:var(--primary);font-size:14px;font-weight:500;text-decoration:underline}.participant-edit-sheet>h2{font-size:20px;line-height:28px;font-weight:700;color:var(--primary);margin:0;outline:none}.participant-edit-form{min-width:0}.participant-edit-form .confirmation-actions{margin-top:0}.participant-edit-form [role=alert]{color:var(--kit-error);font-size:14px}

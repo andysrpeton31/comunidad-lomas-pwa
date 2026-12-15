@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
-/* Figma design tokens. Montserrat Variable is the approved provisional substitute for Gotham. */
-:root{--font-family:'Montserrat Variable',Montserrat,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--red-600:#dc2626;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:16px}
+/* Gotham classic: three static faces, shared throughout the product. */
+@font-face{font-family:Gotham;src:url('../assets/fonts/GOTHAM-BOOK.TTF') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Gotham;src:url('../assets/fonts/GOTHAM-MEDIUM.TTF') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:Gotham;src:url('../assets/fonts/GOTHAM-BOLD.TTF') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+:root{--font-family:Gotham,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font-family);color:#236999;background:#e8ebef;font-synthesis:none;--primary:#236999;--red-600:#dc2626;--primary-100:#e5f0f9;--primary-50:#f3f7fc;--primary-400:#5ba8d5;--white:#fff;--text:#25465a;--radius:16px;--space:16px}
 /* Suppress the browser's native rectangular touch flash; keep keyboard focus indicators. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body,#root{margin:0;width:100%;max-width:100%;min-width:0;overflow-x:clip;overscroll-behavior-x:none}
@@ -22,11 +25,11 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .onboard-body{width:100%;max-width:342px;display:flex;flex-direction:column;align-items:center;gap:24px}
 .auth-logo{width:243px;align-self:center}
 .onboard-copy{background:transparent;border:0;color:#fff;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;text-align:left;width:100%;padding:24px 10px 0;font-size:clamp(36px,13.5vw,58px);line-height:1.035;min-height:clamp(240px,42vh,324px);letter-spacing:-1.5px}
-.onboard-copy strong{font-weight:900}
+.onboard-copy strong{font-weight:700}
 /* Every slide occupies the same grid cell. Hidden slides still contribute to its intrinsic height, so the tallest text determines the shared slot at each viewport width. */
 .onboard-copy-page{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;visibility:hidden;pointer-events:none}
 .onboard-copy-page.active{visibility:visible}
-.onboard-copy-light{font-weight:300}
+.onboard-copy-light{font-weight:400}
 .dots{display:flex;align-items:center;gap:5px;height:30px}
 .dots button{width:10px;height:10px;border:0;border-radius:100px;padding:0;background:#fff;position:relative}
 .dots button:after{content:"";position:absolute;inset:-9px -2px}
@@ -39,7 +42,7 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .auth-municipio{width:286px;align-self:center;margin-top:24px}
 .entry-actions,.auth-form{display:flex;flex-direction:column;gap:18px}
 .entry-actions{gap:24px;padding:24px 0}
-.primary,.secondary{min-height:56px;width:100%;border-radius:var(--radius);padding:12px 20px;font-size:16px;font-weight:600}
+.primary,.secondary{min-height:56px;width:100%;border-radius:var(--radius);padding:12px 20px;font-size:16px;font-weight:500}
 .primary{color:white;background:var(--primary);border:1px solid var(--primary);box-shadow:0 12px 24px -12px #23699980}
 .primary:disabled{background:#d1d1d1;border-color:#b0b0b0;box-shadow:none;color:#fff}
 .secondary{color:var(--primary);background:transparent;border:1px solid var(--primary)}
@@ -62,7 +65,7 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .message>span{font-size:20px;line-height:1;flex:none}
 .message.error{background:#fff1f0;color:#a92222}
 .demo-fill{font-size:12px;color:#65788a}
-.step{font-size:13px;font-weight:600;color:#65788a}
+.step{font-size:13px;font-weight:500;color:#65788a}
 .otp{text-align:center;letter-spacing:.45em;font-size:22px!important}
 .password-rules{list-style:none;margin:0;padding:0;color:#6c7a89;display:grid;gap:6px;font-size:13px}
 .password-rules .valid{color:#217a4b}
@@ -152,7 +155,7 @@ p{font-size:14px;line-height:1.55;margin:0;color:var(--text)}
 .created-logo{width:141px}
 .account-created-hero h1{align-self:flex-start;font-size:28px;line-height:2.45;margin:48px 0 0;z-index:1;color:white}
 .account-created-hero h1 strong,.account-created-hero h1 span{display:block}
-.account-created-hero h1 span{font-weight:300}
+.account-created-hero h1 span{font-weight:400}
 .created-mascot{position:absolute;width:min(54%,215px);right:24px;bottom:96px;height:auto;object-fit:contain}
 .account-created-hero .loader{margin-top:auto}
 .created-actions{padding:24px}
@@ -213,7 +216,7 @@ img{max-width:100%}
 
 /* Splash: only the existing white brand, with compact build at bottom. */
 .splash{position:relative;box-sizing:border-box;gap:0}
-.splash-version{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:white;font-size:14px;font-weight:600;line-height:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.splash-version{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:white;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 
 .dev-sheet>.dev-credentials{flex:none;margin-bottom:8px}
 .dev-detail-toggle{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 0;border:0;background:none;color:var(--primary);font-size:14px;font-weight:500;text-align:left}

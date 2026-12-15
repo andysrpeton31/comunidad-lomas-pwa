@@ -19,7 +19,7 @@
 .agenda-tags{display:flex;flex-wrap:wrap;gap:6px}
 .agenda-tags span{border-radius:20px;background:#e4efff;color:#0878ff;padding:5px 10px;font-size:14px;line-height:20px}
 .agenda-tags .tag-purple{background:#f1e5ff;color:#995ae0}.agenda-tags .tag-registration{background:#fff5d7;color:#bd8700}
-.agenda-link,.agenda-all{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:16px;font-weight:600;border:0;background:none;text-decoration:none;text-align:left;padding:0;min-width:0}
+.agenda-link,.agenda-all{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:16px;font-weight:500;border:0;background:none;text-decoration:none;text-align:left;padding:0;min-width:0}
 .agenda-link .agenda-icon{width:24px;height:24px}
 .agenda-all{font-size:16px;min-height:40px}.agenda-all span{flex:1}
 .agenda-coffee{display:block;width:100%;border-radius:12px;overflow:hidden}.agenda-coffee img{display:block;width:100%;height:auto}
@@ -91,7 +91,7 @@
 .agenda-registration{display:flex;flex-direction:column;gap:8px}
 .agenda-registration p{font-size:16px;line-height:24px;color:#555;white-space:pre-line;margin:0}
 .agenda-registration .primary{border-radius:16px;min-height:56px}
-.agenda-sort{border:0;background:transparent;min-height:44px;padding:0;font-weight:600;gap:8px}
+.agenda-sort{border:0;background:transparent;min-height:44px;padding:0;font-weight:500;gap:8px}
 .agenda-coffee p{font-size:16px;line-height:24px;margin:8px 0;color:#666}
 
 .agenda-filter-scroll{margin-right:-12px;padding-right:12px;scrollbar-width:thin;scrollbar-color:#c7c7c7 transparent}

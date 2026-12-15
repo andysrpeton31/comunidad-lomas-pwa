@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './screens/App'
-import '@fontsource-variable/montserrat'
 import './styles/global.css'
 import './styles/ui-kit.css'
 import './styles/viewport.css'
