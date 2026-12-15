@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Mini Muni · Avatar actualizado',description:'Nuevo encuadre del avatar de Mini Muni en la navegación inferior y el encabezado del asistente.'}] as const
+export const releaseNotes=[{title:'Buscadores · Nuevo estado sin coincidencias',description:'Inicio y Trámites muestran el avatar de Mini Muni, un mensaje centrado y la acción Preguntarle a Mini Muni en formato link. Enter conserva la derivación automática al asistente.'}] as const

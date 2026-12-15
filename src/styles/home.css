@@ -508,4 +508,11 @@
 @media(max-width:350px){.assistant-compose small{font-size:10px}}
 
 /* Search fallback: shared between Inicio and Trámites. */
-.search-no-results{min-width:0;width:100%;box-sizing:border-box;border-radius:16px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px;color:#3d3d3d;font-size:14px;line-height:20px;overflow-wrap:anywhere}.search-no-results p{margin:0;font-size:14px;line-height:20px;color:#3d3d3d}.search-assistant-link{display:inline;border:0;background:none;padding:0;color:var(--primary);font:inherit;font-weight:600;text-decoration:underline;text-align:left;cursor:pointer}.search-assistant-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.search-no-results{min-width:0;width:100%;box-sizing:border-box;border-radius:16px;background:#fff;padding:16px;display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#3d3d3d;overflow-wrap:anywhere}
+.search-no-results .search-empty-avatar{display:block;flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:center;margin-bottom:4px}
+.search-no-results .search-empty-title{margin:0;font-size:18px;line-height:24px;font-weight:700;color:#3d3d3d}
+.search-no-results .search-empty-description{margin:0;max-width:336px;font-size:14px;line-height:20px;color:#6d6d6d}
+.search-no-results .search-assistant-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;border:0;background:transparent;padding:8px 0;color:var(--primary);font-family:inherit;font-size:16px;line-height:24px;font-weight:600;text-decoration:underline;text-align:center;cursor:pointer}
+.search-no-results .search-assistant-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.home-suggestions:has(>.search-no-results){max-height:none;overflow:visible}
+.home-procedures .search-no-results{padding-top:8px}

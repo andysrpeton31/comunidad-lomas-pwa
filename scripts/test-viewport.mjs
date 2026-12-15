@@ -296,6 +296,8 @@ try{
   const assistantPane=page.locator('[data-tab-index="3"][data-motion-role="current"]')
   await homeSearch.fill(unknown)
   await page.locator('.home-search-wrapper .search-assistant-link').waitFor()
+  const verifySearchEmpty=async (scope)=>{const empty=scope.locator('.search-no-results');await empty.waitFor();assert.equal(await empty.getByRole('status').innerText(),'No encontramos coincidencias');const action=empty.getByRole('button',{name:'Preguntarle a Mini Muni',exact:true});await action.waitFor();assert.deepEqual(await action.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.textDecorationLine,s.textAlign]}),['rgba(0, 0, 0, 0)','0px','underline','center']);const avatar=empty.locator('.search-empty-avatar');await avatar.evaluate(el=>el.decode());assert.deepEqual(await avatar.evaluate(el=>{const r=el.getBoundingClientRect();return [r.width,r.height,el.naturalWidth,el.naturalHeight]}),[60,60,96,96]);assert.equal(await avatar.getAttribute('src'),await page.locator('.home-nav-assistant-avatar').getAttribute('src'));assert.ok(await empty.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Empty state must fit the viewport')}
+  await verifySearchEmpty(page.locator('.home-search-wrapper'))
   await homeSearch.press('Enter')
   await assistantPane.waitFor()
   await assistantPane.locator('.assistant-user').getByText(unknown,{exact:true}).waitFor()
@@ -312,6 +314,7 @@ try{
   const fallbackSearch=searchPane.getByRole('searchbox',{name:'Buscar trámites'})
   await fallbackSearch.fill(unknown)
   await searchPane.locator('.search-assistant-link').waitFor()
+  await verifySearchEmpty(searchPane)
   await fallbackSearch.press('Enter')
   await assistantPane.waitFor()
   await assistantPane.locator('.assistant-user').getByText(unknown,{exact:true}).waitFor()
