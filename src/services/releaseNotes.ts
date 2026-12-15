@@ -1,2 +1,1 @@
-// Only changes in the current release.
-export const releaseNotes=[{title:'Mis gestiones · Títulos y acciones',description:'Acciones de eliminar y modificar alineadas a la izquierda con separación de 16 px. El título principal de cada detalle muestra el nombre del trámite, conservando Mis gestiones en el encabezado de navegación.'}] as const
+export const releaseNotes=[{title:'Buscadores · Asistencia sin coincidencias',description:'Inicio y Trámites muestran un enlace a Mini Muni cuando no hay coincidencias. Enter lleva la consulta al asistente; las búsquedas con resultados mantienen el catálogo y el texto ingresado.'}] as const

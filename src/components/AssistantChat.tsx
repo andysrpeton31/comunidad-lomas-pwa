@@ -33,7 +33,7 @@ function reply(input:string,last:Procedure[]):Message{
  return {role:'bot',text:'No encontré un trámite relacionado. Probá con el nombre del trámite o contame qué necesitás hacer.',choices:['Quiero sacar un turno','Buscar trámites']}
 }
 type Recognition={lang:string;interimResults:boolean;onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;onerror:(()=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void;abort:()=>void}
-export function AssistantChat({onProcedure,onBrowse,onManagement}:{onProcedure:(title:string)=>void;onBrowse:()=>void;onManagement:()=>void}){
+export function AssistantChat({onProcedure,onBrowse,onManagement,searchRequest}:{searchRequest?:{id:number;text:string}|null;onProcedure:(title:string)=>void;onBrowse:()=>void;onManagement:()=>void}){
  const [messages,setMessages]=useState<Message[]>([welcome])
  const [draft,setDraft]=useState('')
  const [listening,setListening]=useState(false)
@@ -44,6 +44,8 @@ export function AssistantChat({onProcedure,onBrowse,onManagement}:{onProcedure:(
  const input=useRef<HTMLInputElement>(null)
  const recognition=useRef<Recognition|null>(null)
  const last=useRef<Procedure[]>([])
+ const consumedRequest=useRef(0)
+ useEffect(()=>{if(searchRequest&&searchRequest.id!==consumedRequest.current){consumedRequest.current=searchRequest.id;send(searchRequest.text)}},[searchRequest])
  const voiceWindow=window as unknown as {SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition}
  const Voice=voiceWindow.SpeechRecognition??voiceWindow.webkitSpeechRecognition
  useEffect(()=>{const el=list.current;if(el){el.scrollTop=el.scrollHeight;updateScrollEdges()}},[messages])

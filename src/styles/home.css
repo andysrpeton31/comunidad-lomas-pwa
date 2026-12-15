@@ -506,3 +506,6 @@
 
 .assistant-compose small{white-space:nowrap;font-size:11px;letter-spacing:-.1px;text-align:center;width:100%}
 @media(max-width:350px){.assistant-compose small{font-size:10px}}
+
+/* Search fallback: shared between Inicio and Trámites. */
+.search-no-results{min-width:0;width:100%;box-sizing:border-box;border-radius:16px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px;color:#3d3d3d;font-size:14px;line-height:20px;overflow-wrap:anywhere}.search-no-results p{margin:0;font-size:14px;line-height:20px;color:#3d3d3d}.search-assistant-link{display:inline;border:0;background:none;padding:0;color:var(--primary);font:inherit;font-weight:600;text-decoration:underline;text-align:left;cursor:pointer}.search-assistant-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
