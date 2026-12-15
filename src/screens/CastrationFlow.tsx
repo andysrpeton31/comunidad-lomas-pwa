@@ -1,4 +1,5 @@
-import {fullDate} from '../services/datePresentation'
+import {readStoredArray} from '../services/storage'
+import {fullDate,localDate} from '../services/datePresentation'
 import {MaterialIcon} from '../components/MaterialIcon'
 import {TextField,Field} from '../components/UIControls'
 import {CastrationLocation,CASTRATION_LOCATION} from '../components/ManagementLocation'
@@ -12,13 +13,13 @@ type Animal='Perro'|'Gato'
 type Sex='Hembra'|'Macho'
 export type Castration={id:string;animal:Animal;sex:Sex;date:string;time:string;petName?:string;status?:'active'|'cancelled'}
 const KEY='lomas.demo.castrations',NOTICE='lomas.demo.castrationNotice'
-export function loadCastrations():Castration[]{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+export function loadCastrations():Castration[]{return readStoredArray<Castration>(KEY)}
 export function castrationStatus(b:Castration,now=Date.now()):'active'|'cancelled'|'completed'{return b.status==='cancelled'?'cancelled':new Date(b.date+'T'+b.time+':00').getTime()<=now?'completed':'active'}
 export function cancelCastration(id:string){const bookings=loadCastrations();const target=bookings.find(b=>b.id===id);if(!target||castrationStatus(target)!=='active')return false;localStorage.setItem(KEY,JSON.stringify(bookings.map(b=>b.id===id?{...b,status:'cancelled'}:b)));return true}
 export const castrationType=(b:Pick<Castration,'animal'|'sex'>)=>(b.animal==='Perro'?'Canino':'Felino')+' '+b.sex
 export const petDisplayName=(b:Pick<Castration,'animal'|'sex'|'petName'>)=>b.petName?.trim()||(b.animal==='Perro'?(b.sex==='Hembra'?'Perra':'Perro'):(b.sex==='Hembra'?'Gata':'Gato'))
 export const castrationDate=fullDate
-function nextDays(){const base=new Date();const until=(8-base.getDay())%7||7;base.setDate(base.getDate()+until);return Array.from({length:3},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})}
+function nextDays(){const base=new Date();const until=(8-base.getDay())%7||7;base.setDate(base.getDate()+until);return Array.from({length:3},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return localDate(d)})}
 const times=['09:00','09:30','10:00','10:30','11:00','12:00']
 export function CastrationTicket({booking,confirmed=false}:{booking:Castration;confirmed?:boolean}){return <BookingTicket title="TURNO DE CASTRACIÓN" time={booking.time+' HS'} confirmed={confirmed} items={[['ticket-date','FECHA',castrationDate(booking.date)],['ticket-time','HORARIO',booking.time+' HS'],['ticket-location','LUGAR',CASTRATION_LOCATION.place+' · '+CASTRATION_LOCATION.address],['ticket-players','TIPO DE TRÁMITE',castrationType(booking)],...(booking.petName?.trim()?[[booking.animal==='Perro'?'dog':'cat','MASCOTA',booking.petName.trim()]]:[])]}/>}
 export function CastrationFlow({page,onNavigate,onHome,onBrowse,onComplete,onDetail}:{page:CastrationPage;onNavigate:(p:CastrationPage)=>void;onHome:()=>void;onBrowse:()=>void;onComplete:(b:Castration)=>void;onDetail:()=>void}){

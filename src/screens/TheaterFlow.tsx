@@ -1,3 +1,4 @@
+import {readStoredArray} from '../services/storage'
 import {ActivitySortTrigger,ActivitySortSheet,sortActivities,type ActivityOrder} from '../components/ActivitySort'
 import {ParticipantSummary,validGuest} from '../components/Participants'
 import {useState,useRef} from 'react'
@@ -35,7 +36,7 @@ function TheaterArtwork({work,variant='card',galleryIndex}:{work:Work;variant?:'
 export type TheaterBooking={id:string;workId:string;title:string;date:string;day?:string;time:string;guests:number;guestDetails?:Guest[];cancelledGuests?:number[];status:'active'|'cancelled'}
 export function theaterDateLabel(b:{date:string;day?:string;workId?:string}){const day=b.day??works.find(w=>w.id===b.workId)?.day;return day&&!b.date.toLowerCase().startsWith(day.toLowerCase())?day.toLowerCase()+' '+b.date:b.date}
 const KEY='lomas.demo.theaterBookings'
-export function loadTheaterBookings():TheaterBooking[]{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+export function loadTheaterBookings():TheaterBooking[]{return readStoredArray<TheaterBooking>(KEY)}
 export function activeTheaterTickets(b:TheaterBooking){return b.status==='cancelled'?0:1+b.guests-(b.cancelledGuests??[]).filter((i,index,all)=>i>=0&&i<b.guests&&all.indexOf(i)===index).length}
 export function cancelTheaterBooking(id:string){localStorage.setItem(KEY,JSON.stringify(loadTheaterBookings().map(b=>b.id===id?{...b,status:'cancelled',cancelledGuests:Array.from({length:b.guests},(_,i)=>i)}:b)))}
 export function cancelTheaterGuest(id:string,index:number){const bookings=loadTheaterBookings();const b=bookings.find(x=>x.id===id);if(!b||b.status!=='active'||index<0||index>=b.guests||(b.cancelledGuests??[]).includes(index))return false;localStorage.setItem(KEY,JSON.stringify(bookings.map(x=>x.id===id?{...x,cancelledGuests:[...(x.cancelledGuests??[]),index]}:x)));return true}

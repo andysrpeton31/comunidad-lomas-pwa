@@ -99,7 +99,6 @@
 .account-legal{gap:18px;margin-top:4px}
 .account-legal h2{font-weight:500}
 .profile-content:not(.profile-main){gap:24px}
-.profile-form .newsletter-topics{gap:12px}
 
 /* 2026-12-08: Exploraciones UI Andy — exact account slots, white background. */
 .profile-content:not(.profile-main){background:#fff}

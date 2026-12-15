@@ -1,5 +1,6 @@
+import {readStoredArray} from '../services/storage'
 import {ParticipantSummary,ParticipantEditSheet,validGuest} from '../components/Participants'
-import {fullDate} from '../services/datePresentation'
+import {fullDate,localDate} from '../services/datePresentation'
 import {ManagementSection} from '../components/ManagementSection'
 import {DevAutofill} from '../components/UIControls'
 import {TextField} from '../components/UIControls'
@@ -27,8 +28,7 @@ const emptyGuest=():Guest=>({dni:'',firstName:'',lastName:''})
 const courtNames=['Cancha 1','Cancha 2','Cancha 3']
 const hours=Array.from({length:12},(_,i)=>9+i)
 const title='Reserva de cancha de pádel'
-function load():Booking[]{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
-function localDate(d:Date){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function load():Booking[]{return readStoredArray<Booking>(KEY)}
 function dateObj(value:string){return new Date(value+'T00:00:00')}
 function dates(){const now=new Date();return Array.from({length:3},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return localDate(d)})}
 const dateText=fullDate

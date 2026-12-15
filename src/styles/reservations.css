@@ -14,7 +14,6 @@
 .booking-actions{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:0}
 .booking-bottom{margin-top:auto}
 .booking-stack,.booking-copy,.booking-guest{display:flex;flex-direction:column;gap:12px}
-.booking-guest{gap:16px}
 .booking-stack h2{color:var(--primary)}
 .booking-choice{display:flex;flex-direction:column;gap:24px}
 .booking-select{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;background:white;color:var(--primary-400);padding:0 12px 0 24px;text-align:left;font-size:var(--kit-field-font)}
@@ -141,7 +140,6 @@
 .management-report p{white-space:pre-wrap;overflow-wrap:anywhere}
 .management-location a{font-size:14px;font-weight:500;color:var(--primary);text-decoration:none;display:flex;align-items:center;gap:6px}
 .management-location a .management-icon{width:16px;height:16px}
-.management-list-card{gap:12px}
 .management-list-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;min-width:0}
 .management-list-title strong{font-size:18px;font-weight:700;line-height:24px;min-width:0;flex:1 1 0;white-space:normal;overflow-wrap:anywhere}
 .management-list-card p{font-size:14px}
@@ -351,4 +349,4 @@
 
 .management-list-title .management-status{flex:0 0 auto;margin-left:0;align-self:flex-start}
 
-.participant-actions{display:flex;align-items:center;justify-content:flex-start;gap:16px;flex-wrap:nowrap;min-width:0}.participant-actions>button{flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:8px 0;white-space:nowrap;text-align:left;line-height:20px;align-self:center}.participant-edit{background:none;border:0;padding:8px 0;min-height:44px;color:var(--primary);font-size:14px;font-weight:500;text-decoration:underline}.participant-edit-sheet>h2{font-size:20px;line-height:28px;font-weight:700;color:var(--primary);margin:0;outline:none}.participant-edit-form{min-width:0}.participant-edit-form .confirmation-actions{margin-top:0}.participant-edit-form [role=alert]{color:var(--kit-error);font-size:14px}
+.participant-actions{display:flex;align-items:center;justify-content:flex-start;gap:16px;width:100%;flex-wrap:nowrap;min-width:0}.participant-actions>button{flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:8px 0;white-space:nowrap;text-align:left;line-height:20px;align-self:center}.participant-edit{background:none;border:0;padding:8px 0;min-height:44px;color:var(--primary);font-size:14px;font-weight:500;text-decoration:underline}.participant-edit-sheet>h2{font-size:20px;line-height:28px;font-weight:700;color:var(--primary);margin:0;outline:none}.participant-edit-form{min-width:0}.participant-edit-form .confirmation-actions{margin-top:0}.participant-edit-form [role=alert]{color:var(--kit-error);font-size:14px}
