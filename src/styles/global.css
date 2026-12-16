@@ -266,3 +266,5 @@ img{max-width:100%}
 .onboard-slide .onboard-description{width:100%}
 @media(max-height:700px){.new-onboarding{--onboard-slide-gap:12px}}
 @media(prefers-reduced-motion:reduce){.onboard-track{transition:none}}
+
+.device-access-panel{gap:16px;text-align:center}.device-access-panel h1{font-size:24px;line-height:30px;color:var(--primary)}.device-access-panel>p{font-size:18px;line-height:26px;color:#3d3d3d}.device-access-icon{display:grid;place-items:center;color:var(--primary);padding:24px 0}.device-access-panel .demo-inline{font-size:14px;line-height:20px}.device-access-settings-heading{display:flex;align-items:center;gap:8px;color:var(--primary)}.device-access-settings>.device-access-panel{width:100%;min-width:0}.device-access-settings p{font-size:16px;line-height:24px}.device-access-panel .message{text-align:left}

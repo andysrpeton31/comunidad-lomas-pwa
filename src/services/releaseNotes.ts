@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Mis gestiones · Ubicación sin duplicados',description:'La sede deportiva se muestra una sola vez, en el bloque compartido de Ubicación. Se ajusta la denominación de ejemplo del natatorio y se mantiene la separación de 16 px.'}] as const
+export const releaseNotes=[{title:'Acceso biométrico · Prueba local',description:'Activación voluntaria con Recordarme, WebAuthn del dispositivo, acceso con contraseña alternativo y configuración en Cuenta. No es autenticación de producción.'}] as const

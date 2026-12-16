@@ -79,6 +79,11 @@ jobs:
           CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
           if [ -z "$CHROMIUM_PATH" ]; then npx playwright install chromium --with-deps; fi
           CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-viewport.mjs
+      - name: Test device access in Chromium
+        if: matrix.width == 393
+        run: |
+          CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-device-access.mjs
       - name: Test sports enrollment in Chromium
         if: matrix.width == 393
         env:

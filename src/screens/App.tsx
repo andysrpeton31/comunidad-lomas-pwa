@@ -1,4 +1,6 @@
 import {DevAutofill} from '../components/UIControls'
+import {DeviceAccessPanel} from '../components/DeviceAccess'
+import {deviceAccessAvailable,hasDeviceAccess,forgetDeviceAccess} from '../services/deviceAccess'
 import {MaterialIcon} from '../components/MaterialIcon'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { Brand } from '../components/Brand'
@@ -12,7 +14,7 @@ import { DevTools } from '../components/DevTools'
 import { useBuild } from '../hooks/useBuild'
 import { DEMO, isDemoDeleted, restoreDemoAccount, deleteDemoAccount, hasSession, markOnboarding, passwordChecks, readOnboarding, simulateFirstEntry, signIn, signOut } from '../services/demoAuth'
 
-type Screen = 'splash'|'onboarding'|'entry'|'login'|'terms'|'register'|'registerEmail'|'code'|'password'|'success'|'recover'|'home'
+type Screen = 'splash'|'onboarding'|'entry'|'login'|'terms'|'register'|'registerEmail'|'code'|'password'|'success'|'recover'|'deviceOffer'|'deviceUnlock'|'home'
 const slides:{title:string;description:string;visual:OnboardingConcept}[] = [
  {title:'Tus gestiones, en un solo lugar',description:'Realizá trámites, reservá turnos y accedé a los servicios del Municipio.',visual:'services'},
  {title:'Disfrutá todo lo que pasa en Lomas',description:'Descubrí la cartelera teatral, las actividades y las propuestas de la comunidad.',visual:'culture'},
@@ -45,6 +47,8 @@ export function App() {
   const [password,setPassword]=useState('')
   const [remember,setRemember]=useState(false)
   const [returningLogin,setReturningLogin]=useState(false)
+  const [deviceSupported,setDeviceSupported]=useState(false)
+  useEffect(()=>{let live=true;void deviceAccessAvailable().then(ok=>{if(live)setDeviceSupported(ok)});return()=>{live=false}},[])
   const [accepted,setAccepted]=useState(false)
   const [email,setEmail]=useState('')
   const [code,setCode]=useState('')
@@ -64,14 +68,14 @@ export function App() {
   function demo(){restoreDemoAccount();setHomeRevision(v=>v+1);signIn(true);clean();go('home')}
   function profileLogout(){signOut();clean();setReturningLogin(true);go('login')}
   function profileDelete(){deleteDemoAccount();clean();setReturningLogin(true);go('login');setError('Tu cuenta fue eliminada correctamente.')}
-  function register(){signOut();clean();setPurpose('register');go('terms')}
+  function register(){signOut();forgetDeviceAccess();clean();setPurpose('register');go('terms')}
   useEffect(()=>{
     if(screen!=='splash')return
-    const timer=window.setTimeout(()=>{try{setScreen(hasSession()?'home':readOnboarding()?'login':'onboarding')}catch{setScreen('login')}},1400)
+    const timer=window.setTimeout(()=>{try{setScreen(hasDeviceAccess()&&!isDemoDeleted()?'deviceUnlock':hasSession()&&!isDemoDeleted()?'home':readOnboarding()?'login':'onboarding')}catch{setScreen('login')}},1400)
     return ()=>window.clearTimeout(timer)
   },[screen])
   function nextSlide(){if(slide<slides.length-1)setSlide(s=>Math.min(s+1,slides.length-1));else{markOnboarding();go('login')}}
-  function login(e:FormEvent){e.preventDefault();if(dni!==DEMO.dni||isDemoDeleted()){setError('Usuario no registrado');return}if(password!==DEMO.password){setError('Contraseña incorrecta');return}signIn(remember);clean();go('home')}
+  function login(e:FormEvent){e.preventDefault();if(dni!==DEMO.dni||isDemoDeleted()){setError('Usuario no registrado');return}if(password!==DEMO.password){setError('Contraseña incorrecta');return}const offer=remember&&deviceSupported&&!hasDeviceAccess();signIn(remember&&!hasDeviceAccess());clean();go(offer?'deviceOffer':'home')}
   function verify(e:FormEvent){e.preventDefault();if(code!==DEMO.code){setError('El código ingresado es incorrecto.');return}setPassword('');setConfirm('');if(purpose==='register'){restoreDemoAccount();go('success')}else go('password')}
   function finishPassword(e:FormEvent){e.preventDefault();if(!passwordChecks(password).every(Boolean)||password!==confirm){setError('Revisá los requisitos y la confirmación de contraseña.');return}setPassword('');setConfirm('');if(purpose==='register'){setCode('');go('code')}else go('success')}
   let content:ReactNode
@@ -81,6 +85,8 @@ export function App() {
       <div className="onboard-body new-onboarding"><Brand className="auth-logo"/><OnboardingSlider slides={slides} active={slide} onChange={setSlide}/>
       <div className={'onboard-actions'+(slide===slides.length-1?' onboard-actions-final':'')}><button type="button" className="text-button" onClick={()=>{markOnboarding();go('login')}}>Omitir</button><div className="dots" aria-label="Paso del onboarding">{slides.map((_,i)=><button key={i} type="button" className={i===slide?'active':''} onClick={()=>setSlide(i)} aria-label={'Paso '+(i+1)} aria-current={i===slide?'step':undefined}/>)}</div>{slide===slides.length-1?<button className="primary onboard-start" type="button" onClick={nextSlide}>Empezar</button>:<button className="onboard-arrow text-button" type="button" aria-label="Siguiente pantalla" onClick={nextSlide}><ExplorationIcon name="back"/></button>}</div></div>
     </section>;break
+    case 'deviceOffer':content=<AuthFrame><DeviceAccessPanel mode="activate" onSuccess={()=>{signIn(false);go('home')}} onFallback={()=>go('home')}/>{devEntry}</AuthFrame>;break
+    case 'deviceUnlock':content=<AuthFrame><DeviceAccessPanel mode="unlock" onSuccess={()=>{if(!isDemoDeleted()){signIn(false);go('home')}else go('login')}} onFallback={()=>{signOut();clean();go('login')}} onOther={()=>{signOut();forgetDeviceAccess();clean();go('login')}}/>{devEntry}</AuthFrame>;break
     case 'entry':
     case 'login':content=<AuthFrame footer={!dni&&!returningLogin} loginPage><form className="auth-form auth-login-form" onSubmit={login} data-node-id={error==='Usuario no registrado'?'1694:30173':error==='Contraseña incorrecta'?'1694:30198':error==='Tu cuenta fue eliminada correctamente.'?'1694:30777':password?'1694:30185':dni?'1694:30148':returningLogin?'1694:30808':'1792:28679'}>
       <DevAutofill onFill={()=>{setDni(DEMO.dni);setPassword(DEMO.password);setRemember(true);setError('')}}/><Field label="DNI" error={error==='Usuario no registrado'?error:undefined}><TextField aria-invalid={error==='Usuario no registrado'} inputMode="numeric" autoComplete="off" placeholder="Ingresar DNI" value={dni} maxLength={8} onChange={e=>{setDni(e.target.value.replace(/\D/g,''));setError('')}}/></Field>
@@ -88,6 +94,7 @@ export function App() {
       <label className="check"><input type="checkbox" checked={remember} disabled={dni.length<8||!password||!!error} onChange={e=>setRemember(e.target.checked)}/>Recordarme</label>
       {error&&error!=='Usuario no registrado'&&error!=='Contraseña incorrecta'&&error!=='Tu cuenta fue eliminada correctamente.'&&<Message error>{error}</Message>}
       <Primary type="submit" disabled={dni.length!==8||!password||!!error}>Iniciar sesión</Primary>
+      {hasDeviceAccess()&&!isDemoDeleted()&&<Secondary onClick={()=>go('deviceUnlock')}>Ingresar con acceso biométrico</Secondary>}
       <button type="button" className="text-button auth-forgot" onClick={()=>{clean();setPurpose('recover');go('recover')}}>¿Olvidaste tu contraseña?</button>
       <div className="auth-separator"><span>o</span></div>
       <div className="auth-register-link">¿No tenés una cuenta? <button type="button" className="text-button" onClick={register}>Registrate</button></div>
