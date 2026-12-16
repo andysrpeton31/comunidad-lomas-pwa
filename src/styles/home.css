@@ -324,7 +324,7 @@
 .home-search-wrapper{position:relative;min-width:0;display:flex;flex-direction:column;gap:var(--space-chips)}
 .home-suggestions{box-sizing:border-box;display:flex;flex-direction:column;max-height:min(320px,38dvh);overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:none;background:transparent;border:0;padding:0;gap:var(--space-chips);min-width:0;scroll-padding-block:8px}
 .home-suggestions::-webkit-scrollbar{display:none;width:0;height:0}
-.home-suggestions>button{box-sizing:border-box;display:flex;flex:0 0 auto;align-items:center;gap:0;width:100%;min-height:64px;padding:var(--space-content);border:0;border-radius:16px;background:#fff;color:var(--primary);text-align:left;font-family:inherit;touch-action:pan-y}
+.home-suggestions>button{box-sizing:border-box;display:flex;flex:0 0 auto;align-items:flex-start;gap:0;width:100%;min-height:64px;padding:var(--space-content);border:0;border-radius:16px;background:#fff;color:var(--primary);text-align:left;font-family:inherit;touch-action:pan-y}
 .home-suggestions>button[aria-selected=true]{background:#fff;outline:2px solid var(--primary);outline-offset:-2px}
 @media(hover:hover){.home-suggestions>button:hover{background:var(--primary-50)}}
 .home-suggestions>button>.exploration-icon{width:24px;height:24px;flex:0 0 24px}
@@ -333,7 +333,7 @@
 .home-suggestion-icon-tile>.exploration-icon{width:24px;height:24px;object-fit:contain}
 .home-suggestions strong{font-size:var(--type-body);line-height:calc(var(--type-body) + 7px);font-weight:700;overflow-wrap:anywhere}
 .home-suggestions small{font-size:var(--type-small);line-height:calc(var(--type-small) + 5px);color:#555}
-.home-suggestions>button>.home-suggestion-chevron{width:16px;height:16px;flex:0 0 16px}
+.home-suggestions>button>.home-suggestion-chevron{width:16px;height:16px;flex:0 0 16px;align-self:center}
 .home-suggestions>p{flex:none;margin:0;padding:12px;border-radius:16px;background:#fff;font-size:var(--type-body);color:#555}
 
 /* Home search: only one trailing action; suppress browser-native cancel glyph. */

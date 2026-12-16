@@ -15,7 +15,8 @@
 :root .home-topbar{height:var(--control-height)}
 :root .home-topbar .home-icon-button{height:var(--control-height);min-height:var(--control-height)}
 :root .home-screen .home-footer>button{min-height:var(--control-height);height:auto;justify-content:center}
-:root .home-content .home-category-grid button{height:var(--control-height);min-height:var(--control-height);padding-block:4px}
+/* Category navigation rows grow with wrapped labels; control height is a floor. */
+:root .home-content .home-category-grid button{height:auto;min-height:var(--control-height);padding-block:var(--space-siblings)}
 :root .home-content .home-category-grid .home-category-icon{width:24px;height:24px;flex:0 0 24px}
 :root :is(.check,.auth-login-form .check,.newsletter-topics .check,.sports-flow .sports-check,.agenda-filter-options label){min-height:var(--control-height);align-items:center}
 :root :is(.home-suggestions>button,.procedure-category,.procedure-swipe-button,.account-card,.management-list-card,.sports-catalog-card,.sports-choice,.booking-categories button,.booking-game-grid button,.castration-option-grid button){min-height:var(--control-height)}
