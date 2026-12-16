@@ -676,6 +676,8 @@ try{
   assert.equal(await page.locator('.home-quick-section').count(),0)
   assert.deepEqual(await page.locator('.home-content h2').filter({hasText:/^(Categorías|Destacados|Noticias)$/}).evaluateAll(els=>els.map(el=>getComputedStyle(el).fontSize)),['24px','24px','24px'])
   assert.equal(await page.locator('.home-news-info h3').first().evaluate(el=>getComputedStyle(el).fontWeight),'700')
+  assert.deepEqual(await page.locator('.home-news-card').first().evaluate(el=>['h3','.home-news-category','.home-news-date','.home-news-link'].map(sel=>getComputedStyle(el.querySelector(sel)).fontSize)),['20px','18px','18px','16px'])
+  assert.ok(await page.locator('.home-category-grid button:visible').evaluateAll(els=>els.every(el=>{const icon=el.querySelector('.home-category-icon').getBoundingClientRect();return getComputedStyle(el).fontSize==='18px'&&Math.abs(el.getBoundingClientRect().height-56)<1&&icon.width===24&&icon.height===24})))
   const featured=page.locator('.home-banners button')
   assert.deepEqual(await featured.evaluateAll(els=>els.map(el=>el.querySelector('img').alt)),['Agenda de la Comunidad','Recorrido del Café','Cartelera Teatral'])
   const bannerGeometry=await featured.evaluateAll(async els=>Promise.all(els.map(async el=>{const img=el.querySelector('img');await img.decode();const r=el.getBoundingClientRect();return {width:r.width,height:r.height,loaded:img.naturalWidth>0&&!img.hidden}})))
