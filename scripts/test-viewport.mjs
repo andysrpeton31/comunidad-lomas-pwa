@@ -221,7 +221,7 @@ try{
   assert.deepEqual(homeOrder,['home-welcome-module','Destacados','home-banners home-scroll','home-category-section','home-report-card','Noticias','home-news home-scroll'])
   const categoryList=page.locator('.home-category-grid')
   const categoryLayout=await categoryList.evaluate(el=>({direction:getComputedStyle(el).flexDirection,buttons:Array.from(el.querySelectorAll('button')).filter(b=>!b.closest('[inert]')).length,widths:Array.from(el.querySelectorAll('button')).filter(b=>!b.closest('[inert]')).every(b=>Math.abs(b.getBoundingClientRect().width-el.getBoundingClientRect().width)<=1),padding:getComputedStyle(el.querySelector('button')).padding}))
-  assert.deepEqual(categoryLayout,{direction:'column',buttons:4,widths:true,padding:'12px'})
+  assert.deepEqual(categoryLayout,{direction:'column',buttons:4,widths:true,padding:'4px 12px'})
   const categoryToggle=page.getByRole('button',{name:'Ver todas las categorías',exact:true})
   await categoryToggle.click()
   assert.equal(await categoryList.getByRole('button').count(),8)
@@ -375,7 +375,7 @@ try{
    const icon=el.querySelector('.agenda-card .agenda-meta .agenda-icon').getBoundingClientRect()
    return {heading:size('h1'),intro:size('.agenda-intro p'),title:size('.agenda-card h3'),label:size('.agenda-kind'),meta:size('.agenda-meta'),link:size('.agenda-card .agenda-link'),chip:size('.agenda-tags span'),icon:[icon.width,icon.height]}
   })
-  assert.deepEqual(agendaType,{heading:'24px',intro:'18px',title:'20px',label:'14px',meta:'18px',link:'16px',chip:'14px',icon:[24,24]})
+  assert.ok(await page.locator('.agenda-card').evaluateAll(cards=>cards.every(c=>getComputedStyle(c.querySelector('.card-features')).rowGap==='12px'&&getComputedStyle(c.querySelector('.agenda-card-heading')).rowGap==='16px'&&(!c.querySelector('.agenda-tags')||getComputedStyle(c.querySelector('.agenda-tags')).gap==='8px'))));assert.deepEqual(agendaType,{heading:'24px',intro:'18px',title:'20px',label:'14px',meta:'18px',link:'16px',chip:'14px',icon:[24,24]})
   assert.deepEqual(await page.locator('.agenda-list h1').evaluate(el=>{const s=getComputedStyle(el);return [s.fontSize,s.fontWeight,parseFloat(s.lineHeight).toFixed(1)]}),['24px','700','28.8'])
   assert.ok(await page.locator('.agenda-card').evaluateAll(cards=>cards.every(card=>{const rows=[...card.querySelectorAll('.agenda-meta.activity-schedule')];if(rows.length!==3)return false;const sig=el=>{const s=getComputedStyle(el);return [s.fontSize,s.lineHeight,s.color,s.columnGap,s.gridTemplateColumns].join('|')};return rows.every(row=>sig(row)===sig(rows[0])&&getComputedStyle(row.querySelector('strong')).fontWeight==='700')&&getComputedStyle(rows[2].querySelector('span')).fontWeight==='400'})))
   const artistRows=await page.locator('.agenda-card .agenda-meta:has([data-material-icon="group"])').evaluateAll(rows=>rows.map(row=>{const icon=row.querySelector('.agenda-icon').getBoundingClientRect(),label=row.querySelector('span').getBoundingClientRect();const reference=row.parentElement.querySelector('.agenda-meta .agenda-icon').getBoundingClientRect();return Math.abs(icon.width-24)<1&&Math.abs(icon.height-24)<1&&Math.abs(label.left-icon.right-8)<1&&Math.abs(icon.left-reference.left)<1}))
@@ -816,7 +816,7 @@ try{
   assert.equal(await page.locator('.management-list-card:visible').count(),1)
   const padelPreview=page.locator('[data-management-kind="padel"]:visible')
   assert.equal(await padelPreview.locator('.management-number').count(),0)
-  for(const selector of ['.management-list','.management-list-card','.management-preview-meta'])assert.equal(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).rowGap),'16px')
+  for(const [selector,gap] of [['.management-list','24px'],['.management-list-card','16px'],['.management-preview-meta','12px']])assert.equal(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).rowGap),gap)
   assert.equal(await padelPreview.locator('.management-preview-highlight').innerText(),'Cancha 2 · 2 jugadores')
   assert.ok(await padelPreview.evaluate(el=>{const row=el.querySelector('.management-list-title'),title=row.querySelector('strong'),chip=row.querySelector('.management-status');if(!chip)return false;const a=title.getBoundingClientRect(),b=chip.getBoundingClientRect(),r=row.getBoundingClientRect();return el.tagName==='BUTTON'&&row.children.length===2&&!el.querySelector('.management-list-status')&&b.top>=a.bottom+15&&Math.abs(b.left-r.left)<1&&Math.abs(a.width-r.width)<1&&b.right<=r.right+1&&getComputedStyle(title).whiteSpace==='normal'}))
 
@@ -866,7 +866,7 @@ try{
   await page.locator('.management-list-card:visible').click()
   await page.locator('.booking-content:visible h1').getByText('Reserva de cancha de pádel',{exact:true}).waitFor()
   assert.equal(await page.locator('.management-detail-card .management-number').count(),1)
-  for(const selector of ['.management-detail-card','.management-rows'])assert.equal(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).rowGap),'16px')
+  for(const [selector,gap] of [['.management-detail-card','16px'],['.management-rows','12px']])assert.equal(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).rowGap),gap)
   assert.equal(await page.locator('.management-number').evaluate(e=>getComputedStyle(e).borderBottomWidth),'0px')
   assert.ok(await page.locator('.management-number').evaluate(el=>{const [icon,label,value]=el.children,r=el.getBoundingClientRect(),l=label.getBoundingClientRect(),v=value.getBoundingClientRect();return el.parentElement.classList.contains('management-detail-card')&&el.nextElementSibling.classList.contains('management-rows')&&getComputedStyle(el.nextElementSibling).borderTopWidth==='1px'&&getComputedStyle(el).gap==='8px'&&[el,icon,label,value].every(n=>getComputedStyle(n).color==='rgb(35, 105, 153)')&&Math.abs(v.right-r.right)<1&&Math.abs((l.top+l.bottom)/2-(v.top+v.bottom)/2)<1&&value.scrollWidth<=value.clientWidth+1}))
   assert.equal(await page.locator('.management-detail-heading .management-state-chip').innerText(),'Reservado')
@@ -1214,7 +1214,7 @@ try{
   assert.equal(artworkGeometry.length,6)
   for(const a of artworkGeometry){assert.ok(Math.abs(a.ratio-350/154)<.02);assert.equal(a.gray,'rgb(222, 222, 222)');assert.deepEqual([a.w,a.h,a.left,a.bottom],[74,79,16,16])}
   assert.equal(artworkGeometry.filter(a=>a.day==='24'&&a.month==='MAR').length,1)
-  assert.ok(await page.locator('.theater-card').evaluateAll(cards=>cards.length>0&&cards.every(card=>{const rows=[...card.querySelectorAll('.activity-schedule')];return rows.length===2&&rows.every(row=>{const t=row.querySelector('strong'),c=getComputedStyle(row);return t&&getComputedStyle(t).fontWeight==='700'&&c.fontSize==='18px'&&c.lineHeight==='26px'&&c.color==='rgb(61, 61, 61)'&&c.columnGap==='8px'})})))
+  assert.ok(await page.locator('.theater-card').evaluateAll(cards=>cards.length>0&&cards.every(card=>{const rows=[...card.querySelectorAll('.activity-schedule')];return rows.length===2&&rows.every(row=>{const t=row.querySelector('strong'),c=getComputedStyle(row);return t&&getComputedStyle(t).fontWeight==='700'&&c.fontSize==='18px'&&c.lineHeight==='26px'&&c.color==='rgb(61, 61, 61)'&&c.columnGap==='4px'})})))
   {const trigger=page.getByRole('button',{name:'Ordenar',exact:true});assert.equal(await trigger.locator('[data-material-icon="sort"]').count(),1);assert.equal(await trigger.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');const titles=()=>page.locator('.theater-card h2').allTextContents();const original=await titles();await trigger.click();const drawer=page.getByRole('dialog',{name:'Ordenar obras',exact:true});await drawer.waitFor();assert.equal(await drawer.getByRole('radio').count(),3);assert.equal(await drawer.getByRole('radio',{name:'Orden predeterminado'}).getAttribute('aria-checked'),'true');for(const [name,dir] of [['Alfabético A-Z',1],['Alfabético Z-A',-1]]){await drawer.getByRole('radio',{name,exact:true}).click();await drawer.waitFor({state:'detached'});assert.deepEqual(await titles(),[...original].sort((a,b)=>dir*a.localeCompare(b,'es')));await trigger.click();await drawer.waitFor();assert.equal(await drawer.getByRole('radio',{name,exact:true}).getAttribute('aria-checked'),'true')}await drawer.getByRole('radio',{name:'Orden predeterminado'}).click();await drawer.waitFor({state:'detached'});assert.deepEqual(await titles(),original)}
   assert.deepEqual(await page.locator('.theater-card').first().evaluate(el=>{const k=getComputedStyle(el.querySelector('.agenda-kind'));return [k.fontSize,k.fontWeight,k.textTransform,getComputedStyle(el.querySelector('h2')).fontSize,getComputedStyle(el.querySelector('.management-status')).fontSize,getComputedStyle(el.querySelector('.activity-schedule')).fontSize,getComputedStyle(el.querySelector('.agenda-link')).fontSize]}),['14px','700','uppercase','20px','14px','18px','16px'])
   await page.getByRole('searchbox',{name:'Buscar por obra o categoría'}).fill('El bosque')

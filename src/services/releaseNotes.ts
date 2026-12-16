@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Chips de estado · Fila independiente',description:'Títulos de gestiones, detalles, tickets deportivos y horarios con el estado debajo, alineado a la izquierda y sin competir por el ancho. Se mantienen los tokens tipográficos y colores.'}] as const
+export const releaseNotes=[{title:'Spacing · Proximidad y agrupación',description:'24 px entre módulos, 16 px entre bloques internos, 12 px entre características hermanas, 8 px entre chips y 4 px entre icono y label. Agrupación explícita en Agenda, Cartelera, Deportes y gestiones.'}] as const
