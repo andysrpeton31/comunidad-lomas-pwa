@@ -324,12 +324,12 @@
 .home-search-wrapper{position:relative;min-width:0;display:flex;flex-direction:column;gap:var(--space-chips)}
 .home-suggestions{box-sizing:border-box;display:flex;flex-direction:column;max-height:min(320px,38dvh);overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:none;background:transparent;border:0;padding:0;gap:var(--space-chips);min-width:0;scroll-padding-block:8px}
 .home-suggestions::-webkit-scrollbar{display:none;width:0;height:0}
-.home-suggestions>button{box-sizing:border-box;display:flex;flex:0 0 auto;align-items:center;gap:var(--space-chips);width:100%;min-height:64px;padding:12px;border:0;border-radius:16px;background:#fff;color:var(--primary);text-align:left;font-family:inherit;touch-action:pan-y}
+.home-suggestions>button{box-sizing:border-box;display:flex;flex:0 0 auto;align-items:center;gap:0;width:100%;min-height:64px;padding:var(--space-content);border:0;border-radius:16px;background:#fff;color:var(--primary);text-align:left;font-family:inherit;touch-action:pan-y}
 .home-suggestions>button[aria-selected=true]{background:#fff;outline:2px solid var(--primary);outline-offset:-2px}
 @media(hover:hover){.home-suggestions>button:hover{background:var(--primary-50)}}
 .home-suggestions>button>.exploration-icon{width:24px;height:24px;flex:0 0 24px}
-.home-suggestions>button>.home-suggestion-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-inline)}
-.home-suggestions>button>.home-suggestion-icon-tile{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:8px;background:var(--primary-100);color:var(--primary)}
+.home-suggestions>button>.home-suggestion-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-inline);margin-inline-end:var(--space-chips)}
+.home-suggestions>button>.home-suggestion-icon-tile{display:grid;place-items:center;margin-inline-end:var(--space-siblings);flex:0 0 40px;width:40px;height:40px;border-radius:8px;background:var(--primary-100);color:var(--primary)}
 .home-suggestion-icon-tile>.exploration-icon{width:24px;height:24px;object-fit:contain}
 .home-suggestions strong{font-size:var(--type-body);line-height:calc(var(--type-body) + 7px);font-weight:700;overflow-wrap:anywhere}
 .home-suggestions small{font-size:var(--type-small);line-height:calc(var(--type-small) + 5px);color:#555}
