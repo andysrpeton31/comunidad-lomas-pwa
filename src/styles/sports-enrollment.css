@@ -143,10 +143,10 @@
 .sports-flow .sports-slot-status .management-status{font-size:14px}
 .sports-flow .sports-check{align-items:center}.sports-flow .sports-choice input[type=radio]{align-self:start;margin-top:2px}
 .sports-flow .sports-ticket .booking-ticket-title .sports-ticket-activity{font-size:12px;line-height:16px;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
-.sports-flow .sports-ticket-heading,.sports-flow .sports-detail-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;min-width:0}
-.sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{justify-self:end;max-width:145px;white-space:normal;text-align:center;font-size:14px;line-height:18px;min-height:28px;margin:0;box-sizing:border-box}
+.sports-flow .sports-ticket-heading,.sports-flow .sports-detail-heading{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;min-width:0}
+.sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{justify-self:end;max-width:none;white-space:nowrap;text-align:center;font-size:14px;line-height:18px;min-height:28px;margin:0;box-sizing:border-box}
 .sports-flow .sports-detail-heading h2{min-width:0;overflow-wrap:anywhere}
-@media(max-width:350px){.sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{max-width:124px;padding-inline:8px}}
+@media(max-width:350px){.sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{padding-inline:8px}}
 .sports-flow .sports-ticket .booking-ticket-title strong{font-size:24px;line-height:30px}
 .sports-flow .management-location-section>h2,.sports-flow .management-section>h2{font-size:18px;line-height:24px;color:var(--primary)}
 .sports-flow .report-location-copy strong{font-size:20px;line-height:28px}.sports-flow .report-location-copy p{font-size:18px;line-height:26px}.sports-flow .report-location-change{font-size:16px}
