@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Deportes · Espaciado de tarjetas y horarios',description:'Separación de 16 px dentro de las tarjetas de actividades, acción Ver más y tarjetas de comisiones, sin modificar la lógica de inscripción.'}] as const
+export const releaseNotes=[{title:'Mis gestiones · Fichas estandarizadas',description:'Espaciado vertical de 16 px en listados, fichas, filas de detalle, ubicación y participantes. Se elimina la línea azul duplicada del número de gestión de deportes y se conserva el separador gris.'}] as const

@@ -814,6 +814,7 @@ try{
   assert.equal(await page.locator('.management-list-card:visible').count(),1)
   const padelPreview=page.locator('[data-management-kind="padel"]:visible')
   assert.equal(await padelPreview.locator('.management-number').count(),0)
+  for(const selector of ['.management-list','.management-list-card','.management-preview-meta'])assert.equal(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).rowGap),'16px')
   assert.equal(await padelPreview.locator('.management-preview-highlight').innerText(),'Cancha 2 · 2 jugadores')
   assert.ok(await padelPreview.evaluate(el=>{const row=el.querySelector('.management-list-title'),title=row.querySelector('strong'),chip=row.querySelector('.management-status');if(!chip)return false;const a=title.getBoundingClientRect(),b=chip.getBoundingClientRect(),r=row.getBoundingClientRect();return el.tagName==='BUTTON'&&row.children.length===2&&!el.querySelector('.management-list-status')&&Math.abs(b.top-r.top)<1&&Math.abs(b.right-r.right)<1&&a.right<=b.left&&getComputedStyle(title).whiteSpace==='normal'}))
 
@@ -863,6 +864,8 @@ try{
   await page.locator('.management-list-card:visible').click()
   await page.locator('.booking-content:visible h1').getByText('Reserva de cancha de pádel',{exact:true}).waitFor()
   assert.equal(await page.locator('.management-detail-card .management-number').count(),1)
+  for(const selector of ['.management-detail-card','.management-rows'])assert.equal(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).rowGap),'16px')
+  assert.equal(await page.locator('.management-number').evaluate(e=>getComputedStyle(e).borderBottomWidth),'0px')
   assert.ok(await page.locator('.management-number').evaluate(el=>{const [icon,label,value]=el.children,r=el.getBoundingClientRect(),l=label.getBoundingClientRect(),v=value.getBoundingClientRect();return el.parentElement.classList.contains('management-detail-card')&&el.nextElementSibling.classList.contains('management-rows')&&getComputedStyle(el.nextElementSibling).borderTopWidth==='1px'&&getComputedStyle(el).gap==='8px'&&[el,icon,label,value].every(n=>getComputedStyle(n).color==='rgb(35, 105, 153)')&&Math.abs(v.right-r.right)<1&&Math.abs((l.top+l.bottom)/2-(v.top+v.bottom)/2)<1&&value.scrollWidth<=value.clientWidth+1}))
   assert.equal(await page.locator('.management-detail-heading .management-state-chip').innerText(),'Reservado')
   assert.equal(await page.locator('.management-detail-card .management-rows').getByText('Estado',{exact:true}).count(),0)
