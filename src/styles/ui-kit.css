@@ -1,5 +1,5 @@
 /* UI kit COMPONENTES — source IDs and decisions in docs/ui-kit-audit.md. */
-:root{--kit-field-height:56px;--kit-field-font:var(--type-compact);--kit-field-icon:24px;--kit-button-height:56px;--kit-radius:16px;--kit-neutral:#888;--kit-error:#ff344f;--kit-error-bg:#fff0f0;--kit-success:#2abb5b;--kit-success-bg:#f1fcf4;--kit-disabled:#d1d1d1;--kit-snack:#454545}
+:root{--kit-field-height:var(--control-height);--kit-field-font:var(--type-compact);--kit-field-icon:24px;--kit-button-height:var(--control-height);--kit-radius:16px;--kit-neutral:#888;--kit-error:#ff344f;--kit-error-bg:#fff0f0;--kit-success:#2abb5b;--kit-success-bg:#f1fcf4;--kit-disabled:#d1d1d1;--kit-snack:#454545}
 .kit-icon{display:block;flex:none;object-fit:contain}
 .primary,.secondary{min-height:var(--kit-button-height);border-radius:var(--kit-radius);font-size:var(--type-body);font-weight:500;line-height:1.5;padding:12px 24px;box-shadow:none}
 .primary:disabled,.secondary:disabled{background:var(--kit-disabled);border:1px solid var(--kit-neutral);color:var(--kit-neutral);box-shadow:none;opacity:1}

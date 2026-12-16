@@ -1,0 +1,35 @@
+/* One platform dimension for all standard actions and field surfaces.
+   Cards, image tiles, carousel indicators and intrinsic icon glyphs are not form buttons.
+   Composite rows may grow to avoid clipping multi-line content. */
+:root :is(.primary,.secondary,.text-button,.dev-autofill,.dev-menu-trigger,.dev-actions button,.dev-detail-toggle,.home-category-toggle,.home-news-link,.home-push-mark-read,.procedure-category-chip,.procedure-toggle-all,.procedure-help-trigger,.procedure-scroll-top,.procedure-active-filters button,.assistant-send,.assistant-suggestions button,.assistant-result button,.booking-options button,.booking-slot-row button,.booking-date-grid button,.booking-hour-grid button,.booking-court-list button,.booking-demo-link,.management-tabs button,.booking-cancel-link,.participant-edit,.participant-actions>button,.agenda-active-filters button,.agenda-clear,.agenda-all,.agenda-detail-actions .agenda-link,.agenda-filter-close,.sports-tabs button,.sports-read-more,.sports-inline:is(button),.theater-ticket-header button,.theater-ticket-navigation>button,.theater-ticket-bars button,.theater-cancel-guest,.confirmation-actions button,.kit-sheet-options button){
+ box-sizing:border-box;height:var(--control-height);min-height:var(--control-height);flex-shrink:0
+}
+:root :is(.primary,.secondary,.confirmation-actions button,.kit-sheet-options button,.dev-actions button,.booking-court-list button){padding-block:4px;line-height:1.25}
+:root :is(.primary,.secondary,.text-button,.dev-autofill,.dev-menu-trigger,.confirmation-actions button){max-width:100%}
+:root :is(.kit-control,.booking-select,.home-search,.assistant-input,.sports-upload,input.text-field:not(.text-field-embedded),.profile-field input:not([type=checkbox]):not([type=radio]):not([hidden]),.profile-field select,.kit-otp>span,.profile-otp>span){
+ height:var(--control-height);min-height:var(--control-height);max-height:var(--control-height);box-sizing:border-box
+}
+:root .sports-flow .sports-upload{height:var(--control-height);min-height:var(--control-height);padding:4px 8px}
+:root .sports-flow .sports-upload-button{padding-block:4px}
+:root :is(.home-search input.text-field-embedded,.assistant-input input.text-field-embedded,.home-search input[type=search]){height:100%;min-height:0;max-height:100%}
+:root .home-topbar{height:var(--control-height)}
+:root .home-topbar .home-icon-button{height:var(--control-height);min-height:var(--control-height)}
+:root .home-screen .home-footer>button{min-height:var(--control-height);height:auto;justify-content:center}
+:root .home-content .home-category-grid button{min-height:var(--control-height)}
+:root :is(.check,.auth-login-form .check,.newsletter-topics .check,.sports-flow .sports-check,.agenda-filter-options label){min-height:var(--control-height);align-items:center}
+:root :is(.home-suggestions>button,.procedure-category,.procedure-swipe-button,.account-card,.management-list-card,.sports-catalog-card,.sports-choice,.booking-categories button,.booking-game-grid button,.castration-option-grid button){min-height:var(--control-height)}
+/* Preserve checkbox/radio glyphs at 24px; the full label is the tap target. */
+/* The switch retains a 44x24 visual track with a platform-height tap target. */
+:root .castration-switch{height:var(--control-height);min-height:var(--control-height);position:relative;background:transparent;padding:2px}
+:root .castration-switch::before{content:"";position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);height:24px;border-radius:99px;background:#e2eff8}
+:root .castration-switch[aria-checked=true]{background:transparent}
+:root .castration-switch[aria-checked=true]::before{background:var(--primary)}
+:root .castration-switch span{position:relative;z-index:1}
+:root .password-wrap .visibility{height:calc(var(--control-height) - 2px);min-height:0}
+:root :is(.home-search button,.assistant-input button){height:100%;min-height:0}
+:root .assistant-send{width:var(--control-height)}
+:root .procedure-scroll-top{width:var(--control-height)}
+:root .report-textarea{min-height:var(--control-height)}
+:root .report-textarea-wrap .report-textarea{padding:10px 48px 10px 16px}
+:root .report-textarea-grip{right:8px;bottom:4px}
+/* Embedded actions and decorative controls are bounded by their parent, not an extra row. */

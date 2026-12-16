@@ -5,6 +5,7 @@ import './styles/global.css'
 import './styles/ui-kit.css'
 import './styles/viewport.css'
 import './styles/field-states.css'
+import './styles/control-sizes.css'
 import { installViewport } from './services/viewport'
 import { installPlatformTypography } from './services/platformTypography'
 

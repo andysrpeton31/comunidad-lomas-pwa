@@ -46,7 +46,8 @@ export function KitSwitch({label,checked,onChange,controls,disabled=false}:{labe
 }
 
 /** Shared resizable multiline field, using the same grip as Reportes vecinales. */
-export function ResizableTextarea({className='',minHeight=144,...props}:ComponentPropsWithRef<'textarea'>&{minHeight?:number}){
+export function ResizableTextarea({className='',...props}:ComponentPropsWithRef<'textarea'>){
+ const minHeight=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--control-height'))||56
  const [height,setHeight]=useState(minHeight)
  const start=useRef<{y:number;height:number}|null>(null)
  const clamp=(n:number)=>Math.max(minHeight,Math.min(640,n))
