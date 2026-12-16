@@ -1,5 +1,5 @@
 /* Shared Text Field + Dropdown state contract, adapted from MLZ UI Kit Andy.
-   Geometry is deliberately unchanged: 56px, 16px radius, Montserrat 16px.
+   Geometry is deliberately unchanged: 56px, 16px radius, Gotham, shared type token.
    1px outer border + 1px inset on focus/error avoids content jumps. */
 :root{
  --field-border:var(--primary-400);
@@ -72,4 +72,4 @@
 :root .assistant-input button:focus-visible{outline:2px solid var(--field-active);outline-offset:-3px}
 
 /* Safari zooms focused text fields below 16px. Keep editable controls at least 16px without disabling zoom. */
-:root[data-platform='ios'] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),textarea,select){font-size:max(16px,var(--type-editable))}
+:root[data-platform='ios'] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),textarea,select){font-size:var(--type-editable)}

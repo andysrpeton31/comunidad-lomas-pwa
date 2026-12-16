@@ -22,7 +22,7 @@
 .sports-form .sports-check{display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.45}
 .sports-health-group{border:1px solid var(--sports-border);border-radius:12px;padding:14px}
 .sports-health-options{padding-top:12px}
-.sports-health-options legend{font-size:15px;padding-top:14px}
+.sports-health-options legend{font-size:var(--type-compact);padding-top:14px}
 .sports-facts{display:grid;gap:12px;margin:14px 0 0}
 .sports-facts dt{font-weight:700}
 .sports-facts dd{display:flex;align-items:flex-start;gap:8px;margin:4px 0 0;overflow-wrap:anywhere;line-height:1.45}

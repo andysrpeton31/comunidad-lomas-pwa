@@ -27,7 +27,7 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .home-tab-pane .profile-snack{max-width:100%}
 .booking-hour-grid button{min-width:0}
 .booking-legend>span{min-width:0}
-@media(max-width:320px){.home-category-grid{gap:6px}.booking-hour-grid button{font-size:11px}}
+@media(max-width:320px){.home-category-grid{gap:6px}.booking-hour-grid button{font-size:var(--type-small)}}
 
 /* Shared screen gutter, independent from internal component padding. */
 :root{--app-gutter:16px;--screen-top:var(--app-gutter);--space:var(--app-gutter)}
@@ -49,8 +49,8 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .home-screen .home-footer{position:relative;inset:auto;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;justify-content:stretch;gap:0;flex:0 0 auto;width:100%;height:auto;min-height:calc(92px + env(safe-area-inset-bottom));max-height:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible}
 .home-screen .home-footer>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:auto;min-height:64px;width:100%;min-width:0;padding:0;overflow:visible}
 .home-screen .home-footer>button>img{flex:0 0 28px;width:28px;height:28px;object-fit:contain}
-.home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:12px;line-height:16px;text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
-@media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:11px}}
+.home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:var(--type-small);line-height:calc(var(--type-small) + 4px);text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
+@media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-small)}}
 
 /* WebAPK: contained system bars and one real, measured viewport. No legacy
    min-height or fixed footer can grow the shell behind Android controls. */
@@ -69,7 +69,7 @@ html,body{height:100%;width:100%;overflow:clip;overscroll-behavior:none}
 .home-screen .home-footer>button>.home-nav-label{line-height:16px;min-height:16px;flex:0 0 16px}
 .app-shell .dev-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .app-shell .dev-overlay>.dev-sheet{width:100%;max-width:480px;max-height:90%;padding-inline:16px;overflow-x:hidden}
-.dev-layout-report{white-space:pre-wrap;font:11px/1.4 monospace;overflow-wrap:anywhere;max-width:100%;margin:0;background:#edf1f5;color:#263648;border-radius:12px;padding:12px}
+.dev-layout-report{white-space:pre-wrap;font-family:var(--font-family);font-size:var(--type-small);line-height:1.4;overflow-wrap:anywhere;max-width:100%;margin:0;background:#edf1f5;color:#263648;border-radius:12px;padding:12px}
 button{touch-action:manipulation}
 
 /* Global form dimensions: 56px field box, 16px text, 24px field icon.
@@ -126,3 +126,7 @@ button{touch-action:manipulation}
 
 /* Mini Muni retains the original avatar artwork in both nav states. */
 .home-screen .home-footer>button>img.home-nav-assistant-avatar{width:28px;height:28px;flex:0 0 28px;border-radius:50%;object-fit:cover;object-position:center;filter:none}
+
+/* All navigation labels use Caption, with wrapping rather than reducing type. */
+.home-screen .home-footer>button{height:auto;min-height:48px}
+.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-small);line-height:calc(var(--type-small) + 2px);min-height:16px;flex:none;white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance}

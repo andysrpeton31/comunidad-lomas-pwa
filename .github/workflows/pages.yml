@@ -66,6 +66,8 @@ jobs:
           test -f package-lock.json
           npm ci --no-audit --no-fund
           git diff --exit-code -- package.json package-lock.json
+      - name: Audit typography tokens
+        run: node scripts/test-type-tokens.mjs
       - name: Build
         env:
           VITE_BASE_PATH: /comunidad-lomas-pwa/

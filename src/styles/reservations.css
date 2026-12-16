@@ -92,7 +92,7 @@
 .booking-date-section .booking-legend{margin-top:12px}
 .booking-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .booking-game-grid button{min-height:128px;border-radius:16px;border:1px solid var(--primary);background:var(--primary-50);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;font-weight:500}
-.booking-game-grid strong{font-size:48px;line-height:1;font-weight:700}
+.booking-game-grid strong{font-size:var(--type-title);line-height:1;font-weight:700}
 .booking-game-grid span{font-size:var(--type-compact)}
 .booking-game-grid .selected{color:#fff;background:var(--primary)}
 .booking-guest{gap:16px}
@@ -102,7 +102,7 @@
 .booking-ticket-body{padding:24px 16px 48px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .booking-ticket-title{display:flex;flex-direction:column;gap:4px;min-width:0}
 .booking-ticket-title span{font-size:var(--type-small);line-height:calc(var(--type-small) + 5px);font-weight:500}
-.booking-ticket-title strong{font-size:28px;line-height:31px;font-weight:700;overflow-wrap:anywhere}
+.booking-ticket-title strong{font-size:var(--type-title);line-height:calc(var(--type-title) + 3px);font-weight:700;overflow-wrap:anywhere}
 .booking-ticket-perforation{height:2px;flex:none;background:repeating-linear-gradient(to right,var(--ticket-dash) 0 4px,transparent 4px 8px) left center/100% 1px no-repeat}
 .booking-ticket-data{display:flex;flex-direction:column;gap:16px}
 .booking-ticket-data>div{display:flex;align-items:center;gap:8px;min-height:24px;min-width:0}
@@ -166,9 +166,9 @@
 .report-photo,.report-add-photo,.report-detail-photo{width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;min-width:0}
 .report-photo{position:relative}
 .report-photo img,.report-detail-photo{width:100%;height:100%;object-fit:cover}
-.report-photo button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:white;color:#dc2626;font-size:24px}
+.report-photo button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:white;color:#dc2626;font-size:var(--type-title)}
 .report-add-photo{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:var(--primary-50);border:1px dashed var(--primary);color:var(--primary);font:inherit;font-size:var(--type-small)}
-.report-add-photo span{font-size:24px}
+.report-add-photo span{font-size:var(--type-title)}
 .report-location a{color:var(--primary);font-size:var(--type-small)}
 .report-flow .management-rows{border:0;padding:0}
 
@@ -182,7 +182,7 @@
 .report-location-change{background:transparent;border:0;padding:0;color:var(--primary);text-decoration:underline;font-size:var(--type-small);font-weight:500;min-height:32px}
 .report-location-preview{position:relative;overflow:hidden;background:var(--primary-100);display:block;min-width:0}
 .report-map-reference{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.report-map-label{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.9);color:#444;font-size:9px;padding:2px 4px;line-height:12px}
+.report-map-label{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.9);color:#444;font-size:var(--type-small);padding:2px 4px;line-height:calc(var(--type-small) + 3px)}
 .report-textarea-wrap{position:relative;width:100%;min-width:0}
 .report-textarea-wrap .report-textarea{display:block;resize:none;padding:16px 16px 36px}
  .report-textarea-grip{position:absolute;right:12px;bottom:12px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:#fff;color:var(--primary);cursor:ns-resize;touch-action:none;padding:0}
@@ -196,7 +196,7 @@
 .management-location-section .report-location-change{display:inline-flex;align-items:center;text-decoration:underline;font-size:var(--type-small);line-height:calc(var(--type-small) + 6px);min-height:32px}
 .management-location-section .report-location-copy p{overflow-wrap:anywhere}
 .management-location-section .report-location-preview{min-width:0;min-height:0}
-.management-location-section .report-map-label{font-size:9px;color:#444;line-height:12px;text-decoration:none}
+.management-location-section .report-map-label{font-size:var(--type-small);color:#444;line-height:calc(var(--type-small) + 3px);text-decoration:none}
 
 /* Castration: Agenda entry and visual choice flow B. */
 .castration-flow{gap:24px;padding-bottom:24px}
@@ -311,7 +311,7 @@
 .theater-qr-card p{margin:0;font-size:var(--type-small);line-height:calc(var(--type-small) + 4px);color:#6d6d6d}
 .theater-qr-image{width:min(100%,190px);aspect-ratio:1;max-width:100%;background:#fff}
 .theater-qr-image svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
-.theater-qr-demo{font-size:10px;line-height:14px;font-weight:500;color:#6d6d6d}
+.theater-qr-demo{font-size:var(--type-small);line-height:calc(var(--type-small) + 4px);font-weight:500;color:#6d6d6d}
 .theater-ticket-navigation{padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .theater-ticket-navigation>button:disabled{opacity:.35;cursor:default}
 .theater-ticket-bars{display:flex;justify-content:center;align-items:center;gap:6px;flex:0 1 160px;min-width:0}
@@ -329,7 +329,7 @@
 .theater-artwork-card{width:100%;aspect-ratio:350 / 154}
 .theater-artwork-detail{width:100%;aspect-ratio:352 / 198;border-radius:16px}
 .theater-date-badge{position:absolute;left:16px;bottom:16px;width:74px;height:79px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:8px;background:#fff;color:#3d3d3d}
-.theater-date-badge strong{font-size:34px;font-weight:700;line-height:36px}
+.theater-date-badge strong{font-size:var(--type-title);font-weight:700;line-height:calc(var(--type-title) + 2px)}
 .theater-date-badge span{font-size:var(--type-body);font-weight:700;line-height:calc(var(--type-body) + 4px);color:#ef284c}
 .theater-gallery{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;min-width:0;max-width:100%;touch-action:pan-x pan-y pinch-zoom}
 .theater-gallery::-webkit-scrollbar{display:none}
@@ -351,3 +351,5 @@
 .management-list-title .management-status{flex:0 0 auto;margin-left:0;align-self:flex-start}
 
 .participant-actions{display:flex;align-items:center;justify-content:flex-start;gap:16px;width:100%;flex-wrap:nowrap;min-width:0}.participant-actions>button{flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:8px 0;white-space:nowrap;text-align:left;line-height:20px;align-self:center}.participant-edit{background:none;border:0;padding:8px 0;min-height:44px;color:var(--primary);font-size:var(--type-small);font-weight:500;text-decoration:underline}.participant-edit-sheet>h2{font-size:var(--type-heading);line-height:calc(var(--type-heading) + 8px);font-weight:700;color:var(--primary);margin:0;outline:none}.participant-edit-form{min-width:0}.participant-edit-form .confirmation-actions{margin-top:0}.participant-edit-form [role=alert]{color:var(--kit-error);font-size:var(--type-small)}
+
+.report-map-label,.management-location-section .report-map-label{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}

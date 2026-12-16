@@ -28,6 +28,8 @@ try{
   await page.locator('.home-welcome').waitFor();await page.evaluate(()=>document.fonts.ready)
   for(const [sel,n] of [['.home-welcome',24],['.home-welcome-copy p',18],['.home-category-section h2',24],['.home-category-grid button',14]])assert.equal(await page.locator(sel).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),n-delta,c.name+' '+sel)
   assert.equal(await page.locator('.home-search input').first().evaluate(e=>getComputedStyle(e).fontSize),'16px')
+  assert.equal(await page.locator('.home-nav-label').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),14-delta,c.name+' navigation')
+  assert.equal(await page.locator('.home-build').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),14-delta,c.name+' version label')
   await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click();await page.getByRole('button',{name:'Inscripciones deportivas anuales',exact:true}).click()
   await page.getByRole('heading',{name:'¡Deportes en Comunidad!',exact:true}).waitFor()
   await page.getByRole('button',{name:'Ver actividades',exact:true}).click();await page.locator('.sports-catalog-card').first().waitFor()
