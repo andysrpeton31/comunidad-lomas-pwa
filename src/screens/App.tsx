@@ -47,7 +47,7 @@ export function App() {
   const [password,setPassword]=useState('')
   const [remember,setRemember]=useState(false)
   const [returningLogin,setReturningLogin]=useState(false)
-  const [deviceSupported,setDeviceSupported]=useState(false)
+  const [deviceSupported,setDeviceSupported]=useState<boolean|null>(null)
   useEffect(()=>{let live=true;void deviceAccessAvailable().then(ok=>{if(live)setDeviceSupported(ok)});return()=>{live=false}},[])
   const [accepted,setAccepted]=useState(false)
   const [email,setEmail]=useState('')
@@ -92,6 +92,7 @@ export function App() {
       <DevAutofill onFill={()=>{setDni(DEMO.dni);setPassword(DEMO.password);setRemember(true);setError('')}}/><Field label="DNI" error={error==='Usuario no registrado'?error:undefined}><TextField aria-invalid={error==='Usuario no registrado'} inputMode="numeric" autoComplete="off" placeholder="Ingresar DNI" value={dni} maxLength={8} onChange={e=>{setDni(e.target.value.replace(/\D/g,''));setError('')}}/></Field>
       <PasswordField value={password} setValue={v=>{setPassword(v);setError('')}} disabled={dni.length<8} error={error==='Contraseña incorrecta'?error:undefined}/>
       <label className="check"><input type="checkbox" checked={remember} disabled={dni.length<8||!password||!!error} onChange={e=>setRemember(e.target.checked)}/>Recordarme</label>
+      {remember&&!hasDeviceAccess()&&<p className="device-login-hint" role="status"><MaterialIcon name="fingerprint" size={24}/><span>{deviceSupported===null?'Comprobando acceso biométrico…':deviceSupported?'Al iniciar sesión podrás activar el acceso biométrico.':'Acceso biométrico no disponible en este navegador. Podés ingresar con tu contraseña.'}</span></p>}
       {error&&error!=='Usuario no registrado'&&error!=='Contraseña incorrecta'&&error!=='Tu cuenta fue eliminada correctamente.'&&<Message error>{error}</Message>}
       <Primary type="submit" disabled={dni.length!==8||!password||!!error}>Iniciar sesión</Primary>
       {hasDeviceAccess()&&!isDemoDeleted()&&<Secondary onClick={()=>go('deviceUnlock')}>Ingresar con acceso biométrico</Secondary>}

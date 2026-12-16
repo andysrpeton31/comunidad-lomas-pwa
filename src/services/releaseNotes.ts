@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Acceso biométrico · Prueba local',description:'Activación voluntaria con Recordarme, WebAuthn del dispositivo, acceso con contraseña alternativo y configuración en Cuenta. No es autenticación de producción.'}] as const
+export const releaseNotes=[{title:'Acceso biométrico · Visibilidad y compatibilidad',description:'Se informa la compatibilidad al marcar Recordarme y se muestra siempre la configuración de acceso biométrico en Cuenta, incluso cuando el dispositivo no es compatible.'}] as const
