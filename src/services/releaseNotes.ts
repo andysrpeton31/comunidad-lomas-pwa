@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Acceso biométrico · Visibilidad y compatibilidad',description:'Se informa la compatibilidad al marcar Recordarme y se muestra siempre la configuración de acceso biométrico en Cuenta, incluso cuando el dispositivo no es compatible.'}] as const
+export const releaseNotes=[{title:'Login · Restaurar acceso original',description:'Se retira la prueba de biometría y se restaura el inicio de sesión anterior con DNI, contraseña y Recordarme. Se mantienen los cambios de Mis gestiones y actividades deportivas.'}] as const
