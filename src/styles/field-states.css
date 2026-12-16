@@ -18,14 +18,14 @@
 }
 :root input.text-field:not(.text-field-embedded){line-height:26px;padding:0 var(--field-inline)}
 :root :is(.field>span,.kit-label){font-size:var(--type-compact);font-weight:500;line-height:calc(var(--type-compact) + 10px)}
-:root :is(.field,.kit-dropdown){gap:5px}
+:root :is(.field,.kit-dropdown){gap:var(--space-inline)}
 :root input.text-field::placeholder{color:var(--primary-400);opacity:1}
 :root .kit-dropdown .kit-control:not(.is-filled){color:var(--primary-400)}
 :root .kit-dropdown .kit-control.is-filled{color:var(--primary);font-weight:400;background:#fff;border-width:1px}
 :root .kit-dropdown .kit-control .kit-icon{color:inherit;transform-box:view-box;transform-origin:50% 50%}
 :root .kit-dropdown .kit-control.is-open .kit-icon{transform:rotate(180deg)}
 :root .kit-dropdown .kit-control.is-open:not(.is-filled){color:var(--primary)}
-:root .kit-dropdown:not(.compact) .kit-control{padding-inline:var(--field-inline);gap:8px}
+:root .kit-dropdown:not(.compact) .kit-control{padding-inline:var(--field-inline);gap:var(--space-chips)}
 @media(hover:hover){
  :root :is(input.text-field:not(.text-field-embedded),.kit-dropdown .kit-control,.home-search,.assistant-input,.agenda-filter-trigger.kit-control,.booking-select):not(:disabled):hover{border-color:var(--field-active)}
 }
@@ -51,10 +51,10 @@
 :root .profile-validated input.text-field{padding-right:56px}
 :root .profile-cuil input.text-field{padding-inline:6px;text-align:center}
 :root .profile-cuil .kit-dropdown.compact .kit-control{padding-inline:4px;gap:2px;font-weight:400}
-:root .home-procedures .procedure-filters .kit-dropdown .kit-control{padding-inline:16px;gap:8px;font-weight:400}
-:root .castration-pet-name .field{gap:5px}
+:root .home-procedures .procedure-filters .kit-dropdown .kit-control{padding-inline:16px;gap:var(--space-chips);font-weight:400}
+:root .castration-pet-name .field{gap:var(--space-inline)}
 :root .castration-pet-name input.text-field{padding-inline:16px}
-:root .home-search{padding-inline:16px;display:flex;align-items:center;gap:8px}
+:root .home-search{padding-inline:16px;display:flex;align-items:center;gap:var(--space-chips)}
 :root .home-search input.text-field-embedded{border:0;background:transparent;box-shadow:none;outline:none;color:var(--primary);font-family:var(--font-family);font-size:var(--kit-field-font);font-weight:400;flex:1;min-width:0;height:100%;padding:0}
 :root .home-search input.text-field-embedded::placeholder{color:var(--primary-400)}
 :root .home-search.is-filled,:root .home-search:has(input:not(:placeholder-shown)){background:#fff;border-width:1px}
@@ -65,7 +65,7 @@
 @media(hover:hover){:root .kit-sheet-options button:not(:disabled):not([aria-checked=true]):hover{background:var(--primary-50)}}
 @media(prefers-reduced-motion:reduce){:root :is(input.text-field,.kit-dropdown .kit-control,.home-search,.assistant-input,.agenda-filter-trigger.kit-control){transition:none}}
 
-:root .assistant-input{display:flex;align-items:center;flex:1 1 0;width:auto;padding-inline:16px 4px;gap:4px}
+:root .assistant-input{display:flex;align-items:center;flex:1 1 0;width:auto;padding-inline:16px 4px;gap:var(--space-inline)}
 :root .assistant-input input.text-field-embedded{border:0;background:transparent;box-shadow:none;outline:none;color:var(--primary);font-family:var(--font-family);font-size:var(--kit-field-font);font-weight:400;flex:1;min-width:0;width:100%;height:100%;padding:0}
 :root .assistant-input input.text-field-embedded:is(:focus,:focus-visible){outline:none;box-shadow:none;border:0}
 :root .assistant-input button{color:var(--primary);border-radius:var(--kit-radius)}

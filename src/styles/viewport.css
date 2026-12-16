@@ -16,7 +16,7 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .home-push-panel-inner{width:100%;min-width:0;max-width:100%;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .home-footer{position:relative;left:auto;bottom:auto;transform:none;flex:0 0 calc(var(--home-footer) + env(safe-area-inset-bottom));width:100%;min-width:0;max-width:100%;touch-action:pan-y pinch-zoom}
 .home-header,.home-footer{overscroll-behavior:none}
-.home-content{--home-gutter:var(--app-gutter);display:grid;grid-template-columns:var(--home-gutter) minmax(0,1fr) var(--home-gutter);width:100%;min-width:0;max-width:100%;padding:var(--screen-top) 0 32px;gap:24px 0;align-content:start}
+.home-content{--home-gutter:var(--app-gutter);display:grid;grid-template-columns:var(--home-gutter) minmax(0,1fr) var(--home-gutter);width:100%;min-width:0;max-width:100%;padding:var(--screen-top) 0 32px;gap:var(--space-sections) 0;align-content:start}
 .home-content>*{grid-column:2;min-width:0;max-width:100%}
 .home-content>.home-scroll{grid-column:1/-1;display:flex;width:100%;max-width:100%;min-width:0;margin:0;padding-inline:var(--home-gutter);scroll-padding-inline:var(--home-gutter);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;justify-self:stretch;align-self:start}
 .home-scroll>*{min-width:0}
@@ -47,7 +47,7 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .dev-head,.dev-actions,.dev-credentials,.dev-icon-report{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .dev-actions button{width:100%;min-width:0}
 .home-screen .home-footer{position:relative;inset:auto;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;justify-content:stretch;gap:0;flex:0 0 auto;width:100%;height:auto;min-height:calc(92px + env(safe-area-inset-bottom));max-height:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible}
-.home-screen .home-footer>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:auto;min-height:64px;width:100%;min-width:0;padding:0;overflow:visible}
+.home-screen .home-footer>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--space-inline);height:auto;min-height:64px;width:100%;min-width:0;padding:0;overflow:visible}
 .home-screen .home-footer>button>img{flex:0 0 28px;width:28px;height:28px;object-fit:contain}
 .home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:var(--type-small);line-height:calc(var(--type-small) + 4px);text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
 @media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-small)}}
@@ -65,7 +65,7 @@ html,body{height:100%;width:100%;overflow:clip;overscroll-behavior:none}
 .home-screen .home-header{padding-inline:16px;box-sizing:border-box}
 .home-screen #home-push-notifications .home-push-panel-inner{padding-inline:16px}
 .home-screen .home-footer{grid-row:3;position:relative;inset:auto;transform:none;min-height:0;height:auto;max-height:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px var(--app-gutter) calc(8px + env(safe-area-inset-bottom,0px));overflow:visible;align-content:start}
-.home-screen .home-footer>button{height:48px;min-height:48px;gap:4px}
+.home-screen .home-footer>button{height:48px;min-height:48px;gap:var(--space-inline)}
 .home-screen .home-footer>button>.home-nav-label{line-height:16px;min-height:16px;flex:0 0 16px}
 .app-shell .dev-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .app-shell .dev-overlay>.dev-sheet{width:100%;max-width:480px;max-height:90%;padding-inline:16px;overflow-x:hidden}
@@ -99,7 +99,7 @@ button{touch-action:manipulation}
 .home-quick-section .home-quick-grid{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 
 /* Keep DEV header and update controls outside the only scrolling region. */
-.app-shell .dev-overlay>.dev-sheet{height:min(90%,760px);max-height:90%;overflow:hidden;padding-top:16px;padding-bottom:0;gap:16px}
+.app-shell .dev-overlay>.dev-sheet{height:min(90%,760px);max-height:90%;overflow:hidden;padding-top:16px;padding-bottom:0;gap:var(--space-content)}
 
 .app-shell .dev-overlay>.dev-sheet{gap:0}
 .app-shell .dev-overlay>.dev-sheet.is-compact{height:min(65%,560px)}
@@ -119,7 +119,7 @@ button{touch-action:manipulation}
 /* Account created: anchor the CTA to the bottom of the available viewport. */
 .auth-frame.auth-created-frame{min-height:100%;align-items:stretch;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .auth-created-frame>.auth-body{flex:1;min-height:0}
-.auth-created-frame .auth-account-success{flex:1;gap:24px}
+.auth-created-frame .auth-account-success{flex:1;gap:var(--space-sections)}
 .auth-created-frame .auth-account-success>.primary{margin-top:auto;flex:none}
 
 .home-screen .home-assistance.assistant-chat{padding-block-start:0}
