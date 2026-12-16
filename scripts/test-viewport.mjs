@@ -578,7 +578,10 @@ try{
   assert.equal(await procedures.locator('[data-procedure-category="unclassified"]').count(),0)
   assert.equal(await procedures.getByRole('button',{name:'Reserva de cancha de pádel',exact:true}).getAttribute('data-flow'),'implemented')
   assert.equal(await procedures.getByRole('button',{name:'Cartelera teatral',exact:true}).getAttribute('data-flow'),'implemented')
-  for(const title of ['Inscripciones deportivas anuales','Cursos de oficios','Propuestas de la Comunidad']){const item=procedures.getByRole('button',{name:title,exact:true});assert.equal(await item.getAttribute('data-flow'),'pending');assert.equal(await item.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(229, 240, 249)');assert.equal(await item.isEnabled(),true)}
+  const sports=procedures.getByRole('button',{name:'Inscripciones deportivas anuales',exact:true})
+  assert.equal(await sports.getAttribute('data-flow'),'implemented')
+  assert.equal(await sports.isEnabled(),true)
+  for(const title of ['Cursos de oficios','Propuestas de la Comunidad']){const item=procedures.getByRole('button',{name:title,exact:true});assert.equal(await item.getAttribute('data-flow'),'pending');assert.equal(await item.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(229, 240, 249)');assert.equal(await item.isEnabled(),true)}
   const emptyFavorites=procedures.locator('.procedure-filter-rail').getByRole('button',{name:'Favoritos',exact:true})
   await emptyFavorites.click()
   const emptyCard=procedures.locator('[data-procedure-category="favorites"]')
