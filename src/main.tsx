@@ -6,7 +6,9 @@ import './styles/ui-kit.css'
 import './styles/viewport.css'
 import './styles/field-states.css'
 import { installViewport } from './services/viewport'
+import { installPlatformTypography } from './services/platformTypography'
 
+installPlatformTypography()
 installViewport()
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

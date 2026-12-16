@@ -17,7 +17,7 @@
  outline:none;box-shadow:none;transition:border-color 140ms ease,box-shadow 140ms ease,background-color 140ms ease;
 }
 :root input.text-field:not(.text-field-embedded){line-height:26px;padding:0 var(--field-inline)}
-:root :is(.field>span,.kit-label){font-size:16px;font-weight:500;line-height:26px}
+:root :is(.field>span,.kit-label){font-size:var(--type-compact);font-weight:500;line-height:calc(var(--type-compact) + 10px)}
 :root :is(.field,.kit-dropdown){gap:5px}
 :root input.text-field::placeholder{color:var(--primary-400);opacity:1}
 :root .kit-dropdown .kit-control:not(.is-filled){color:var(--primary-400)}
@@ -44,7 +44,7 @@
  border:1px solid var(--kit-error);box-shadow:inset 0 0 0 1px var(--kit-error);outline:none;background:#fff;color:var(--primary);font-weight:400
 }
 :root :is(input.text-field:not(.text-field-embedded):disabled,.kit-dropdown .kit-control:disabled){background:var(--field-disabled-surface);border-color:var(--field-disabled-ink);box-shadow:none;color:var(--field-disabled-ink);transition:none}
-:root .field-feedback{font-size:14px;font-weight:500;line-height:20px}
+:root .field-feedback{font-size:var(--type-small);font-weight:500;line-height:calc(var(--type-small) + 6px)}
 :root .password-wrap input.text-field{padding-right:64px}
 :root .password-wrap:has(input[aria-invalid=true]) .visibility{color:var(--kit-error)}
 :root .field:has(input[aria-invalid=true]) .visibility .kit-icon{filter:none}
@@ -70,3 +70,6 @@
 :root .assistant-input input.text-field-embedded:is(:focus,:focus-visible){outline:none;box-shadow:none;border:0}
 :root .assistant-input button{color:var(--primary);border-radius:var(--kit-radius)}
 :root .assistant-input button:focus-visible{outline:2px solid var(--field-active);outline-offset:-3px}
+
+/* Safari zooms focused text fields below 16px. Keep editable controls at least 16px without disabling zoom. */
+:root[data-platform='ios'] :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),textarea,select){font-size:max(16px,var(--type-editable))}

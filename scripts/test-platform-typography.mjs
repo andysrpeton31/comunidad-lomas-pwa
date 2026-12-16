@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import {spawn} from 'node:child_process'
+import {chromium} from 'playwright'
+const url='http://127.0.0.1:4282/comunidad-lomas-pwa/'
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4282','--strictPort'],{stdio:'ignore',env:{...process.env,VITE_BASE_PATH:'/comunidad-lomas-pwa/'}})
+let browser
+try{
+ for(let i=0;i<100;i++){if(await fetch(url).then(r=>r.ok).catch(()=>false))break;if(i===99)throw Error('Preview unavailable');await new Promise(r=>setTimeout(r,60))}
+ browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']})
+ const cases=[
+  {name:'Android',ua:'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',platform:'Linux armv8l',touch:5,expected:'android'},
+  {name:'iPhone',ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',platform:'iPhone',touch:5,expected:'ios'},
+  {name:'iPad desktop UA',ua:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15',platform:'MacIntel',touch:5,expected:'ios'},
+  {name:'Mac desktop',ua:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15',platform:'MacIntel',touch:0,expected:'default'},
+  {name:'Windows',ua:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36',platform:'Win32',touch:0,expected:'default'}
+ ]
+ for(const c of cases){
+  const ctx=await browser.newContext({viewport:{width:393,height:835},userAgent:c.ua,isMobile:c.touch>0,hasTouch:c.touch>0,serviceWorkers:'block'})
+  await ctx.addInitScript(({platform,touch})=>{Object.defineProperty(navigator,'platform',{configurable:true,value:platform});Object.defineProperty(navigator,'maxTouchPoints',{configurable:true,value:touch});localStorage.setItem('lomas.demo.onboarding','1')},{platform:c.platform,touch:c.touch})
+  const page=await ctx.newPage();page.setDefaultTimeout(15000)
+  await page.goto(url);await page.getByRole('button',{name:'DEV · Autocompletar',exact:true}).waitFor()
+  const delta=c.expected==='ios'?2:0
+  const root=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement);return {platform:document.documentElement.dataset.platform,roles:['title','heading','body','compact','small'].map(k=>parseFloat(s.getPropertyValue('--type-'+k))),family:s.fontFamily}})
+  assert.equal(root.platform,c.expected,c.name);assert.deepEqual(root.roles,[24,20,18,16,14].map(v=>v-delta),c.name);assert.ok(root.family.startsWith('Gotham'))
+  assert.equal(await page.locator('input[placeholder="Ingresar DNI"]').evaluate(e=>getComputedStyle(e).fontSize),'16px','Editable input must not trigger iOS zoom')
+  assert.equal(await page.getByRole('button',{name:'Iniciar sesión',exact:true}).evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),18-delta)
+  await page.getByRole('button',{name:'DEV · Autocompletar',exact:true}).click();await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click()
+  await page.locator('.home-welcome').waitFor();await page.evaluate(()=>document.fonts.ready)
+  for(const [sel,n] of [['.home-welcome',24],['.home-welcome-copy p',18],['.home-category-section h2',24],['.home-category-grid button',14]])assert.equal(await page.locator(sel).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),n-delta,c.name+' '+sel)
+  assert.equal(await page.locator('.home-search input').first().evaluate(e=>getComputedStyle(e).fontSize),'16px')
+  await page.locator('.home-footer').getByRole('button',{name:'Trámites',exact:true}).click();await page.getByRole('button',{name:'Inscripciones deportivas anuales',exact:true}).click()
+  await page.getByRole('heading',{name:'¡Deportes en Comunidad!',exact:true}).waitFor()
+  await page.getByRole('button',{name:'Ver actividades',exact:true}).click();await page.locator('.sports-catalog-card').first().waitFor()
+  for(const [sel,n] of [['.sports-card-title',20],['.sports-card-row',18],['.sports-card-category',16],['.sports-card-tag',14]])assert.equal(await page.locator(sel).first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)),n-delta,c.name+' '+sel)
+  assert.ok(await page.locator('.sports-flow').evaluate(e=>e.scrollWidth<=e.clientWidth+1),c.name+' sports catalog fits')
+  await ctx.close();console.log(c.name+': '+root.roles.join('/')+' px · '+root.platform)
+ }
+}finally{await browser?.close();server.kill()}

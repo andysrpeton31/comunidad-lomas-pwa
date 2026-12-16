@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Tipografía · Gotham global',description:'Gotham Book, Medium y Bold desde fuentes locales. Cuerpo de 18 px, títulos 20/24 px, controles compactos 16 px, chips y textos auxiliares 14 px; excepciones para navegación y mapas estrechos.'}] as const
+export const releaseNotes=[{title:'Tipografía · Modos Android e iOS',description:'Gotham con tokens compartidos: Android 24/20/18/16/14 px e iOS 22/18/16/14/12 px. Detección automática de iPhone/iPad; campos editables de 16 px para evitar zoom de Safari.'}] as const

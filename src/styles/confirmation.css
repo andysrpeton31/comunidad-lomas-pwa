@@ -8,9 +8,9 @@
 .confirmation-heading{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .confirmation-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--kit-error);background:#ffeded;flex:none}
 .confirmation-neutral .confirmation-icon{background:var(--primary-100);color:var(--primary)}
-.confirmation-heading h2{font-size:20px;line-height:28px;font-weight:700;text-align:center;margin:0;color:#3d3d3d;overflow-wrap:anywhere}
+.confirmation-heading h2{font-size:var(--type-heading);line-height:calc(var(--type-heading) + 8px);font-weight:700;text-align:center;margin:0;color:#3d3d3d;overflow-wrap:anywhere}
 .confirmation-copy{display:flex;flex-direction:column;gap:12px;text-align:left;min-width:0}
-.confirmation-copy p{font-size:18px;line-height:24px;margin:0;color:#3d3d3d;overflow-wrap:anywhere;text-align:left}
+.confirmation-copy p{font-size:var(--type-body);line-height:calc(var(--type-body) + 6px);margin:0;color:#3d3d3d;overflow-wrap:anywhere;text-align:left}
 .confirmation-copy .confirmation-error{color:var(--kit-error)}
 .confirmation-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .confirmation-actions button{width:100%;min-height:48px;height:auto;padding:12px 8px;white-space:normal;overflow-wrap:anywhere;line-height:22px}
