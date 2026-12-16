@@ -66,7 +66,7 @@ export function App() {
   function clean(){setDni('');setPassword('');setConfirm('');setEmail('');setCode('');setAccepted(false);setRemember(false);setSeconds(0);setRegistration({sex:'',prefix:'',suffix:'',emailConfirm:'',phone:'',facebook:'',instagram:'',district:'',locality:'',street:'',number:'',floor:'',apartment:''})}
   function first(){simulateFirstEntry();clean();setReturningLogin(false);setSlide(0);go('splash')}
   function demo(){restoreDemoAccount();setHomeRevision(v=>v+1);signIn(true);clean();go('home')}
-  function profileLogout(){signOut();clean();setReturningLogin(true);go('login')}
+  function profileLogout(){signOut();clean();setReturningLogin(true);go(hasDeviceAccess()?'deviceUnlock':'login')}
   function profileDelete(){deleteDemoAccount();clean();setReturningLogin(true);go('login');setError('Tu cuenta fue eliminada correctamente.')}
   function register(){signOut();forgetDeviceAccess();clean();setPurpose('register');go('terms')}
   useEffect(()=>{
