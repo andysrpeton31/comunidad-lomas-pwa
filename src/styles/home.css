@@ -342,7 +342,10 @@
 .home-welcome-module .home-search .home-search-clear{color:var(--primary)}
 .home-search-clear svg{display:block;width:24px;height:24px;flex:none}
 
-.home-content .home-category-grid button{padding:12px;gap:var(--space-inline)}
+.home-content .home-category-grid button{padding:12px;gap:0}
+/* Category rows: 8px icon-to-label, 4px label-to-chevron. */
+.home-content .home-category-grid .home-category-icon{margin-inline-end:var(--space-chips)}
+.home-content .home-category-grid .home-category-label{margin-inline-end:var(--space-inline)}
 .home-sheet{padding-top:0;max-height:92%;overflow-y:auto;gap:var(--space-content)}
 .home-sheet.is-expanded{min-height:min(85dvh,100%)}
 
