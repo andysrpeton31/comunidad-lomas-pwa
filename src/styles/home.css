@@ -42,14 +42,14 @@
 .home-news-date{display:flex;align-items:center;gap:var(--space-inline);font-size:var(--type-body);line-height:calc(var(--type-body) + 6px);color:#3d3d3d}
 .home-news-link{display:flex;align-items:center;gap:var(--space-inline);background:none;border:0;padding:0;color:var(--primary);font-weight:500;font-size:var(--type-compact);line-height:calc(var(--type-compact) + 10px);min-height:36px}
 .home-footer{position:fixed;z-index:40;bottom:0;left:50%;transform:translateX(-50%);display:flex;justify-content:space-evenly;gap:var(--space-inline);align-items:flex-start;width:min(100%,480px);min-height:calc(var(--home-footer) + env(safe-area-inset-bottom));padding:14px 10px calc(25px + env(safe-area-inset-bottom));background:white;border-top:1px solid #a9a9a9}
-.home-footer button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;gap:3px;font-size:var(--type-small);font-weight:500;color:#888;padding:0;min-height:60px}
+.home-footer button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;gap:3px;font-size:var(--type-nav-label);font-weight:500;color:#888;padding:0;min-height:60px}
 .home-footer button.active{color:#236999}
 .home-overlay{position:fixed;inset:0;background:#172d4466;z-index:80;display:flex;align-items:flex-end;justify-content:center}
 .home-sheet{width:min(480px,100%);background:#fff;padding:24px 24px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;display:flex;flex-direction:column;gap:var(--space-content)}
 .home-sheet:focus{outline:none}
 .home-sheet-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-content)}
 .home-sheet-heading h2{font-size:var(--type-heading);margin:0}
-@media(max-width:350px){.home-service{font-size:var(--type-body);padding-inline:12px}.home-footer button{font-size:var(--type-small)}.home-news-info{padding-inline:16px}}
+@media(max-width:350px){.home-service{font-size:var(--type-body);padding-inline:12px}.home-footer button{font-size:var(--type-nav-label)}.home-news-info{padding-inline:16px}}
 
 /* Opposing push drawers. Only the white body moves; the blue header and bottom navigation stay anchored. */
 .home-push-stage{--push-width:100%;--push-panel-height:calc(100dvh - 240px);position:relative;overflow-x:clip;isolation:isolate;min-width:0}
@@ -444,9 +444,9 @@
 /* Favoritos: filtro seleccionable, ampliable como carrusel sin duplicar el texto de búsqueda. */
 .procedure-filter-rail{display:flex;gap:var(--space-chips);overflow-x:auto;scrollbar-width:none;align-items:center;min-width:0;width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 .procedure-filter-rail::-webkit-scrollbar{display:none;width:0;height:0}
-.procedure-filter-rail .procedure-category-chip{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:var(--space-chips);min-height:40px;padding:8px 16px;border:1px solid var(--primary);border-radius:20px;background:white;color:var(--primary);font:inherit;font-size:var(--type-small);font-weight:500;line-height:calc(var(--type-small) + 8px);white-space:nowrap;scroll-snap-align:start;cursor:pointer}
+.procedure-filter-rail .procedure-category-chip{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:var(--space-inline);height:var(--filter-chip-height);min-height:var(--filter-chip-height);max-height:var(--filter-chip-height);box-sizing:border-box;padding:0 16px;border:1px solid var(--primary);border-radius:20px;background:white;color:var(--primary);font:inherit;font-size:var(--type-compact);font-weight:500;line-height:calc(var(--type-compact) + 4px);white-space:nowrap;scroll-snap-align:start;cursor:pointer}
 .procedure-filter-rail .procedure-category-chip[aria-pressed=true]{background:var(--primary);color:white;font-weight:500}
-.procedure-favorite-chip .favorite-icon{width:20px;height:20px}
+.procedure-filter-rail .procedure-favorite-chip .favorite-icon{width:var(--filter-chip-icon);height:var(--filter-chip-icon);flex:none}
 .home-procedures .home-search .home-search-clear{color:var(--primary)}
 .home-procedures .home-search input::-webkit-search-cancel-button,.home-procedures .home-search input::-webkit-search-decoration{appearance:none;-webkit-appearance:none;display:none}
 

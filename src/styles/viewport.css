@@ -49,8 +49,8 @@ html,body{width:100%;height:100%;min-width:0;max-width:100%;margin:0;overflow:hi
 .home-screen .home-footer{position:relative;inset:auto;transform:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;justify-content:stretch;gap:0;flex:0 0 auto;width:100%;height:auto;min-height:calc(92px + env(safe-area-inset-bottom));max-height:none;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible}
 .home-screen .home-footer>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--space-inline);height:auto;min-height:64px;width:100%;min-width:0;padding:0;overflow:visible}
 .home-screen .home-footer>button>img{flex:0 0 28px;width:28px;height:28px;object-fit:contain}
-.home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:var(--type-small);line-height:calc(var(--type-small) + 4px);text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
-@media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-small)}}
+.home-screen .home-footer>button>.home-nav-label{display:block;flex:none;width:100%;height:auto;min-height:16px;font-size:var(--type-nav-label);line-height:calc(var(--type-small) + 4px);text-align:center;white-space:nowrap;color:inherit;visibility:visible;opacity:1}
+@media(max-width:350px){.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-nav-label)}}
 
 /* WebAPK: contained system bars and one real, measured viewport. No legacy
    min-height or fixed footer can grow the shell behind Android controls. */
@@ -129,4 +129,4 @@ button{touch-action:manipulation}
 
 /* All navigation labels use Caption, with wrapping rather than reducing type. */
 .home-screen .home-footer>button{height:auto;min-height:48px}
-.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-small);line-height:calc(var(--type-small) + 2px);min-height:16px;flex:none;white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.home-screen .home-footer>button>.home-nav-label{font-size:var(--type-nav-label);line-height:16px;min-height:16px;flex:none;white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance}

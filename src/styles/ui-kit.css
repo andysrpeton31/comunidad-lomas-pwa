@@ -54,7 +54,7 @@
 
 .home-search button{width:24px;flex:none}
 .home-footer{border-top:0;gap:0;padding:14px 10px calc(25px + env(safe-area-inset-bottom));height:calc(100px + env(safe-area-inset-bottom))}
-.home-footer button{height:61px;min-height:61px;gap:0;font-size:var(--type-small);font-weight:500;justify-content:flex-start;color:#888}
+.home-footer button{height:61px;min-height:61px;gap:0;font-size:var(--type-nav-label);font-weight:500;justify-content:flex-start;color:#888}
 .home-footer button>span{height:25px;display:grid;place-items:center;line-height:1.15}
 .home-footer .home-icon{width:28px;height:28px;filter:none}
 .home-nav-indicator{position:absolute;top:0;width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--primary);transform:translateX(-50%);transition:left 280ms cubic-bezier(.22,.72,.2,1);pointer-events:none}
@@ -75,7 +75,7 @@
 .booking-status.cancelled{background:var(--kit-error-bg);color:var(--kit-error)}
 .profile-snack{background:var(--kit-snack);border-radius:16px;min-height:48px;font-weight:400;padding:10px 16px;box-shadow:none}
 .profile-confirm button{font-size:var(--type-small);color:#338bff}
-@media(max-width:350px){.home-footer button{font-size:var(--type-small)}.kit-otp>span{min-height:var(--kit-field-height)}.kit-dropdown.compact .kit-select{padding-inline:6px}.kit-dropdown.compact .kit-select .kit-icon{width:var(--kit-field-icon);height:var(--kit-field-icon)}}
+@media(max-width:350px){.home-footer button{font-size:var(--type-nav-label)}.kit-otp>span{min-height:var(--kit-field-height)}.kit-dropdown.compact .kit-select{padding-inline:6px}.kit-dropdown.compact .kit-select .kit-icon{width:var(--kit-field-icon);height:var(--kit-field-icon)}}
 @media(prefers-reduced-motion:reduce){.home-nav-indicator{transition:none}}
 
 /* Shared dropdown drawer: native modal top layer prevents clipping by animated views. */
