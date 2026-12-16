@@ -81,9 +81,18 @@ jobs:
           CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-viewport.mjs
       - name: Test sports enrollment in Chromium
         if: matrix.width == 393
+        env:
+          SPORTS_SCREENSHOT_DIR: sports-review
         run: |
           CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
           CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/test-sports-enrollment.mjs
+      - name: Upload sports screen review
+        if: always() && matrix.width == 393
+        uses: actions/upload-artifact@v4
+        with:
+          name: sports-screen-review
+          path: sports-review/
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         if: matrix.width == 393
         with:

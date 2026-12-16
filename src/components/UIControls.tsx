@@ -15,7 +15,7 @@ export function PasswordField({label='Contraseña',value,onChange,placeholder='I
   const [show,setShow]=useState(false)
   return <Field label={label} error={error}><div className={'password-wrap'+(invalid?' password-invalid':'')}><TextField type={show?'text':'password'} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} autoComplete="off" disabled={disabled} aria-invalid={!!error||invalid}/><button type="button" className="visibility" disabled={disabled} onClick={()=>setShow(v=>!v)} aria-label={show?'Ocultar contraseña':'Mostrar contraseña'}><KitIcon name={!value||show?'eye':'eye-off'}/></button></div></Field>
 }
-export function Dropdown({label,placeholder='Seleccionar',value,options,onChange,disabled=false,compact=false,error}:{label:string;placeholder?:string;value:string;options:DropdownOption[];onChange:(v:string)=>void;disabled?:boolean;compact?:boolean;error?:string}){
+export function Dropdown({label,placeholder='Seleccionar',value,options,onChange,disabled=false,compact=false,error,required=false}:{label:string;placeholder?:string;value:string;options:DropdownOption[];onChange:(v:string)=>void;disabled?:boolean;compact?:boolean;error?:string;required?:boolean}){
   const [open,setOpen]=useState(false)
   const trigger=useRef<HTMLButtonElement>(null)
   const id=useId()
@@ -24,6 +24,7 @@ export function Dropdown({label,placeholder='Seleccionar',value,options,onChange
   return <div className={'kit-dropdown'+(compact?' compact':'')+(error?' field-error':'')}>
     {!compact&&<span className="kit-label" id={id+'-label'}>{label}</span>}
     <button ref={trigger} type="button" className={'kit-control kit-select'+(value?' is-filled':'')+(open?' is-open':'')} disabled={disabled} aria-label={label+': '+(options.find(o=>o.value===value)?.label||placeholder)} aria-invalid={!!error} aria-describedby={error?id+'-error':undefined} aria-expanded={open} aria-haspopup="dialog" aria-controls={open?id+'-sheet':undefined} onClick={()=>{if(!disabled)setOpen(true)}}><span>{options.find(o=>o.value===value)?.label||placeholder}</span><KitIcon name="expand"/></button>
+    {required&&<input type="text" hidden tabIndex={-1} aria-hidden="true" value={value} onChange={()=>{}} required disabled={disabled}/>}
     {error&&<small id={id+'-error'} className="field-feedback" role="alert">{error}</small>}
     {open&&!disabled&&<DropdownSheet id={id+'-sheet'} label={label} value={value} options={options} onDismiss={close} onPick={v=>{onChange(v);close()}}/>}
   </div>
@@ -38,3 +39,8 @@ export function PasswordStrength({checks,requirements}:{checks:boolean[];require
 
 /** Local-only helper: fills the current step, never submits or navigates. */
 export function DevAutofill({onFill,disabled=false}:{onFill:()=>void;disabled?:boolean}){return <button type="button" className="dev-autofill" onClick={onFill} disabled={disabled}><MaterialIcon name="code" size={16}/>DEV · Autocompletar</button>}
+
+/** Same switch presentation used in the activity filter and castration flows. */
+export function KitSwitch({label,checked,onChange,controls,disabled=false}:{label:string;checked:boolean;onChange:(value:boolean)=>void;controls?:string;disabled?:boolean}){
+ return <button className="castration-switch" type="button" role="switch" aria-label={label} aria-checked={checked} aria-controls={controls} disabled={disabled} onClick={()=>onChange(!checked)}><span/></button>
+}
