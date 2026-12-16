@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { resolve, extname } from 'node:path'
 import { chromium } from 'playwright'
+import { releaseNotes } from '../src/services/releaseNotes.ts'
 const base='/comunidad-lomas-pwa/'
 const root=resolve('dist')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.ttf':'font/ttf','.woff2':'font/woff2','.webmanifest':'application/manifest+json'}
@@ -491,8 +492,12 @@ try{
   const chevronBefore=await devChevron.boundingBox()
   assert.equal(await devChevron.evaluate(el=>getComputedStyle(el).transformOrigin),'12px 12px')
   await devSheet.getByRole('button',{name:'Mostrar detalle',exact:true}).click()
-  assert.equal(await devSheet.locator('.dev-release-item').count(),5)
-  assert.ok((await devSheet.locator('.dev-release-item').first().innerText()).includes('Spacing'))
+  const releaseItems=devSheet.locator('.dev-release-item')
+  assert.equal(await releaseItems.count(),releaseNotes.length,'All current release notes are shown')
+  for(const [i,note] of releaseNotes.entries()){
+   const displayed=await releaseItems.nth(i).innerText()
+   assert.ok(displayed.includes(note.title)&&displayed.includes(note.description),'Release note '+note.title+' is complete')
+  }
   assert.deepEqual(await devSheet.locator('.dev-actions button').allTextContents().then(a=>a.map(v=>v.trim())),['Simular primer ingreso','Ir al Home de prueba','Simular notificación push'])
   await devChevron.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))})
   const chevronAfter=await devChevron.boundingBox()
