@@ -1,7 +1,7 @@
 /* UI kit COMPONENTES — source IDs and decisions in docs/ui-kit-audit.md. */
 :root{--kit-field-height:56px;--kit-field-font:16px;--kit-field-icon:24px;--kit-button-height:56px;--kit-radius:16px;--kit-neutral:#888;--kit-error:#ff344f;--kit-error-bg:#fff0f0;--kit-success:#2abb5b;--kit-success-bg:#f1fcf4;--kit-disabled:#d1d1d1;--kit-snack:#454545}
 .kit-icon{display:block;flex:none;object-fit:contain}
-.primary,.secondary{min-height:var(--kit-button-height);border-radius:var(--kit-radius);font-size:16px;font-weight:500;line-height:1.5;padding:12px 24px;box-shadow:none}
+.primary,.secondary{min-height:var(--kit-button-height);border-radius:var(--kit-radius);font-size:18px;font-weight:500;line-height:1.5;padding:12px 24px;box-shadow:none}
 .primary:disabled,.secondary:disabled{background:var(--kit-disabled);border:1px solid var(--kit-neutral);color:var(--kit-neutral);box-shadow:none;opacity:1}
 .field,.kit-dropdown{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--primary)}
 .field>span,.kit-label{font-size:16px;font-weight:500;line-height:26px}
@@ -46,7 +46,7 @@
 .kit-strength ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .kit-strength li{display:flex;align-items:center;gap:8px;min-height:24px}
 .kit-strength img{display:block;flex:none;object-fit:contain}
-.message{border-radius:16px;background:var(--primary-50);padding:16px;gap:12px;color:var(--primary);font-size:13px;line-height:1.35}
+.message{border-radius:16px;background:var(--primary-50);padding:16px;gap:12px;color:var(--primary);font-size:18px;line-height:1.35}
 .message.error,.profile-message.error{background:var(--kit-error-bg);color:var(--kit-error)}
 .home-search{padding:0 24px;gap:8px}
 

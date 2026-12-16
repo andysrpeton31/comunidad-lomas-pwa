@@ -41,17 +41,17 @@ try{
   const cdp=await context.newCDPSession(page)
   async function checkSystemFont(){
    const fonts=await page.evaluate(async()=>{
-    await document.fonts.ready
+    await Promise.all([400,500,700].map(weight=>document.fonts.load(weight+' 18px Gotham','Comunidad Lomas')));await document.fonts.ready
     const root=document.documentElement,style=getComputedStyle(root),sample=document.createElement('span')
     sample.textContent='Comunidad Lomas áéíóú ñ'
     sample.style.cssText='position:absolute;visibility:hidden;font-size:16px;white-space:nowrap'
     root.appendChild(sample)
     const weights=[400,500,700].map(weight=>{sample.style.fontWeight=String(weight);const s=getComputedStyle(sample);return {weight:s.fontWeight,family:s.fontFamily,width:sample.getBoundingClientRect().width}})
     sample.remove()
-    return {family:style.fontFamily,weights}
+    return {family:style.fontFamily,weights,loaded:[400,500,700].every(weight=>[...document.fonts].some(face=>face.family.replace(/[\"']/g,'')==='Gotham'&&face.weight===String(weight)&&face.status==='loaded'))}
    })
-   assert.ok(fonts.family.startsWith('system-ui'),'System UI is the primary UI family')
-   assert.ok(fonts.weights.every((f,i)=>f.family.startsWith('system-ui')&&f.weight===String([400,500,700][i])&&f.width>0),'System UI inherits and renders the required weights: '+JSON.stringify(fonts))
+   assert.ok(fonts.family.startsWith('Gotham')&&fonts.loaded,'Gotham Book, Medium and Bold must be loaded')
+   assert.ok(fonts.weights.every((f,i)=>f.family.startsWith('Gotham')&&f.weight===String([400,500,700][i])&&f.width>0),'Gotham inherits and renders the required weights: '+JSON.stringify(fonts))
   }
   let fontVerified=false
   async function check(label){
@@ -375,7 +375,7 @@ try{
    const icon=el.querySelector('.agenda-card .agenda-meta .agenda-icon').getBoundingClientRect()
    return {heading:size('h1'),intro:size('.agenda-intro p'),title:size('.agenda-card h3'),label:size('.agenda-kind'),meta:size('.agenda-meta'),link:size('.agenda-card .agenda-link'),chip:size('.agenda-tags span'),icon:[icon.width,icon.height]}
   })
-  assert.deepEqual(agendaType,{heading:'24px',intro:'18px',title:'20px',label:'14px',meta:'18px',link:'16px',chip:'12px',icon:[24,24]})
+  assert.deepEqual(agendaType,{heading:'24px',intro:'18px',title:'20px',label:'14px',meta:'18px',link:'16px',chip:'14px',icon:[24,24]})
   assert.deepEqual(await page.locator('.agenda-list h1').evaluate(el=>{const s=getComputedStyle(el);return [s.fontSize,s.fontWeight,parseFloat(s.lineHeight).toFixed(1)]}),['24px','700','28.8'])
   assert.ok(await page.locator('.agenda-card').evaluateAll(cards=>cards.every(card=>{const rows=[...card.querySelectorAll('.agenda-meta.activity-schedule')];if(rows.length!==3)return false;const sig=el=>{const s=getComputedStyle(el);return [s.fontSize,s.lineHeight,s.color,s.columnGap,s.gridTemplateColumns].join('|')};return rows.every(row=>sig(row)===sig(rows[0])&&getComputedStyle(row.querySelector('strong')).fontWeight==='700')&&getComputedStyle(rows[2].querySelector('span')).fontWeight==='400'})))
   const artistRows=await page.locator('.agenda-card .agenda-meta:has([data-material-icon="group"])').evaluateAll(rows=>rows.map(row=>{const icon=row.querySelector('.agenda-icon').getBoundingClientRect(),label=row.querySelector('span').getBoundingClientRect();const reference=row.parentElement.querySelector('.agenda-meta .agenda-icon').getBoundingClientRect();return Math.abs(icon.width-24)<1&&Math.abs(icon.height-24)<1&&Math.abs(label.left-icon.right-8)<1&&Math.abs(icon.left-reference.left)<1}))
@@ -750,7 +750,7 @@ try{
   assert.equal(await page.getByRole('button',{name:'DNI',exact:true}).isDisabled(),true)
   const dni=await page.getByRole('button',{name:'DNI',exact:true}).evaluate(el=>{const a=getComputedStyle(el.querySelector('.procedure-item-title')),b=getComputedStyle(el.querySelector('.procedure-item-description'));return {height:el.getBoundingClientRect().height,title:a.fontSize,titleWeight:a.fontWeight,description:b.fontSize,descriptionWeight:b.fontWeight,padding:getComputedStyle(el).paddingTop}})
   assert.ok(dni.height>=82)
-  assert.deepEqual({...dni,height:0},{height:0,title:'18px',titleWeight:'700',description:'16px',descriptionWeight:'400',padding:'16px'})
+  assert.deepEqual({...dni,height:0},{height:0,title:'18px',titleWeight:'700',description:'18px',descriptionWeight:'400',padding:'16px'})
   const categoryGap=await procedures.locator('.procedure-categories').evaluate(el=>getComputedStyle(el).gap)
   assert.equal(categoryGap,'16px')
   const long=await page.getByRole('button',{name:'Relevamiento de personas electrodependientes',exact:true}).evaluate(el=>({height:el.getBoundingClientRect().height,font:getComputedStyle(el).fontSize,padding:getComputedStyle(el).paddingTop}))
@@ -1214,7 +1214,7 @@ try{
   assert.equal(artworkGeometry.filter(a=>a.day==='24'&&a.month==='MAR').length,1)
   assert.ok(await page.locator('.theater-card').evaluateAll(cards=>cards.length>0&&cards.every(card=>{const rows=[...card.querySelectorAll('.activity-schedule')];return rows.length===2&&rows.every(row=>{const t=row.querySelector('strong'),c=getComputedStyle(row);return t&&getComputedStyle(t).fontWeight==='700'&&c.fontSize==='18px'&&c.lineHeight==='26px'&&c.color==='rgb(61, 61, 61)'&&c.columnGap==='8px'})})))
   {const trigger=page.getByRole('button',{name:'Ordenar',exact:true});assert.equal(await trigger.locator('[data-material-icon="sort"]').count(),1);assert.equal(await trigger.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');const titles=()=>page.locator('.theater-card h2').allTextContents();const original=await titles();await trigger.click();const drawer=page.getByRole('dialog',{name:'Ordenar obras',exact:true});await drawer.waitFor();assert.equal(await drawer.getByRole('radio').count(),3);assert.equal(await drawer.getByRole('radio',{name:'Orden predeterminado'}).getAttribute('aria-checked'),'true');for(const [name,dir] of [['Alfabético A-Z',1],['Alfabético Z-A',-1]]){await drawer.getByRole('radio',{name,exact:true}).click();await drawer.waitFor({state:'detached'});assert.deepEqual(await titles(),[...original].sort((a,b)=>dir*a.localeCompare(b,'es')));await trigger.click();await drawer.waitFor();assert.equal(await drawer.getByRole('radio',{name,exact:true}).getAttribute('aria-checked'),'true')}await drawer.getByRole('radio',{name:'Orden predeterminado'}).click();await drawer.waitFor({state:'detached'});assert.deepEqual(await titles(),original)}
-  assert.deepEqual(await page.locator('.theater-card').first().evaluate(el=>{const k=getComputedStyle(el.querySelector('.agenda-kind'));return [k.fontSize,k.fontWeight,k.textTransform,getComputedStyle(el.querySelector('h2')).fontSize,getComputedStyle(el.querySelector('.management-status')).fontSize,getComputedStyle(el.querySelector('.activity-schedule')).fontSize,getComputedStyle(el.querySelector('.agenda-link')).fontSize]}),['14px','700','uppercase','20px','12px','18px','16px'])
+  assert.deepEqual(await page.locator('.theater-card').first().evaluate(el=>{const k=getComputedStyle(el.querySelector('.agenda-kind'));return [k.fontSize,k.fontWeight,k.textTransform,getComputedStyle(el.querySelector('h2')).fontSize,getComputedStyle(el.querySelector('.management-status')).fontSize,getComputedStyle(el.querySelector('.activity-schedule')).fontSize,getComputedStyle(el.querySelector('.agenda-link')).fontSize]}),['14px','700','uppercase','20px','14px','18px','16px'])
   await page.getByRole('searchbox',{name:'Buscar por obra o categoría'}).fill('El bosque')
   const bosqueCard=page.locator('.theater-card:visible')
   await verifyActivityCard(bosqueCard)

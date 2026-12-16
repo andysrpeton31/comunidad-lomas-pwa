@@ -8,10 +8,10 @@
 .sports-choice:is(button,.sports-radio){cursor:pointer}
 .sports-choice:has(input:checked){border-color:var(--sports-blue);background:var(--primary-50,#edf6fc)}
 .sports-choice:has(input:disabled){background:#f4f4f4;cursor:not-allowed}
-.sports-choice strong{font-size:17px}
+.sports-choice strong{font-size:18px}
 .sports-choice small{display:block;margin:4px 0}
 .sports-link-color,.sports-inline{color:var(--sports-blue)}
-.sports-inline{appearance:none;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;border:0;background:transparent;text-align:left;padding:0;font:inherit;font-weight:650;cursor:pointer}
+.sports-inline{appearance:none;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;border:0;background:transparent;text-align:left;padding:0;font:inherit;font-weight:700;cursor:pointer}
 .sports-radio{display:flex;gap:10px;align-items:flex-start}
 .sports-radio input,.sports-flow input[type=checkbox]{accent-color:var(--sports-blue);flex-shrink:0}
 .sports-form,.sports-fieldset{display:grid;gap:16px;min-width:0}
@@ -41,7 +41,7 @@
 .sports-flow{--sports-blue:var(--primary,#236999);--sports-border:#dbdbdb;color:#3d3d3d}
 .sports-flow h1{font-size:24px;line-height:32px;font-weight:700;color:var(--sports-blue);margin:0}
 .sports-flow h2{font-size:20px;line-height:28px;color:#3d3d3d;font-weight:700}
-.sports-flow h3{font-size:18px;line-height:26px;color:#3d3d3d;font-weight:700}
+.sports-flow h3{font-size:20px;line-height:26px;color:#3d3d3d;font-weight:700}
 .sports-flow p{font-size:18px;line-height:26px;color:#6d6d6d}
 .sports-intro,.sports-stack{display:grid;gap:4px}
 .sports-intro-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -55,7 +55,7 @@
 .sports-flow .management-status{font-size:14px;line-height:20px;margin-left:0;padding:6px 10px;min-height:32px}
 .sports-available{background:#f1fcf4;color:#12a746}.sports-limit{background:#fffbe6;color:#b86100}.sports-unavailable{background:#ffedef;color:#ed3853}
 .sports-flow .sports-warning{background:#fffbe6;color:#b86100;display:flex;align-items:center;gap:12px;border-radius:16px}
-.sports-warning svg,.sports-health-note svg{flex-shrink:0}.sports-warning p{color:inherit;font-size:16px;line-height:24px}
+.sports-warning svg,.sports-health-note svg{flex-shrink:0}.sports-warning p{color:inherit;font-size:18px;line-height:24px}
 .sports-flow .sports-inline{min-height:32px;font-size:16px;font-weight:500;line-height:24px;gap:4px}
 .sports-catalog-card{width:100%;min-width:0;display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid var(--sports-border);border-radius:16px;background:white;text-align:left;color:#3d3d3d;font:inherit;cursor:pointer}
 .sports-card-stripe{height:32px;width:100%;background:var(--sports-blue)}
@@ -77,7 +77,7 @@
 .sports-slot-content svg{flex-shrink:0}.sports-slot-status{display:grid;gap:4px;justify-items:end;min-width:0}.sports-slot-status small{font-size:16px;line-height:24px;font-weight:500;margin:0;color:#6d6d6d}.sports-choice:has(input:disabled) .sports-slot-status small{color:#aaa}
 .sports-recipient{display:grid;gap:16px}.sports-flow .sports-recipient>h2{font-size:24px;line-height:32px;color:var(--sports-blue)}
 .sports-recipient h3{font-size:20px;line-height:28px}.sports-recipient p{font-size:18px;line-height:26px}.sports-recipient .primary,.sports-recipient .secondary{margin-top:12px}
-.sports-flow .sports-error{font-size:16px;line-height:24px;color:#d92c44;margin-top:8px}
+.sports-flow .sports-error{font-size:18px;line-height:24px;color:#d92c44;margin-top:8px}
 .sports-flow>.report-progress{margin-bottom:-16px}.sports-flow .report-progress span{background:#888}.sports-flow .report-progress span.filled{background:var(--sports-blue)}
 .sports-flow .report-step-heading{gap:8px}.sports-flow .report-step-heading>span{margin-bottom:16px;font-size:16px;line-height:24px;font-weight:400}
 .sports-flow .stepper-eyebrow{font-size:16px;line-height:24px;font-weight:500;color:#3d3d3d}.sports-flow .stepper-caption{font-size:16px;line-height:24px;color:var(--sports-blue)}
@@ -85,7 +85,7 @@
 .sports-form .sports-fieldset>p{font-size:18px;line-height:26px}.sports-form .sports-fieldset>h2{margin-top:8px}
 
 .sports-flow .sports-health-fields{gap:16px}.sports-health-note{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:#f3f7fc;color:var(--sports-blue)}
-.sports-health-note p,.sports-health-note strong{color:inherit;font-size:16px;line-height:24px}
+.sports-health-note p,.sports-health-note strong{color:inherit;font-size:18px;line-height:24px}
 .sports-flow .sports-health-group{border:1px solid #dbdbdb;border-radius:16px;padding:12px;display:grid;gap:4px}
 
 .sports-flow .sports-radio-group{display:flex;gap:24px;flex-wrap:wrap}.sports-flow .sports-radio-group legend{font-size:18px;line-height:26px;margin-bottom:12px}.sports-flow .sports-check{color:#3d3d3d;align-items:flex-start;font-size:18px;line-height:26px;gap:12px}
@@ -98,9 +98,9 @@
 .sports-flow .sports-summary-heading{color:var(--sports-blue)}.sports-flow .sports-ticket h3,.sports-flow .sports-detail h2{font-size:20px;line-height:24px;color:#3d3d3d;font-weight:700}
 .sports-flow .sports-facts{font-size:18px;line-height:26px;color:#3d3d3d;gap:16px}.sports-flow .sports-facts dd{line-height:26px}
 .sports-flow .sports-detail .status-pending{background:#e3efff;color:#0674df}.sports-flow .sports-success{background:#f1fcf4;color:#20b75a;gap:16px;padding:28px 16px}
-.sports-flow .sports-success p{font-size:18px;line-height:26px;color:#3d3d3d}.sports-flow .demo-inline{font-size:12px;line-height:18px;color:#6d6d6d}
+.sports-flow .sports-success p{font-size:18px;line-height:26px;color:#3d3d3d}.sports-flow .demo-inline{font-size:14px;line-height:18px;color:#6d6d6d}
 
-@media(max-width:350px){.sports-flow .sports-filters select,.sports-filters button{font-size:12px;padding-inline:6px}.sports-flow .sports-slot-status .management-status{font-size:12px;padding-inline:6px;white-space:normal}.sports-flow .sports-upload-button{padding-inline:8px;font-size:12px}.sports-flow .sports-location .management-location-section>.report-location{grid-template-columns:minmax(0,1fr) minmax(0,92px)}}
+@media(max-width:350px){.sports-flow .sports-filters select,.sports-filters button{font-size:14px;padding-inline:6px}.sports-flow .sports-slot-status .management-status{font-size:14px;padding-inline:6px;white-space:normal}.sports-flow .sports-upload-button{padding-inline:8px;font-size:14px}.sports-flow .sports-location .management-location-section>.report-location{grid-template-columns:minmax(0,1fr) minmax(0,92px)}}
 
 /* Composition only: input states, buttons, drawers, switches and ticket outline come from UI kit. */
 .sports-flow .theater-search{display:grid;gap:12px}
@@ -120,16 +120,16 @@
 
 /* Same hierarchy across the sports journey: 24 / 20 / 18 / 16 / 14. */
 .sports-flow .sports-intro p{font-size:18px;line-height:26px}
-.sports-flow .sports-information h3{font-size:18px;line-height:26px;font-weight:700}
+.sports-flow .sports-information h3{font-size:20px;line-height:26px;font-weight:700}
 .sports-flow .sports-information p{font-size:18px;line-height:26px;font-weight:400}
 .sports-flow .sports-activity-top .sports-inline{font-size:16px}
 .sports-flow .sports-health-options{gap:16px;margin-top:16px;min-width:0}
 .sports-flow .sports-health-options legend{font-size:20px;line-height:28px}
 .sports-health-detail{display:grid;gap:12px;min-width:0;margin-top:8px}
 .sports-detail-label{font-size:18px;line-height:26px;font-weight:700;color:#3d3d3d}
-.sports-health-detail>p{font-size:16px;line-height:24px}
+.sports-health-detail>p{font-size:18px;line-height:24px}
 .sports-health-detail>small{font-size:14px;line-height:20px;color:#6d6d6d}
-.sports-flow .sports-health-detail .report-textarea{font-size:16px;line-height:24px}
+.sports-flow .sports-health-detail .report-textarea{font-size:18px;line-height:24px}
 .sports-flow .sports-upload-button{flex:0 0 auto;max-width:72%;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .sports-flow .sports-summary-heading{font-size:20px;line-height:28px}
 .sports-flow .sports-detail .management-number{font-size:16px}
@@ -142,7 +142,7 @@
 .sports-flow .sports-card-more{font-weight:700}.sports-card-more>span{text-decoration:underline;text-underline-offset:2px}
 .sports-flow .sports-slot-status .management-status{font-size:14px}
 .sports-flow .sports-check{align-items:center}.sports-flow .sports-choice input[type=radio]{align-self:start;margin-top:2px}
-.sports-flow .sports-ticket .booking-ticket-title .sports-ticket-activity{font-size:12px;line-height:16px;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.sports-flow .sports-ticket .booking-ticket-title .sports-ticket-activity{font-size:14px;line-height:19px;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
 .sports-flow .sports-ticket-heading,.sports-flow .sports-detail-heading{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8px;min-width:0}
 .sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{justify-self:end;max-width:none;white-space:nowrap;text-align:center;font-size:14px;line-height:18px;min-height:28px;margin:0;box-sizing:border-box}
 .sports-flow .sports-detail-heading h2{min-width:0;overflow-wrap:anywhere}

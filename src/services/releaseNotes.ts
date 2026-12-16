@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Login · Restaurar acceso original',description:'Se retira la prueba de biometría y se restaura el inicio de sesión anterior con DNI, contraseña y Recordarme. Se mantienen los cambios de Mis gestiones y actividades deportivas.'}] as const
+export const releaseNotes=[{title:'Tipografía · Gotham global',description:'Gotham Book, Medium y Bold desde fuentes locales. Cuerpo de 18 px, títulos 20/24 px, controles compactos 16 px, chips y textos auxiliares 14 px; excepciones para navegación y mapas estrechos.'}] as const
