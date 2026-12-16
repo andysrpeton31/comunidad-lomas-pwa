@@ -1,6 +1,23 @@
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {chromium} from 'playwright'
+import {readFileSync} from 'node:fs'
+// Gotham's rasterization preferences: enable grayscale and modern ClearType smoothing.
+for(const weight of ['BOOK','MEDIUM','BOLD']){
+ const font=readFileSync(new URL('../src/assets/fonts/GOTHAM-'+weight+'.TTF',import.meta.url))
+ let gasp
+ for(let i=0;i<font.readUInt16BE(4);i++){const p=12+i*16;if(font.toString('ascii',p,p+4)==='gasp')gasp=font.readUInt32BE(p+8)}
+ assert.ok(gasp!==undefined,weight+' has a gasp table')
+ assert.equal(font.readUInt16BE(gasp),1,weight+' modern rasterizer flags')
+ for(const size of [9,12,14,16,18,20,22,24,48]){
+  let flags
+  for(let i=0;i<font.readUInt16BE(gasp+2);i++){const p=gasp+4+i*4;if(size<=font.readUInt16BE(p)){flags=font.readUInt16BE(p+2);break}}
+  assert.equal(flags&0xA,0xA,weight+' grayscale and symmetric smoothing at '+size+'ppem')
+ }
+ let sum=0
+ for(let i=0;i<font.length;i+=4){let word=0;for(let j=0;j<4;j++)word=word*256+(font[i+j]??0);sum=(sum+word)>>>0}
+ assert.equal(sum,0xB1B0AFBA,weight+' TrueType checksum')
+}
 const url='http://127.0.0.1:4282/comunidad-lomas-pwa/'
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4282','--strictPort'],{stdio:'ignore',env:{...process.env,VITE_BASE_PATH:'/comunidad-lomas-pwa/'}})
 let browser
@@ -19,6 +36,8 @@ try{
   await ctx.addInitScript(({platform,touch})=>{Object.defineProperty(navigator,'platform',{configurable:true,value:platform});Object.defineProperty(navigator,'maxTouchPoints',{configurable:true,value:touch});localStorage.setItem('lomas.demo.onboarding','1')},{platform:c.platform,touch:c.touch})
   const page=await ctx.newPage();page.setDefaultTimeout(15000)
   await page.goto(url);await page.getByRole('button',{name:'DEV · Autocompletar',exact:true}).waitFor()
+  const fontFaces=await page.evaluate(async()=>{await Promise.all([400,500,700].map(w=>document.fonts.load(w+' 16px Gotham','Categorías')));return [...document.fonts].filter(f=>f.family.replace(/["']/g,'')==='Gotham').map(f=>[f.weight,f.status]).sort((a,b)=>Number(a[0])-Number(b[0]))})
+  assert.deepEqual(fontFaces,[['400','loaded'],['500','loaded'],['700','loaded']],c.name+' actual Gotham font files loaded')
   const delta=c.expected==='ios'?2:0
   const control=c.expected==='ios'?48:56
   const height=async selector=>assert.equal(await page.locator(selector).first().evaluate(e=>e.getBoundingClientRect().height),control,c.name+' '+selector+' height')
