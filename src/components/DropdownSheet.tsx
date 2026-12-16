@@ -84,6 +84,6 @@ export function DropdownSheet({id,label,value,options,onDismiss,onPick}:Props){
   }}>
     <SheetHandle onClose={onDismiss}/>
     <header className="kit-sheet-header"><h2 id={id+'-title'}>{label}</h2></header>
-    <div className="kit-sheet-options" style={{overflowY:naturalHeight!==undefined&&height>=naturalHeight?'hidden':'auto'}} ref={list} role="radiogroup" aria-label={label}>{options.length?options.map(o=><button key={o.value} type="button" role="radio" aria-checked={o.value===value} disabled={o.disabled||closing} onClick={()=>dismiss(o.value)}><span>{o.label}</span>{o.value===value&&<MaterialIcon name="check"/>}</button>):<p>No hay opciones disponibles.</p>}</div>
+    <div className="kit-sheet-options" style={{overflowY:naturalHeight!==undefined&&height>=naturalHeight?'hidden':'auto'}} ref={list} role="radiogroup" aria-label={label}>{options.length?options.map(o=><button key={o.value} type="button" role="radio" aria-checked={o.value===value} disabled={o.disabled||closing} onClick={()=>dismiss(o.value)}><span>{o.label}</span><MaterialIcon name={o.value===value?"radio_button_checked":"radio_button_unchecked"} size={24}/></button>):<p>No hay opciones disponibles.</p>}</div>
   </dialog>,document.body)
 }

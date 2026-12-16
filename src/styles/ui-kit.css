@@ -28,9 +28,6 @@
 .kit-dropdown.compact .kit-select .kit-icon{width:var(--kit-field-icon);height:var(--kit-field-icon)}
 .profile-cuil{grid-template-columns:minmax(0,88fr) 12px minmax(0,140fr) 12px minmax(0,72fr);gap:4px}
 .profile-cuil input:not([type=checkbox]){padding:0 6px;text-align:center}
-.check input[type=checkbox]{appearance:none;-webkit-appearance:none;border:0;border-radius:0;width:15px;height:15px;min-width:15px;min-height:15px;margin:0;background:transparent;position:relative;display:grid;place-items:center;flex:none;cursor:pointer}
-.check input[type=checkbox]::before{content:"";position:absolute;inset:0;border:1px solid var(--primary)}
-.check input[type=checkbox]:checked::after{content:"";position:absolute;inset:2px;background:var(--primary)}
 .check{min-height:32px;gap:10px}
 .kit-otp{position:relative;display:grid;gap:10px;min-width:0;align-items:center}
 .kit-otp input{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;z-index:1;cursor:text}
@@ -147,3 +144,13 @@
 :is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet,.dev-sheet,.home-sheet).shared-sheet-interacted{animation:none!important}
 :is(.kit-sheet,.confirmation-dialog,.theater-ticket-sheet).shared-sheet-interacted::backdrop{animation:none!important}
 :is(.dev-overlay,.home-overlay):has(.shared-sheet-interacted){animation:none!important}
+
+/* Material Symbols Outlined 400, native controls retain keyboard, form and accessibility semantics. */
+:root input:is([type=checkbox],[type=radio]){appearance:none;-webkit-appearance:none;box-sizing:border-box;display:inline-grid;place-items:center;position:relative;width:24px;height:24px;min-width:24px;min-height:24px;max-width:24px;max-height:24px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--primary);flex:0 0 24px;vertical-align:middle;cursor:pointer}
+:root input:is([type=checkbox],[type=radio])::before{content:"";display:block;width:24px;height:24px;background:currentColor;mask:var(--selection-glyph) center/contain no-repeat;-webkit-mask:var(--selection-glyph) center/contain no-repeat}
+:root input[type=checkbox]{--selection-glyph:url('../../node_modules/@material-symbols/svg-400/outlined/check_box_outline_blank.svg')}
+:root input[type=checkbox]:checked{--selection-glyph:url('../../node_modules/@material-symbols/svg-400/outlined/check_box.svg')}
+:root input[type=radio]{--selection-glyph:url('../../node_modules/@material-symbols/svg-400/outlined/radio_button_unchecked.svg')}
+:root input[type=radio]:checked{--selection-glyph:url('../../node_modules/@material-symbols/svg-400/outlined/radio_button_checked.svg')}
+:root input:is([type=checkbox],[type=radio]):disabled{opacity:.45;cursor:not-allowed}
+:root input:is([type=checkbox],[type=radio]):focus-visible{outline:2px solid var(--primary);outline-offset:3px}

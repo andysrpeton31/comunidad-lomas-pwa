@@ -25,19 +25,20 @@ export const sportActivities:SportActivity[]=[
  demoSport('boxeo','Boxeo femenino','Artes marciales y combate',8,combat,'Todas las edades','Recreativo - Competitivo'),
  demoSport('funcional','Entrenamiento funcional','Gimnasia y preparación física',9,park)
 ]
-export type SportEnrollment={id:string;activityId:string;commissionId:string;status:'pending'|'waiting'|'cancelled';recipient:'self'|'other';year:number;participation?:string}
+export type SportParticipant={firstName:string;lastName:string;dni:string}
+export type SportEnrollment={id:string;activityId:string;commissionId:string;status:'pending'|'waiting'|'cancelled';recipient:'self'|'other';year:number;participation?:string;participant?:SportParticipant}
 const key='lomas.demo.sports-enrollments'
 export function loadSportsEnrollments(){return readStoredArray<SportEnrollment>(key).filter(e=>sportActivities.some(a=>a.id===e.activityId&&a.commissions.some(c=>c.id===e.commissionId)))}
 export const sportFor=(e:SportEnrollment)=>sportActivities.find(a=>a.id===e.activityId)!
 export const commissionFor=(e:SportEnrollment)=>sportFor(e).commissions.find(c=>c.id===e.commissionId)!
 export const sportStatus=(status:SportEnrollment['status'])=>status==='pending'?'Pendiente de confirmación':status==='waiting'?'En lista de espera':'Cancelada'
 export const ownSportLimit=(rows:SportEnrollment[],year=new Date().getFullYear())=>rows.filter(x=>x.recipient==='self'&&x.year===year&&x.status!=='cancelled').length>=2
-export function saveSportsEnrollment(activity:SportActivity,commission:Commission,recipient:SportEnrollment['recipient'],participation=activity.type){
+export function saveSportsEnrollment(activity:SportActivity,commission:Commission,recipient:SportEnrollment['recipient'],participation=activity.type,participant?:SportParticipant){
  const current=loadSportsEnrollments(),year=new Date().getFullYear()
  if(commission.state==='closed')throw new Error('Esta comisión no está disponible.')
  if(recipient==='self'&&ownSportLimit(current,year))throw new Error('Alcanzaste el límite de 2 actividades. Podés inscribir a otra persona.')
  if(recipient==='self'&&current.some(x=>x.year===year&&x.activityId===activity.id&&x.recipient==='self'&&x.status!=='cancelled'))throw new Error('Ya tenés una solicitud para esta actividad. Podés verla en Mis gestiones.')
- const row:SportEnrollment={id:String(Date.now()),activityId:activity.id,commissionId:commission.id,recipient,year,participation,status:commission.state==='waiting'?'waiting':'pending'}
+ const row:SportEnrollment={id:String(Date.now()),activityId:activity.id,commissionId:commission.id,recipient,year,participation,...(recipient==='other'&&participant?{participant}:{}),status:commission.state==='waiting'?'waiting':'pending'}
  localStorage.setItem(key,JSON.stringify([...current,row]))
  return row
 }

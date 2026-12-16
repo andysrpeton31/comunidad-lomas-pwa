@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Actividades deportivas · Jerarquía y controles',description:'Escala 24/20/18/16/14 aplicada a todas las pantallas, iconos de 24, autocompletado DEV, textarea compartido, adjuntos con elipsis y tipografía de sistema global.'}] as const
+export const releaseNotes=[{title:'Deportes · Resumen, ubicación y selección',description:'Ticket con actividad y horario, ubicación compartida, información mínima del participante solo para terceros, chips de 14 y controles Material Symbols de 24 px.'}] as const
