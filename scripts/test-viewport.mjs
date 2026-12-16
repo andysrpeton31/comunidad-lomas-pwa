@@ -39,17 +39,23 @@ try{
   await page.route('https://www.google.com/maps/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<html><body>Mapa de prueba</body></html>'}))
   await page.route('https://tile.openstreetmap.org/**',route=>route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e5e5e5"/></svg>'}))
   const cdp=await context.newCDPSession(page)
-  async function checkGotham(){
+  async function checkSystemFont(){
    const fonts=await page.evaluate(async()=>{
-    const faces=await Promise.all([400,500,700].map(async weight=>{const loaded=await document.fonts.load(weight+' 16px Gotham','Comunidad Lomas áéíóú ñ');return {weight,loaded:loaded.some(f=>f.family.replace(/["']/g,'')==='Gotham'&&f.status==='loaded'&&f.weight===String(weight))}}))
-    return {family:getComputedStyle(document.documentElement).fontFamily,faces}
+    await document.fonts.ready
+    const root=document.documentElement,style=getComputedStyle(root),sample=document.createElement('span')
+    sample.textContent='Comunidad Lomas áéíóú ñ'
+    sample.style.cssText='position:absolute;visibility:hidden;font-size:16px;white-space:nowrap'
+    root.appendChild(sample)
+    const weights=[400,500,700].map(weight=>{sample.style.fontWeight=String(weight);const s=getComputedStyle(sample);return {weight:s.fontWeight,family:s.fontFamily,width:sample.getBoundingClientRect().width}})
+    sample.remove()
+    return {family:style.fontFamily,weights}
    })
-   assert.ok(fonts.family.startsWith('Gotham'),'Gotham is the primary UI family')
-   assert.ok(fonts.faces.every(f=>f.loaded),'All three Gotham files must load: '+JSON.stringify(fonts))
+   assert.ok(fonts.family.startsWith('system-ui'),'System UI is the primary UI family')
+   assert.ok(fonts.weights.every((f,i)=>f.family.startsWith('system-ui')&&f.weight===String([400,500,700][i])&&f.width>0),'System UI inherits and renders the required weights: '+JSON.stringify(fonts))
   }
   let fontVerified=false
   async function check(label){
-   if(!fontVerified){await checkGotham();fontVerified=true}
+   if(!fontVerified){await checkSystemFont();fontVerified=true}
    await page.waitForTimeout(360)
    const result=await page.evaluate(()=>{
     const els=[document.documentElement,document.body,document.querySelector('#root'),document.querySelector('.app-shell'),document.querySelector('.app-screen-content'),document.querySelector('.home-push-stage'),document.querySelector('[data-motion-role="current"]')].filter(Boolean)
