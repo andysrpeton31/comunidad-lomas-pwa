@@ -16,7 +16,7 @@ import '../styles/sports-enrollment.css'
 
 const sportsNode:Partial<Record<SportsPage,string>>={sportEntry:'3040:79021',sportList:'3040:78493',sportActivity:'3040:78522',sportSchedule:'3040:78560',sportRecipient:'3040:78580',sportForm:'3040:78791',sportContact:'3040:78645',sportOtherContact:'3040:78828',sportHealth:'3040:78694',sportDocs:'3040:78752',sportReview:'3040:79153',sportConfirmed:'3040:79224',sportDetail:'3040:79105'}
 function SportFacts({activity,commission,management=false}:{activity:SportActivity;commission:Commission;management?:boolean}){
- const rows=[...(management?[['Día',commission.day,'calendar_month'],['Horario',commission.time,'schedule'],['Natatorio / sede',activity.venue,'location_on']]:[]),['Nivel de intensidad',activity.level,''],['Profesor',commission.teacher,'person'],['Tipo',activity.type,'']]
+ const rows=[...(management?[['Día',commission.day,'calendar_month'],['Horario',commission.time,'schedule']]:[]),['Nivel de intensidad',activity.level,''],['Profesor',commission.teacher,'person'],['Tipo',activity.type,'']]
  if(management)return <div className="management-rows">{rows.map(([label,value,icon])=><div key={label}><MaterialIcon name={icon||'info'} size={24}/><span>{label}</span><strong>{value}</strong></div>)}</div>
  return <dl className="sports-facts">{rows.map(([label,value,icon])=><div key={label}><dt>{label}</dt><dd>{icon&&<MaterialIcon name={icon} size={24}/>}<span>{value}</span></dd></div>)}</dl>
 }

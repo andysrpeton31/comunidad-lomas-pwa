@@ -1,1 +1,1 @@
-export const releaseNotes=[{title:'Mis gestiones · Fichas estandarizadas',description:'Espaciado vertical de 16 px en listados, fichas, filas de detalle, ubicación y participantes. Se elimina la línea azul duplicada del número de gestión de deportes y se conserva el separador gris.'}] as const
+export const releaseNotes=[{title:'Mis gestiones · Ubicación sin duplicados',description:'La sede deportiva se muestra una sola vez, en el bloque compartido de Ubicación. Se ajusta la denominación de ejemplo del natatorio y se mantiene la separación de 16 px.'}] as const
