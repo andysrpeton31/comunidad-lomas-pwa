@@ -27,7 +27,6 @@
 .sports-facts dt{font-weight:700}
 .sports-facts dd{display:flex;align-items:flex-start;gap:8px;margin:4px 0 0;overflow-wrap:anywhere;line-height:1.45}
 .sports-facts dd svg{flex-shrink:0;margin-top:2px}
-.sports-ticket .sports-inline{margin-top:12px}
 .sports-success{display:grid;justify-items:center;gap:10px;text-align:center;background:#edf9f0;color:#197a36;padding:24px 18px;border-radius:16px}
 .sports-success h1{color:inherit}
 .sports-detail{display:grid;gap:12px}
@@ -116,7 +115,6 @@
 .sports-flow .sports-health-group>p{font-size:18px;line-height:26px}
 .sports-flow .sports-ticket .booking-ticket-body{padding:24px 16px 36px;gap:16px}
 .sports-flow .sports-ticket .sports-facts{margin:0}
-.sports-flow .sports-ticket .sports-inline{margin-top:8px}
 .sports-flow .sports-detail{border-radius:16px;padding:16px}
 .sports-flow .sports-recipient .primary,.sports-flow .sports-recipient .secondary{width:100%}
 
@@ -144,7 +142,11 @@
 .sports-flow .sports-card-more{font-weight:700}.sports-card-more>span{text-decoration:underline;text-underline-offset:2px}
 .sports-flow .sports-slot-status .management-status{font-size:14px}
 .sports-flow .sports-check{align-items:center}.sports-flow .sports-choice input[type=radio]{align-self:start;margin-top:2px}
-.sports-flow .sports-ticket .booking-ticket-title span{font-size:12px;line-height:16px;text-transform:uppercase}
+.sports-flow .sports-ticket .booking-ticket-title .sports-ticket-activity{font-size:12px;line-height:16px;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.sports-flow .sports-ticket-heading,.sports-flow .sports-detail-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;min-width:0}
+.sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{justify-self:end;max-width:145px;white-space:normal;text-align:center;font-size:14px;line-height:18px;min-height:28px;margin:0;box-sizing:border-box}
+.sports-flow .sports-detail-heading h2{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){.sports-flow .sports-ticket-heading .management-status,.sports-flow .sports-detail-heading .management-status{max-width:124px;padding-inline:8px}}
 .sports-flow .sports-ticket .booking-ticket-title strong{font-size:24px;line-height:30px}
 .sports-flow .management-location-section>h2,.sports-flow .management-section>h2{font-size:18px;line-height:24px;color:var(--primary)}
 .sports-flow .report-location-copy strong{font-size:20px;line-height:28px}.sports-flow .report-location-copy p{font-size:18px;line-height:26px}.sports-flow .report-location-change{font-size:16px}
