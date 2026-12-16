@@ -129,7 +129,7 @@
 .home-procedures{display:flex;flex-direction:column;gap:var(--space-sections);padding:var(--screen-top) 24px 32px;color:var(--primary);min-width:0}
 
 .home-procedures .home-search{border-color:var(--primary)}
-.procedure-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-chips)}
+.procedure-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-field-inline);row-gap:var(--space-content)}
 .procedure-filters label,.procedure-filters button{min-width:0;width:100%;height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;background:white;color:var(--primary);font-size:var(--kit-field-font)}
 .procedure-filters select{border:0;background:transparent;color:inherit;width:100%;min-width:0;height:100%;padding:0 12px;font:inherit}
 .procedure-filters button{display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:var(--space-inline)}
@@ -148,7 +148,7 @@
 .procedure-filters .kit-dropdown{min-width:0}.procedure-filters .kit-dropdown .kit-control{justify-content:space-between;padding:0 12px;font-weight:400;font-size:var(--kit-field-font)}.procedure-filters .kit-dropdown .kit-icon{width:var(--kit-field-icon);height:var(--kit-field-icon)}
 
 /* Pruebas buscador · frames 1889:33764, 1882:32694/32902/33085. */
-.home-procedures .procedure-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-chips)}
+.home-procedures .procedure-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-field-inline);row-gap:var(--space-content)}
 .home-procedures .procedure-filters .kit-control,.home-procedures .procedure-more{height:var(--kit-field-height);min-height:var(--kit-field-height);border:1px solid var(--primary);border-radius:16px;background:white;padding:0 12px;font-size:var(--kit-field-font);font-weight:400;display:flex;align-items:center;gap:6px;min-width:0}
 .procedure-more>span{flex:1;min-width:0;text-align:left}
 .procedure-more>.exploration-icon{width:20px;height:20px}
