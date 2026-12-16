@@ -44,3 +44,11 @@ export function DevAutofill({onFill,disabled=false}:{onFill:()=>void;disabled?:b
 export function KitSwitch({label,checked,onChange,controls,disabled=false}:{label:string;checked:boolean;onChange:(value:boolean)=>void;controls?:string;disabled?:boolean}){
  return <button className="castration-switch" type="button" role="switch" aria-label={label} aria-checked={checked} aria-controls={controls} disabled={disabled} onClick={()=>onChange(!checked)}><span/></button>
 }
+
+/** Shared resizable multiline field, using the same grip as Reportes vecinales. */
+export function ResizableTextarea({className='',minHeight=144,...props}:ComponentPropsWithRef<'textarea'>&{minHeight?:number}){
+ const [height,setHeight]=useState(minHeight)
+ const start=useRef<{y:number;height:number}|null>(null)
+ const clamp=(n:number)=>Math.max(minHeight,Math.min(640,n))
+ return <div className="report-textarea-wrap"><textarea {...props} className={'report-textarea '+className} style={{...props.style,height,minHeight}}/><button type="button" className="report-textarea-grip" aria-label="Ajustar altura de la descripción" onPointerDown={e=>{if(e.button!==0)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);start.current={y:e.clientY,height}}} onPointerMove={e=>{if(start.current)setHeight(clamp(start.current.height+e.clientY-start.current.y))}} onPointerUp={()=>{start.current=null}} onPointerCancel={()=>{start.current=null}} onLostPointerCapture={()=>{start.current=null}} onKeyDown={e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setHeight(h=>clamp(h+(e.key==='ArrowDown'?24:-24)))}}}><MaterialIcon name="drag_handle" size={24}/></button></div>
+}
